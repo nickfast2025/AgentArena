@@ -83,13 +83,15 @@ dialog.wide .workbench .frame.mobile{height:min(65vh,630px)}
 #samplemix label:hover span,#samplemix input:checked+span{background:var(--wash);border-color:var(--tone);color:var(--tone)}
 #samplemix input:focus-visible+span{outline:3px solid #bfb8ff;outline-offset:2px}
 #samplemix .primary{margin-top:5px}
-@media(min-width:1000px) and (max-height:840px){
+@media(min-width:961px) and (max-height:940px){
  .wrap{max-width:1400px}
- .heading{margin:14px 0 13px}
- .lane{padding-block:13px}
- #quick{margin:14px 0 10px}
- .brief{padding-block:7px}
- #action{margin-top:14px}
+ .heading{margin:13px 0 12px}
+ #launch .lane{padding-block:11px}
+ #quick{margin:12px 0 10px}
+ .brief{padding-block:7px;margin-bottom:12px}
+ #stage:not(.three) .panelhead{min-height:50px;padding-block:7px}
+ #stage:not(.three) .foot{padding-block:9px}
+ #action{margin-top:12px}
 }
 @media(max-width:1150px){
  #launch{gap:10px;grid-template-columns:repeat(3,minmax(0,1fr)) 13px minmax(0,1fr)}

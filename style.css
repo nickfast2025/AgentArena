@@ -27,7 +27,10 @@
  #picture svg{display:block}
 }
 :root{--ink:#191a2b;--violet:#5d4ae9;--muted:#707489;--line:#e2e3ec;--panel:#f6f6fa;--tint:#f0edff;color:var(--ink);font:14px/1.55 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+/* Embedded browsers may cover the bottom edge with a floating input bar. */
+html{--bottom-room:max(96px,env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--bottom-room)}
 body{min-height:100vh;margin:0;background:radial-gradient(65% 340px at 48% 0%,#eeedfc80,transparent),#f7f8fc}
+main.wrap{padding-bottom:calc(var(--bottom-room) - 26px)}
 button,textarea,input,select{font:inherit;color:inherit}
 button,.btn{border:0;background:none;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 15px;font-weight:550;cursor:pointer;transition:background .15s,box-shadow .15s,color .15s,transform .15s}
 button:enabled:hover,.btn:hover{background:#ebecf5;color:#25263b}
@@ -94,14 +97,14 @@ kbd{font:12px 'Segoe UI',sans-serif;padding:1px 6px;border:1px solid currentColo
 .loading{color:var(--muted);padding:22px;text-align:center;flex-direction:column;gap:14px;max-width:100%;overflow-wrap:anywhere;max-height:100%;overflow:auto}
 .spinner{width:31px;height:31px;border:3px solid #ded9fa;border-top-color:var(--violet);border-radius:100%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-dialog{width:min(92vw,560px);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 120px #0e102938;color:var(--ink);padding:0;max-height:93dvh}
+dialog{width:min(92vw,560px);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 120px #0e102938;color:var(--ink);padding:0;inset-block:12px var(--bottom-room);max-height:calc(100dvh - var(--bottom-room) - 12px)}
 dialog::backdrop{background:#17193160;backdrop-filter:blur(4px)}
 .dialogTop{justify-content:space-between;gap:12px;padding:20px 24px 15px;position:sticky;top:0;z-index:1;background:white}
 h2{font-size:20px;overflow-wrap:anywhere}
 #inside{padding:4px 24px 24px}
 dialog.wide{width:min(96vw,1320px)}
 dialog.wide #inside{padding:0}
-dialog.wide .frame{height:calc(92dvh - 78px);aspect-ratio:auto}
+dialog.wide .frame{height:calc(100dvh - var(--bottom-room) - 90px);aspect-ratio:auto}
 dialog.wide pre{margin:0;border-radius:0}
 pre{background:#191a2a;color:#e9e9f6;font:13px/1.65 Consolas,monospace;padding:20px;border-radius:12px;max-height:62dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 form,.stack{display:flex;flex-direction:column;gap:16px}
@@ -122,7 +125,7 @@ input[type=file]{font-size:12px;padding:8px}
 .stat{display:grid;grid-template-columns:1fr 50px 62px 66px;gap:5px;border-bottom:1px solid var(--line);padding:14px 0}
 .stat span:not(:first-child){text-align:right}
 .stat:first-child{color:var(--muted);font-size:13px}
-#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#212233;color:white;border-radius:11px;padding:12px 20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+#toast{position:fixed;bottom:var(--bottom-room);left:50%;transform:translateX(-50%);background:#212233;color:white;border-radius:11px;padding:12px 20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
 #toast.on{opacity:1}
 .error{color:#bc3341;font-size:13px;overflow-wrap:anywhere}
 .error:empty{display:none}
@@ -330,13 +333,15 @@ dialog.wide .workbench .frame.mobile{height:min(65vh,630px)}
 #samplemix label:hover span,#samplemix input:checked+span{background:var(--wash);border-color:var(--tone);color:var(--tone)}
 #samplemix input:focus-visible+span{outline:3px solid #bfb8ff;outline-offset:2px}
 #samplemix .primary{margin-top:5px}
-@media(min-width:1000px) and (max-height:840px){
+@media(min-width:961px) and (max-height:940px){
  .wrap{max-width:1400px}
- .heading{margin:14px 0 13px}
- .lane{padding-block:13px}
- #quick{margin:14px 0 10px}
- .brief{padding-block:7px}
- #action{margin-top:14px}
+ .heading{margin:13px 0 12px}
+ #launch .lane{padding-block:11px}
+ #quick{margin:12px 0 10px}
+ .brief{padding-block:7px;margin-bottom:12px}
+ #stage:not(.three) .panelhead{min-height:50px;padding-block:7px}
+ #stage:not(.three) .foot{padding-block:9px}
+ #action{margin-top:12px}
 }
 @media(max-width:1150px){
  #launch{gap:10px;grid-template-columns:repeat(3,minmax(0,1fr)) 13px minmax(0,1fr)}
