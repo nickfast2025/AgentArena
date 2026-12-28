@@ -211,7 +211,7 @@ function help(){
  ${btn('demo','试试咖啡点单','battle','primary')}</div>`)
 }
 function list(){
- show('历史对局',saved.length?`<p class="muted">仅保存在当前浏览器 · 最近 ${saved.length} 局</p>`+saved.map((r,i)=>`<div class="item"><span><b>${esc(r.prompt)}</b><small class="muted">${new Date(r.id).toLocaleDateString()} · ${esc(r.kind)} · ${r.pick===undefined?'未投票':r.pick<0?'平局':'选了 '+ABC[r.pick]}${r.mix?' · 已融合':''}</small></span>${btn('open'+i,'查看')}</div>`).join(''):'<p>完成第一次投票后，对局将保存在这里。</p>')
+ show('历史对局',saved.length?`<p class="muted">仅保存在当前浏览器 · 最近 ${saved.length} 局</p>`+saved.map((r,i)=>`<div class="item"><span><b${['本地导入','AI 对局'].includes(r.kind)?' data-verbatim':''}>${esc(r.prompt)}</b><small class="muted">${new Date(r.id).toLocaleDateString(ArenaLocale.lang)} · ${esc(r.kind)} · ${r.pick===undefined?'未投票':r.pick<0?'平局':'选了 '+ABC[r.pick]}${r.mix?' · 已融合':''}</small></span>${btn('open'+i,'查看')}</div>`).join(''):'<p>完成第一次投票后，对局将保存在这里。</p>')
 }
 function rank(){
  const counts=new Map()

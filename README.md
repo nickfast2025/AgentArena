@@ -1,10 +1,12 @@
-# AgentArena
+# AgentArena 3+1
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](guides/README.zh-Hant.md) · [日本語](guides/README.ja.md) · [Español](guides/README.es.md) · [Português](guides/README.pt-BR.md) · [العربية](guides/README.ar.md)
 
 **Try three web designs side by side. Combine the best parts into a fourth.**
 
-[Try the demo](https://nickfast2025.github.io/AgentArena/?lang=en#coffee) · [Open Fusion Studio](https://nickfast2025.github.io/AgentArena/?lang=en#mix) · [Download ZIP](https://github.com/nickfast2025/AgentArena/archive/refs/heads/main.zip)
+**一份需求，三版网页。** 先盲选，再把喜欢的部分合成第四版。[中文体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) · [中文使用说明](README.zh-CN.md)
+
+[Try the demo](https://nickfast2025.github.io/AgentArena/?lang=en#coffee) · [Open Fusion Studio](https://nickfast2025.github.io/AgentArena/?lang=en#mix) · [Downloads and release notes](https://github.com/nickfast2025/AgentArena/releases)
 
 [![AgentArena with three interactive coffee shop designs](docs/preview.png)](https://nickfast2025.github.io/AgentArena/?lang=en#coffee)
 
@@ -29,7 +31,13 @@ The screenshot and value demos replay one recorded Forma H1 run from two perspec
 
 ## Choose your setup
 
-**Browser or offline.** Use the [hosted demo](https://nickfast2025.github.io/AgentArena/?lang=en) or extract the ZIP and open [Offline.html](Offline.html) in a modern browser. You can explore examples and replays, import trusted single-file HTML pages up to 240 KiB each, and export your work. The static demo lives in [docs/index.html](docs/index.html).
+| What you want to do | Where to start |
+| --- | --- |
+| Try the examples or review a replay | Open the [hosted demo](https://nickfast2025.github.io/AgentArena/?lang=en). No sign-in is needed. |
+| Compare pages without a connection | Save [AgentArena-Offline.html](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena-Offline.html) and open it in your browser. |
+| Generate and remix with a model | Extract [AgentArena.zip](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena.zip) and follow the local setup below. |
+
+All three versions can import trusted single-file HTML pages up to 240 KiB each and export your work. You can also host the static file in [docs/index.html](docs/index.html).
 
 **Generate new pages locally.** Install Node.js 22 or later. Use a recent, signed-in Codex CLI with app-server support, or run Ollama with a working chat model at `127.0.0.1:11434`. No npm installation is needed.
 
@@ -69,7 +77,7 @@ AgentArena works with self-contained HTML prototypes. It does not edit project d
 
 ## Languages
 
-Use the language menu or attach a language code before the section, for example [`?lang=ja#trip`](https://nickfast2025.github.io/AgentArena/?lang=ja#trip). Supported codes are `en`, `zh-CN`, `zh-Hant`, `ja`, `es`, `pt-BR` and `ar`.
+The interface follows your browser language on first use. The top menu remembers your choice. A link with a language code takes priority, for example [`?lang=ja#trip`](https://nickfast2025.github.io/AgentArena/?lang=ja#trip). Supported codes are `en`, `zh-CN`, `zh-Hant`, `ja`, `es`, `pt-BR` and `ar`. Arabic uses a right-to-left layout. The headphone pages stay in English to match their original brief.
 
 ## Build from source
 

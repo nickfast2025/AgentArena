@@ -1,10 +1,10 @@
-# AgentArena · 网页对战台
+# AgentArena 3+1 · 网页对战台
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](guides/README.zh-Hant.md) · [日本語](guides/README.ja.md) · [Español](guides/README.es.md) · [Português](guides/README.pt-BR.md) · [العربية](guides/README.ar.md)
 
 **同一个需求，并排试用三版网页，再把喜欢的部分组合成第四版。**
 
-[在线体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) · [直接进入融合工坊](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix) · [下载 ZIP](https://github.com/nickfast2025/AgentArena/archive/refs/heads/main.zip)
+[在线体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) · [直接进入融合工坊](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix) · [版本下载和发布说明](https://github.com/nickfast2025/AgentArena/releases)
 
 [![AgentArena 咖啡点单示例，三种设计并排展示](docs/preview-zh.png)](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee)
 
@@ -29,7 +29,13 @@
 
 ## 选择运行方式
 
-**在线或离线体验。** 直接打开[体验站](https://nickfast2025.github.io/AgentArena/?lang=zh-CN)，或解压完整 ZIP，双击 [Offline.html](Offline.html)。可以使用示例、观看回放、导出作品，也能导入可信的单文件 HTML，每份上限 240 KiB。静态站点入口在 [docs/index.html](docs/index.html)。
+| 想做什么 | 如何开始 |
+| --- | --- |
+| 试用示例、查看对局回放 | 打开[在线体验站](https://nickfast2025.github.io/AgentArena/?lang=zh-CN)，无需登录。 |
+| 断网时对比网页 | 保存 [AgentArena-Offline.html](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena-Offline.html)，双击用浏览器打开。 |
+| 选择模型生成或融合网页 | 下载并解压 [AgentArena.zip](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena.zip)，按下方说明启动本机服务。 |
+
+三个版本均支持导出作品、导入可信的单文件 HTML，每份上限 240 KiB。自行部署静态体验站时，使用 [docs/index.html](docs/index.html)。
 
 **在本机生成新网页。** 需要 Node.js 22 或更新版本。模型可选择已登录、支持 app-server 的新版 Codex CLI，或运行在 `127.0.0.1:11434` 且能正常推理的 Ollama 对话模型。无需安装 npm 依赖。
 
@@ -54,7 +60,7 @@ node server.mjs
 ## 数据流向与使用限制
 
 - **生成网页**　使用 Codex 时，需求和所选参考图会提交给模型服务。用 Codex 融合还会提交全部参赛网页源码和组件或选区要求，额外消耗一次账号额度。Ollama 请求发往本机服务，使用截图时需选择支持视觉输入的模型。
-- **组合页面**　完整版的框选和按项融合都可以选 Codex 型号或本机 Ollama 模型。点击「用模型生成」才会发出请求。自带网页需要选模型才能生成新版，也可以先离线保存融合说明。框选根据首屏定位完整组件，动态内容可能识别不准，请核对选区类别。模型生成效果可能与本地预览有差异。
+- **组合页面**　完整版的框选和按项融合都可以选 Codex 型号或本机 Ollama 模型。点击「用模型生成」才会发出请求。导入自己的网页后，需要选模型才能生成融合版，也可以先离线保存融合说明。框选根据首屏定位完整组件，动态内容可能识别不准，请核对选区类别。模型生成效果可能与本地预览有差异。
 - **预览和导出**　预览沙盒限制外部资源，导入网页的脚本会停用，已完成的生成页可以运行内联脚本。单独打开导出的 HTML 时，预览沙盒的限制不再生效。请先检查源码。
 - **参考截图**　支持 PNG、JPEG、WebP，最大 16 MiB、3,200 万像素，转换后为最长边不超过 1,440 像素的 JPEG。截图不写入对局历史。请先移除图片、需求和源码中的密钥与敏感资料。
 - **历史和排名**　浏览器按访问地址保存最近最多 20 局，容量不足时会减少。个人排行榜只统计历史里已投票的 AI 对局。服务仅供个人本机运行，如需公开展示，请部署静态体验版。
@@ -69,7 +75,7 @@ AgentArena 面向单文件 HTML 原型，不会改写项目目录、创建 Git �
 
 ## 语言
 
-可在界面切换语言，也可以在网页地址的锚点前指定语言，例如 [`?lang=ja#trip`](https://nickfast2025.github.io/AgentArena/?lang=ja#trip)。支持 `en`、`zh-CN`、`zh-Hant`、`ja`、`es`、`pt-BR`、`ar`。
+首次打开时自动匹配浏览器语言，也可以用顶部菜单切换。浏览器会记住选择。带语言参数的链接优先，例如 [`?lang=ja#trip`](https://nickfast2025.github.io/AgentArena/?lang=ja#trip)。支持 `en`、`zh-CN`、`zh-Hant`、`ja`、`es`、`pt-BR`、`ar`。阿拉伯语界面从右向左排列。耳机网页按原始设计要求保留英文。
 
 ## 从源码构建
 

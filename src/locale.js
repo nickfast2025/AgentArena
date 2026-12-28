@@ -13,8 +13,8 @@ const ArenaLocale=(()=>{
  }
  let preferred
  try{preferred=localStorage.getItem('arena-language')}catch{}
- const publicDemo=location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].includes(location.hostname)
- let lang=detect(startup.searchParams.get('lang'))||detect(preferred)||(publicDemo?(detect(navigator.language)||'en'):'zh-CN')
+ const browserLanguage=(navigator.languages||[navigator.language]).map(detect).find(Boolean)
+ let lang=detect(startup.searchParams.get('lang'))||detect(preferred)||browserLanguage||'en'
  const db=new Map()
  for(const row of localeRows)if(row[0]&&!db.has(row[0]))db.set(row[0],row)
  const rx=new RegExp([...db.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^$()|[\]\\]/g,'\\$&')).join('|'),'gu')
@@ -54,6 +54,7 @@ const ArenaLocale=(()=>{
  }
  function refresh(){
   pick.value=lang
+  pick.setAttribute('aria-label',t('切换语言'))
   document.documentElement.lang=lang
   document.documentElement.dir=lang==='ar'?'rtl':'ltr'
   document.title='AgentArena 3+1 · '+t('网页对战台')

@@ -1,4 +1,5 @@
 网页对战台|Web Design Arena|網頁對戰台|ウェブ対戦|Duelo web|Arena web|ساحة تصميم الويب
+切换语言|Change language|切換語言|言語を切り替える|Cambiar idioma|Alterar idioma|تغيير اللغة
 在线体验|Live demo|線上體驗|体験版|Demo web|Demo online|تجربة مباشرة
 融合需求|Fusion brief|融合需求|合成の依頼|Pedido de fusión|Pedido de fusão|طلب الدمج
 首页|Home|首頁|ホーム|Inicio|Início|الرئيسية
