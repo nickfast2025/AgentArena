@@ -123,15 +123,17 @@ function galleryCompose(){
  const count=round.items.length,tri=count===3
  const startIndex=round.pick>=0?round.pick:0
  const fields={layout:'基础布局',visual:'主视觉',headline:'标题',palette:'配色',button:'主按钮'}
- if(!tri)fields.nav='顶部导航'
+ const replay=replayType(round)
+ if(!tri&&replay!=='studio')fields.nav='顶部导航'
  const preset=round.mix?.parts||{layout:startIndex,visual:(startIndex+1)%count,headline:startIndex,palette:startIndex,button:(startIndex+count-1)%count,nav:startIndex}
- const controls=Object.entries(fields).map(([key,title])=>'<fieldset><legend>'+title+'</legend><div>'+round.items.map((it,i)=>'<label><input type="radio" name="'+key+'" value="'+i+'" '+(preset[key]===i?'checked':'')+'><span>'+ABC[i]+'</span></label>').join('')+'</div></fieldset>').join('')
- show('融合工坊 · '+ABC[count]+' 版预览','<div class="workbench"><div class="mix-window"><div class="frame" data-frame="'+count+'"></div></div><form id="samplemix"><div class="labTitle"><b>按项融合</b>'+btn('zones','框选融合','crop','outline')+'</div><p class="muted">选 A、B'+(tri?'、C':'')+' 的组件，实时预览。示例不消耗额度。</p>'+controls+'<p class="error" role="status"></p><button class="primary" type="submit">'+ic('mix')+'生成融合版 '+ABC[count]+'</button></form></div>',true)
- const form=$('#samplemix')
+ const controls=Object.entries(fields).map(([key,title])=>'<fieldset><legend>'+title+'</legend><div>'+round.items.map((it,i)=>'<label><input type="radio" name="'+key+'" value="'+i+'" '+((preset[key]??preset.layout??startIndex)===i?'checked':'')+'><span>'+ABC[i]+'</span></label>').join('')+'</div></fieldset>').join('')
+ show('融合工坊 · '+ABC[count]+' 版预览','<div class="workbench"><div class="mix-window"><div class="frame" data-frame="'+count+'"></div></div><form id="samplemix"><div class="labTitle"><b>按项融合</b>'+btn('zones','框选融合','crop','outline')+'</div><p class="muted">选 A、B'+(tri?'、C':'')+' 的组件，实时预览。本地预览不消耗额度。</p>'+controls+fusionPicker()+'<p class="error" role="status"></p><button class="primary" type="submit">'+ic('mix')+'生成融合版 '+ABC[count]+'</button></form></div>',true)
+ const form=$('#samplemix'),submit=form.querySelector('[type=submit]')
+ const choice=bindFusion(form,true,submit)
  let current
  function preview(){
-  const parts=Object.fromEntries(Array.from(new FormData(form),([key,value])=>[key,Number(value)]))
-  const remix=tri?galleryRemix:demoRemix
+  const parts=Object.fromEntries(Array.from(form.querySelectorAll('input:checked'),el=>[el.name,Number(el.value)]))
+  const remix=replay?remixReplay:tri?galleryRemix:demoRemix
   try{
    current={html:remix(round.items.map(it=>it.html),parts.layout,parts),model:'示例融合',parts}
    mount($('#inside .frame'),current)
@@ -139,7 +141,13 @@ function galleryCompose(){
    form.querySelector('[type=submit]').disabled=false
   }catch(err){current=null;form.querySelector('.error').textContent=err.message;form.querySelector('[type=submit]').disabled=true}
  }
- form.onchange=preview
- form.onsubmit=e=>{e.preventDefault();if(!current)return;round.mix=current;save();renderState();mix()}
+ form.onchange=e=>{if(e.target!==choice)preview()}
+ form.onsubmit=e=>{
+  e.preventDefault();if(!current||job)return
+  if(choice.value==='preview')return finishFusion(current)
+  const parts=current.parts
+  const prompt=ArenaLocale.t(round.prompt)+'\n'+Object.entries(fields).map(([k,v])=>ArenaLocale.t(v)+' → '+ABC[parts[k]]).join('\n')
+  generateFusion(form,submit,choice.value,prompt,{parts})
+ }
  preview()
 }

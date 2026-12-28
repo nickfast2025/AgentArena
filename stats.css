@@ -23,5 +23,11 @@
 #stats .as-model{display:grid;gap:10px;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));align-items:center;color:var(--ink)}
 #stats .as-model label{font-size:12px;color:var(--muted);font-weight:500}
 #stats .as-model input{color:var(--ink);padding:8px;font-size:14px}
+#stats .as-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0;align-self:end;padding-bottom:7px}
+#stats [data-rate-reset]{padding:3px 6px;background:var(--tint);color:var(--violet);font-size:12px;white-space:normal}
+#stats [data-rate-reset]:hover{background:#dedaff}
+#stats [data-stats-rates] a{color:var(--violet);text-underline-offset:2px}
+#stats [data-stats-rates] input{direction:ltr}
+@media(max-width:720px){#stats .as-name{grid-column:1/-1;justify-content:space-between;padding:0}#stats .as-model label{align-self:end;overflow-wrap:anywhere}#stats .as-model input{width:100%;padding:7px 5px}}
 #stats .as-message:not(:empty){font-size:13px;color:var(--violet);padding-top:8px}
 @media(max-width:720px){#stats .as-card{padding:14px}#stats .as-model{grid-template-columns:repeat(3,minmax(0,1fr))}#stats .as-model strong{grid-column:1/-1}#stats form{padding:12px}#stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}#stats dd{font-size:14px}}

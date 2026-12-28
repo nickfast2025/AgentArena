@@ -85,7 +85,7 @@ const ArenaLocale=(()=>{
   const pages=getPages(key)
   if(!pages||r.items.length!==pages.length)return
   r.items.forEach((item,i)=>item.html=pages[i])
-  if(r.mix?.parts&&key!=='headphones')r.mix.html=galleryRemix(pages,r.mix.regions?.base??r.mix.parts.layout,r.mix.parts)
+  if(r.mix?.parts&&!r.mix.engine&&key!=='headphones')r.mix.html=galleryRemix(pages,r.mix.regions?.base??r.mix.parts.layout,r.mix.parts)
  }
  function getPages(key){return localizedPages[lang]?.[key]||exhibitPages[key]}
  return {get lang(){return lang},t,localizeExample,getPages}

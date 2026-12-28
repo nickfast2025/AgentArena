@@ -48,13 +48,14 @@ function regionHit(box,nodes){
 }
 let zoneCleanup=null
 function disposeZones(){if(zoneCleanup){const f=zoneCleanup;zoneCleanup=null;f()}}
-dialog.addEventListener('close',disposeZones)
+dialog.addEventListener('close',()=>{if(!dialog.open)disposeZones()})
 function regionEditor(){
  if(job||!round||![2,3].includes(round.items.length)||round.items.some(x=>!x?.html))return
  disposeZones()
  const gallery=['coffee','notes','trip'].includes(round.sampleKey)
- const demo=gallery||round.kind==='示例对局'
- const local=demo||!models.includes('codex')
+ const replay=replayType(round)
+ const demo=gallery||!!replay||round.kind==='示例对局'
+ let current
  const savedZones=round.mix?.regions
  const phone=savedZones?.phone??mobile
  const sources=round.items.map(x=>x.html)
@@ -67,34 +68,40 @@ function regionEditor(){
   roles.headline='标题'
   roles.button='主按钮'
  }
+ if(replay==='forma')Object.assign(roles,{band:'头梁',leftCup:'左耳罩',rightCup:'右耳罩'})
+ if(replay==='studio')delete roles.nav
  if(!demo){roles.text='内容区块';roles.custom='自定义区域'}
  const preferred=savedZones?.base??round.pick
  const base=Number.isInteger(preferred)&&preferred>=0&&preferred<size?preferred:0
  const panel=(_,i)=>'<section class="ze-panel '+['first','second','third'][i]+'"><div class="ze-heading"><span class="letter">'+ABC[i]+'</span><b>方案 '+ABC[i]+'</b><button type="button" data-reset="'+i+'">清空</button></div><div class="ze-preview'+(phone?' narrow':'')+'"></div><div class="ze-rows"></div></section>'
  const options=sources.map((_,i)=>'<option value="'+i+'">沿用方案 '+ABC[i]+'</option>').join('')
+ const live=demo?'<section class="ze-live"><div class="ze-heading"><span class="letter">'+output+'</span><b>本地实时预览</b></div><div class="frame" data-frame="'+size+'"></div></section>':''
  show('框选融合','<div class="ze"><div class="ze-info"><p>在预览上拖框或点选，每版最多 4 处。</p><span>'+(phone?'手机 · 390 × 844':'桌面 · 1080 × 640')+'</span><button type="button" class="outline" id="ze-parts">切换到按项融合</button></div>'+
-  '<div class="ze-both'+(size===3?' ze-three':'')+'">'+sources.map(panel).join('')+'</div>'+
+  '<div class="ze-both'+(size===3?' ze-three':'')+'">'+sources.map(panel).join('')+live+'</div>'+
   '<div class="ze-config"><label>基础布局<select id="ze-base">'+options+'</select></label>'+
   (demo?'<p class="muted">'+(gallery?'可替换主视觉、标题、主按钮和配色，导航沿用基础布局。':'示例会替换选中的完整组件，可离线生成。')+'</p>':'<label>补充要求（可选）<input id="ze-note" maxlength="400" placeholder="例如：保留按钮的点击效果，统一标题字重"></label>')+
-  '</div><div id="ze-warn" class="error" role="status"></div><div class="ze-foot"><span class="muted"></span><div class="ze-actions"><button id="ze-spec" class="outline">导出说明</button>'+
-  (local&&!demo?'':'<button id="ze-go" class="primary">'+ic('mix')+(demo?'生成 ':'用 Codex 生成 ')+output+' 版</button>')+'</div></div></div>',true)
+  '</div>'+fusionPicker()+'<div id="ze-warn" class="error" role="status"></div><div class="ze-foot"><span class="muted"></span><div class="ze-actions"><button id="ze-spec" class="outline">下载说明 (.md)</button>'+
+  '<button id="ze-go" class="primary">'+ic('mix')+'生成 '+output+' 版</button></div></div></div>',true)
  const ui=$('.ze'),areas=ui.querySelectorAll('.ze-panel')
  const query=s=>ui.querySelector(s)
  query('#ze-parts').onclick=()=>{if(!job){disposeZones();compose()}}
  query('#ze-base').value=String(base)
  if(!demo)query('#ze-note').value=savedZones?.notes||''
- zoneCleanup=()=>{layers.forEach(x=>x.dispose());cleanup.forEach(fn=>fn())}
+ const go=query('#ze-go'),choice=bindFusion(ui,demo,go,()=>queueMicrotask(()=>{if(ui.isConnected)update()}))
+ query('#ze-base').onchange=update
+ zoneCleanup=()=>{if(demo)resize.unobserve(query('.ze-live .frame'));layers.forEach(x=>x.dispose());cleanup.forEach(fn=>fn())}
  function describe(i,b){
   const el=regionHit(b,mappings[i])
   const kind=el?.kind
   let role=b.override||(kind==='text'&&demo?'headline':kind)
   if(gallery&&!b.override&&el?.inNav)role='palette'
+  if(replay==='forma'&&!b.override&&kind==='visual')role=headphonePart(b,el)
   if(!Object.hasOwn(roles,role))role=demo?'palette':'custom'
   return {role,el}
  }
  function update(){
   const count=picks.reduce((sum,list)=>sum+list.length,0)
-  query('.ze-foot span').textContent='已选 '+count+' 处 · '+(demo?'本地组合，无需模型':local?'离线可导出含源码、坐标和要求的说明':'将发送 '+size+' 版完整源码与选区要求，消耗 Codex 额度')
+  query('.ze-foot span').textContent='已选 '+count+' 处 · '+(choice.value==='preview'?'本地组合，无需模型':choice.value?'用模型生成':'下载说明 (.md)')
   const warn=query('#ze-warn')
   warn.textContent=''
   if(demo){
@@ -104,6 +111,15 @@ function regionEditor(){
     if(seen.has(role)&&seen.get(role)!==i)warn.textContent='方案 '+ABC[seen.get(role)]+' 和 '+ABC[i]+' 都选中了「'+roles[role]+'」，请调整类别或删除一处。'
     seen.set(role,i)
    }))
+   const frame=query('.ze-live .frame')
+   try{
+    const layout=Number(query('#ze-base').value),parts=Object.fromEntries(seen)
+    const remix=replay?remixReplay:gallery?galleryRemix:demoRemix
+    const html=count?remix(sources,layout,parts):sources[layout]
+    if(!warn.textContent&&current?.html!==html)mount(frame,{html})
+    if(!warn.textContent)current={html,model:'示例框选融合',parts:{...parts,layout}}
+   }catch(err){warn.textContent=err.message}
+   frame.inert=!!warn.textContent
   }
   const valid=count>0&&!warn.textContent
   if(query('#ze-go'))query('#ze-go').disabled=!valid
@@ -148,27 +164,10 @@ function regionEditor(){
   return localeRegionBrief(['本地导入','AI 对局'].includes(round.kind)?round.prompt:ArenaLocale.t(round.prompt),ABC[curr.base],output,phone,lines,curr.notes)
  }
  query('#ze-spec').onclick=()=>download('# AgentArena · '+ArenaLocale.t('框选融合')+'\n\n'+brief()+sources.map((s,i)=>'\n\n## '+ABC[i]+'\n\n~~~~html\n'+s+'\n~~~~').join(''),'AgentArena-regions.md','text/markdown')
- const go=query('#ze-go')
- if(!go)return
- go.onclick=async()=>{
-  if(job)return
-  const regions=state(),prompt=brief()
-  const ctrl=job=new AbortController()
-  try{
-   let result
-   if(demo){
-    const parts={}
-    picks.forEach((list,i)=>list.forEach(b=>parts[describe(i,b).role]=i))
-    result={html:(gallery?galleryRemix:demoRemix)(sources,regions.base,parts),model:'示例框选融合',parts:{...parts,layout:regions.base}}
-   }else{
-    if(prompt.length>4000)throw Error('需求与选区说明合计超过 4000 字，请减少选区或导出说明。')
-    ui.inert=true;go.textContent='正在融合 · 关闭可取消'
-    result=await request({engine:'codex',style:'auto',prompt,sources},ctrl.signal,html=>{go.textContent='正在融合 · '+html.length+' 字符'})
-   }
-   if(job!==ctrl||!ui.isConnected)return
-   round.mix={...result,regions};save();renderState();disposeZones();mix()
-  }catch(err){
-   ui.inert=false;query('#ze-warn').textContent=err.message;go.textContent='重试'
-  }finally{if(job===ctrl)job=null}
+ go.onclick=()=>{
+  if(job||go.disabled)return
+  const regions=state()
+  if(choice.value==='preview'&&current)return finishFusion({...current,regions})
+  generateFusion(ui,go,choice.value,brief(),{regions})
  }
 }

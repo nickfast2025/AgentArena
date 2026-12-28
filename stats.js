@@ -3,6 +3,27 @@ const ArenaStats = (() => {
   const priceKey='agentarena-model-rates-usd-v1'
   const fields=['input','cached','output']
   const labels=['普通输入','缓存输入','输出']
+  // Standard short-context API reference prices, USD per million tokens.
+  // https://developers.openai.com/api/docs/pricing/  (input, cached input, output)
+  const defaults=new Map([
+    ['gpt-6.3-astra', [8,0.40,40]],
+    ['gpt-6.2-sol',   [2,0.10,10]],
+    ['gpt-6.1-terra', [1,0.05,5]],
+    ['gpt-6-luna',    [0.10,0.01,0.50]],
+    ['gpt-6.2-astra', [8,0.40,40]],
+    ['gpt-6-astra',   [10,1,50]],
+    ['gpt-6.1-sol',   [2,0.10,10]],
+    ['gpt-6-sol',     [2,0.20,10]],
+    ['gpt-5.6-sol',   [5,0.50,30]],
+    ['gpt-5.6-terra', [2,0.20,12]],
+    ['gpt-5.6-luna',  [0.20,0.02,1.20]],
+    ['gpt-5.5',       [5,0.50,30]],
+    ['gpt-5.4',       [2.50,0.25,15]]
+  ])
+  function defaultsFor(model){
+    const id=String(model).trim().toLowerCase().replace(/^codex\s*·\s*/,'').replace(/-\d{4}-\d{2}-\d{2}$/,'')
+    return defaults.get(id)
+  }
   const number=x=>Number.isFinite(x)&&x>=0
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
   const count=n=>number(n)?n.toLocaleString('en-US'):'未报告'
@@ -13,8 +34,13 @@ const ArenaStats = (() => {
     const saved=JSON.parse(localStorage.getItem(priceKey)||'[]')
     for(const [key,p] of saved) if(p&&fields.every(k=>number(p[k])||p[k]==null))prices.set(key,p)
   }catch{}
+  function ratesFor(name){
+    const base=defaultsFor(name),custom=prices.get(name)
+    if(!base&&!custom)return null
+    return Object.fromEntries(fields.map((k,i)=>[k,custom?.[k]??base?.[i]??null]))
+  }
   function estimate(item){
-    const u=item.usage,r=prices.get(item.model)
+    const u=item.usage,r=ratesFor(item.model)
     if(!r&&number(item.estimatedUSD))return item.estimatedUSD
     if(!u||!r||!number(u.input)||!number(u.output))return null
     const known=number(u.cached)
@@ -55,12 +81,13 @@ const ArenaStats = (() => {
   }
   function editor(){
     const rows=models.map((name,i)=>{
-      const p=prices.get(name)
-      return '<div class="as-model"><strong>'+escape(name)+'</strong>'+fields.map((key,j)=>
-        '<label>'+labels[j]+'<input type="number" name="rate-'+i+'-'+key+'" step="any" min="0" max="1000000000" inputmode="decimal" placeholder="未设置" value="'+(number(p?.[key])?p[key]:'')+'" aria-label="'+escape(name)+' '+labels[j]+'单价"></label>'
+      const p=ratesFor(name),base=defaultsFor(name)
+      const reset=base?'<button type="button" data-rate-reset="'+i+'">恢复默认</button>':''
+      return '<div class="as-model"><div class="as-name"><strong>'+escape(name)+'</strong>'+reset+'</div>'+fields.map((key,j)=>
+        '<label>'+labels[j]+'<input type="number" name="rate-'+i+'-'+key+'" step="any" min="0" max="1000000000" inputmode="decimal" placeholder="'+(base?base[j]:'未设置')+'" value="'+(number(p?.[key])?p[key]:'')+'" aria-label="'+escape(name)+' '+labels[j]+'单价"></label>'
       ).join('')+'</div>'
     }).join('')
-    return '<details class="as-editor"><summary>设置模型单价</summary><form data-stats-rates><p>单位为美元 / 百万 token。请按自己的计费标准填写，免费项填 0，留空则清除该项单价。</p>'+rows+
+    return '<details class="as-editor"><summary>设置模型单价</summary><form data-stats-rates><p>单位为美元 / 百万 token。默认采用 OpenAI 标准短上下文参考价，可自行修改。免费填 0，留空使用默认值，无默认值则留空。 <a href="https://developers.openai.com/api/docs/pricing/" target="_blank" rel="noopener noreferrer">查看官方价格</a></p>'+rows+
       '<p>按普通输入、缓存输入和输出分别计价。输入总量包含缓存，缓存不会重复计费。单价只保存在当前浏览器，修改后会重新计算历史对局。</p><div><button class="primary" type="submit">保存并计算</button></div></form></details>'
   }
   function ledger(items,billable){
@@ -91,6 +118,14 @@ const ArenaStats = (() => {
       (billable.length?'<div class="as-notes"><p>只计当前展示的生成结果，不含本地推理、失败重试和旧融合版。折算仅供比较，实付以账单为准。</p>'+(models.length?editor():'')+ledger(items,billable)+'</div>':'')+
       '<div class="as-message" role="status"></div></div>'
   }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('#stats [data-rate-reset]')
+    if(!button)return
+    const i=Number(button.dataset.rateReset),base=defaultsFor(models[i])
+    if(!base)return
+    fields.forEach((k,j)=>{button.form.elements['rate-'+i+'-'+k].value=base[j]})
+    button.closest('#stats').querySelector('.as-message').textContent='已填回默认值，点击「保存并计算」后生效。'
+  })
   document.addEventListener('submit',event=>{
     const form=event.target
     if(form.matches('#stats [data-stats-bill]')){
@@ -110,11 +145,12 @@ const ArenaStats = (() => {
     if(!form.matches('#stats [data-stats-rates]'))return
     event.preventDefault()
     const root=form.closest('#stats'),data=new FormData(form)
+    const bill=root.querySelector('[data-stats-bill]')?.closest('details')
     models.forEach((name,i)=>{
-      const rates={}
-      fields.forEach(k=>{
+      const rates={},base=defaultsFor(name)
+      fields.forEach((k,j)=>{
         const v=data.get('rate-'+i+'-'+k)
-        rates[k]=v!==null&&v!==''&&number(+v)?+v:null
+        rates[k]=v!==null&&v!==''&&number(+v)&&+v!==base?.[j]?+v:null
       })
       if(fields.some(k=>rates[k]!==null))prices.set(name,rates)
       else prices.delete(name)
@@ -123,6 +159,8 @@ const ArenaStats = (() => {
     try{localStorage.setItem(priceKey,JSON.stringify([...prices]))}
     catch{notice='浏览器存储不可用，本次单价仅在当前页面生效。'}
     root.innerHTML=render(current)
+    if(bill)root.querySelector('[data-stats-bill]').closest('details').replaceWith(bill)
+    root.querySelector('[data-stats-rates]').closest('details').open=true
     root.querySelector('.as-message').textContent=notice
     root.querySelector('summary')?.focus({preventScroll:true})
   })

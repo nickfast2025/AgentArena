@@ -51,7 +51,7 @@ function show(title,content,wide=false){
 }
 dialog.addEventListener('close',()=>{if(!dialog.open)inside.replaceChildren()})
 dialog.addEventListener('click',e=>{if(e.target===dialog&&(e.clientX<dialog.getBoundingClientRect().left||e.clientX>dialog.getBoundingClientRect().right))dialog.close()})
-let models=[], connected=false, round, mobile=false, saved=[], historyKey='agentarena-v1', job=null
+let models=[],codexChoices=[], connected=false, round, mobile=false, saved=[], historyKey='agentarena-v1', job=null
 let vision=[],picker=null,draftImage=null,sessionImage=null
 dialog.addEventListener('close',()=>{if(!dialog.open){picker?.dispose();picker=null;draftImage=null}})
 try{saved=JSON.parse(localStorage.getItem(historyKey)||'[]');if(!Array.isArray(saved))saved=[]}catch{}
@@ -60,13 +60,15 @@ async function scan(){
  if(!offline)try{
   const res=await fetch('/api/engines',{signal:AbortSignal.timeout(9000)})
   const info=await res.json()
+  codexChoices=info.codexModels||[]
   models=[...(info.codex?['codex']:[]),...info.ollama.map(m=>'ollama:'+m)]
   vision=[...(info.codex?['codex']:[]),...(info.vision||[]).map(m=>'ollama:'+m)]
   connected=true
  }catch{connected=false;models=[];vision=[]}
  $('#picture').hidden=!vision.length
  $('#status').classList.toggle('online',!!models.length)
- $('#status b').textContent=models.length?'已发现 '+models.length+' 个模型':connected?'未连接模型':location.protocol==='file:'?'离线模式':'在线体验'
+ const total=models.length+(models.includes('codex')?Math.max(0,codexChoices.length-1):0)
+ $('#status b').textContent=total?'已发现 '+total+' 个模型':connected?'未连接模型':location.protocol==='file:'?'离线模式':'在线体验'
 }
 const scanning=scan()
 $('#stats').addEventListener('billchange',()=>save())
@@ -109,7 +111,8 @@ function mount(box,item,partial=false){
  const csp="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src "+(imported?"'none'":"'unsafe-inline'")+"; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none';"
  f.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><!--arena-->'+item.html.replace(/<!doctype[^>]*>|<meta\b[^>]*http-equiv[^>]*>/ig,'')
  if(!imported)f.srcdoc+='<script>document.addEventListener("click",function(e){const b=e.target.closest("button");if(b&&b.form&&b.form.method==="dialog"&&b.type==="submit"&&b.closest("dialog")){e.preventDefault();b.closest("dialog").close(b.value)}})<\/script>'
- box.classList.toggle('mobile',mobile);box.replaceChildren(f);resize.observe(box)
+ // The new iframe needs its own initial scale even if the viewport didn't change.
+ resize.unobserve(box);box.classList.toggle('mobile',mobile);box.replaceChildren(f);resize.observe(box)
 }
 function card(i){
  const item=round.items[i], letter=ABC[i],revealed=hasResult(), won=round.pick===i
@@ -148,6 +151,7 @@ function renderState(){
   root.innerHTML=ArenaStats.render(round);root._round=round;root._pick=round.pick;root._mix=round.mix
  }
  updateCosts()
+ renderFusionResult()
  const n=round.items.length
  const tie=btn('tie','平局 <kbd>'+(n+1)+'</kbd>','tie','soft')
  const remix=btn('mix',round.mix?'查看融合版 '+ABC[n]:'按项融合','mix','outline')
@@ -194,14 +198,14 @@ function source(i){
 }
 function info(){
  show('生成环境',`<div class="stack"><p>${connected?'已连接本机 AgentArena 服务。':'当前为离线体验版。解压完整版，双击 Start.cmd 可连接本机模型。'}</p>
- ${models.map(m=>'<p>'+esc(m==='codex'?'Codex · 已登录':m.replace('ollama:','Ollama · '))+'</p>').join('')}
+ ${models.map(m=>'<p>'+esc(m==='codex'?'Codex · 已登录'+(codexChoices.length?' · '+ArenaLocale.t('融合模型')+' / '+codexChoices.join(', '):''):m.replace('ollama:','Ollama · '))+'</p>').join('')}
  <p class="muted">列表显示已发现的模型，实际可用性取决于运行环境。Codex 会将需求发送给模型服务，使用你的账号额度。Ollama 运行在本机。</p>
  ${connected?btn('scan','刷新列表','history'):btn('import','导入网页','plus')}</div>`)
 }
 function help(){
  show('3+1 怎么玩？',`<div class="stack"><p><b>三种比赛</b><br>创意赛看同题不同设计，点示例可直接体验。还原赛可打开参考图比细节。性价比赛先投票，再核对时间、用量和费用。后两项使用同一组实测回放，切换不扣费。</p>
  <p><b>盲选</b><br>点击页面里的按钮试用，切换桌面或手机预览。用数字键 1、2、3 选择对应方案，下一个数字表示平局。投票才会揭晓身份。</p>
- <p><b>融合工坊</b><br>随时进入工坊，按项选择布局、主视觉和按钮，或框选想保留的地方。示例能直接组合并导出。真实对局可用 Codex 生成，或先导出带源码的要求。</p>
+ <p><b>融合工坊</b><br>选择组件或框选区域，先看本地预览。完整版可选 Codex 或 Ollama 生成。导出 HTML 可打开网页，下载说明仅保存要求和源码。</p>
  <p><b>用自己的需求开赛</b><br>在「新建对局」套用示例或输入需求，选择两到三方。可上传参考图，也可以直接导入可信的单文件 HTML 对比。</p>
  <p class="muted">历史只保存在当前浏览器，最多 20 局。空间不足会优先保留新记录。仅导入可信文件，导入页预览禁用脚本。</p>
  ${btn('demo','试试咖啡点单','battle','primary')}</div>`)
@@ -425,37 +429,48 @@ setInterval(()=>{
  })
 },1000)
 function stop(){round?.items.forEach(x=>x.ctrl?.abort());job?.abort();job=null}
+function renderFusionResult(){
+ const host=$('#result'),item=round.mix,i=round.items.length
+ if(!host)return
+ if(item&&host._page===item.html&&host._item===item){
+  host.querySelector('.frame').classList.toggle('mobile',mobile)
+  return
+ }
+ const old=host.querySelector('.frame')
+ if(old)resize.unobserve(old)
+ host.hidden=!item;host._page=item?.html;host._item=item
+ if(!item){host.replaceChildren();return}
+ const controls=btn('resultEdit','调整组合','mix')+tiny('resultFull','放大预览','expand')+btn('resultDownload','导出 HTML','download','primary')
+ host.innerHTML='<div class="panelhead"><div class="meta"><span class="letter">'+ABC[i]+'</span><h3>融合版</h3><span class="sub">'+esc(item.model||'')+'</span></div><div class="tools">'+controls+'</div></div><div class="frame" data-frame="'+i+'"></div>'
+ mount(host.querySelector('.frame'),item)
+}
 function mix(){
  if(!round||round.items.some(x=>!x.html))return
  const i=round.items.length
  if(round.mix){
-  show('融合版 · '+ABC[i],`<div class="frame" data-frame="${i}" style="height:min(64vh,700px)"></div><div class="center" style="padding:15px">${btn(round.mix.regions?'zones':'remix','调整组合','mix')}${btn('full'+i,'放大','expand')}${btn('save'+i,'导出 HTML','download','primary')}</div>`,true)
+  show('融合版 · '+ABC[i]+(round.mix.model?' · '+round.mix.model:''),`<div class="frame" data-frame="${i}" style="height:min(64vh,700px)"></div><div class="center" style="padding:15px">${btn(round.mix.regions?'zones':'remix','调整组合','mix')}${btn('code'+i,'查看源码','code')}${btn('full'+i,'放大','expand')}${btn('save'+i,'导出 HTML','download','primary')}</div>`,true)
   dialog.style.maxWidth=mobile?'640px':'min(96vw,108vh)'
   mount($('#inside .frame'),round.mix);return
  }
  compose()
 }
 function compose(){
- if(round.kind==='示例对局')return galleryCompose()
+ if(round.kind==='示例对局'||replayType(round))return galleryCompose()
  const pick=round.pick>=0?round.pick:0
- const can=models.includes('codex')
  show('融合工坊 · 按项融合',`<form id="mixform"><div class="labTitle"><p>选出各版的亮点，合成 ${ABC[round.items.length]} 版。</p>${btn('zones','框选融合','crop')}</div>
  ${['页面布局','配色与字体','按钮与交互'].map((label,i)=>`<label>${label}<select name="part${i}">${round.items.map((item,j)=>`<option value="${ABC[j]}" ${j===(pick+i)%round.items.length?'selected':''}>方案 ${ABC[j]}${hasResult()?" · "+esc(item.model):""}</option>`).join('')}</select></label>`).join('')}
  <label>其他要求（可选）<textarea name="notes" maxlength="700" placeholder="例如：让购买按钮在手机端保持可见。"></textarea></label>
- <p class="muted">${can?'生成时会把需求和所有参赛网页的完整源码发送给 Codex，使用账号额度。请确认源码不含敏感信息。':'离线可下载含全部源码的任务说明。使用完整版并登录 Codex 后可直接生成。'}</p><p class="error"></p>
- <div class="row">${btn('brief','导出融合说明','download')}${can?'<button class="primary" type="submit">'+ic('mix')+'用 Codex 生成</button>':''}</div></form>`)
- $('#mixform').onsubmit=async e=>{
-  e.preventDefault();if(!can||job)return
-  const prompt=spec(),form=e.currentTarget
-  if(prompt.length>4000){form.querySelector('.error').textContent='合计超过 4000 字，请精简需求或导出融合说明。';return}
-  const submit=form.querySelector('[type=submit]');submit.disabled=true;submit.textContent='正在融合… 关闭将取消'
-  const ctrl=job=new AbortController()
-  try{
-   const out=await request({prompt,sources:round.items.map(x=>x.html),engine:'codex',style:'auto'},ctrl.signal)
-   if(job!==ctrl)return
-   round.mix=out;save();renderState();mix()
-  }catch(err){if(form.isConnected){form.querySelector('.error').textContent=err.message;submit.disabled=false;submit.textContent='重试'}}
-  finally{if(job===ctrl)job=null}
+ ${fusionPicker()}<p class="error" role="status"></p>
+ <div class="row">${btn('brief','下载说明 (.md)','download')}<button class="primary" type="submit">${ic('mix')}用模型生成</button></div></form>`)
+ const form=$('#mixform'),submit=form.querySelector('[type=submit]')
+ const choice=bindFusion(form,false,submit)
+ if(round.mix?.choices){
+  for(const [key,value] of Object.entries(round.mix.choices))form.elements[key].value=value
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const choices=Object.fromEntries([...new FormData(form)].filter(([k])=>k!=='fusionEngine'))
+  generateFusion(form,submit,choice.value,spec(),{choices})
  }
 }
 function spec(){
@@ -507,6 +522,9 @@ document.addEventListener('click',async e=>{
  }
  if(act==='next')return nextExample()
  if(act==='tie')return vote(-1)
+ if(act==='resultEdit')return round.mix?.regions?regionEditor():compose()
+ if(act==='resultFull')return showPage(round.items.length)
+ if(act==='resultDownload')return download(round.mix.html,'AgentArena-'+ABC[round.items.length]+'.html')
  if(act==='zones')return regionEditor()
  if(act==='mix')return mix()
  if(act==='remix')return compose()

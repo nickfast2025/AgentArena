@@ -12,6 +12,8 @@
 
 [還原賽](https://nickfast2025.github.io/AgentArena/?lang=zh-Hant#match)可以對照參考截圖，[性價比賽](https://nickfast2025.github.io/AgentArena/?lang=zh-Hant#cost)則在投票後顯示耗時、用量與估算費用。兩者都是實測回放，不會再次呼叫模型。
 
+[試試耳機框選](https://nickfast2025.github.io/AgentArena/?lang=zh-Hant#selection)。範例會在瀏覽器即時預覽。完整版可在框選或按項融合時選取 Codex 或 Ollama 模型，按下「使用模型產生」才送出。HTML 是成品，.md 是說明和原始碼。已收錄的模型會預填可修改的參考單價。
+
 ## 在本機使用
 
 解壓縮後開啟 [Offline.html](../Offline.html) 即可使用內建範例。若要生成新網頁，請安裝 Node.js 22 或更新版本，並登入支援 app-server 的 Codex CLI，或在本機 11434 連接埠執行 Ollama 對話模型。

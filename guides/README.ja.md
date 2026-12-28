@@ -12,6 +12,8 @@
 
 [再現性の比較](https://nickfast2025.github.io/AgentArena/?lang=ja#match)では元の画像を見ながら確認できます。[費用対効果の比較](https://nickfast2025.github.io/AgentArena/?lang=ja#cost)では、投票後に時間、使用量、推定費用が表示されます。どちらも実測結果の再生なので、モデルを再実行しません。
 
+[ヘッドホンの範囲選択を試す](https://nickfast2025.github.io/AgentArena/?lang=ja#selection)。サンプルはブラウザーでプレビューできます。完全版では範囲と部品のどちらを選ぶ場合も、合成モデルに Codex または Ollama を指定できます。「モデルで生成」を押すと送信されます。完成ページは HTML、指示とソースは .md で保存します。登録済みモデルの参考単価は変更できます。
+
 ## ローカルで使う
 
 ZIP を展開して [Offline.html](../Offline.html) を開くと、付属のサンプルを試せます。新しいページの生成には Node.js 22 以降と、ログイン済みで app-server に対応した Codex CLI、またはローカルのポート 11434 で動作する Ollama のチャットモデルが必要です。

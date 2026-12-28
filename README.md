@@ -14,7 +14,7 @@
 2. Pick a favorite to reveal the styles, or go straight to the [remix studio](https://nickfast2025.github.io/AgentArena/?lang=en#mix). Try A’s layout, B’s illustration and C’s button.
 3. Check the result in **D** and export the standalone HTML file. With two entries, the remix is **C**.
 
-The bundled examples combine components in your browser. No model account or credits are required. All shopping interactions are simulated.
+Try [a headphone remix with four areas already selected](https://nickfast2025.github.io/AgentArena/?lang=en#selection). Change an area or switch to individual components. The browser updates the preview without calling a model. Confirm the remix to keep an interactive page below the entries. **Export HTML** saves the page. **Download brief (.md)** saves instructions and source code. All shopping interactions are simulated.
 
 ## Three ways to compare, one way to combine
 
@@ -54,7 +54,7 @@ If a model appears but fails to generate, check its login or local model files. 
 ## What runs where
 
 - **Generation.** Codex receives your brief and any reference image. A Codex remix receives the brief, selected components or regions and all source pages. Each request uses your account allowance. Ollama requests go to the local endpoint. Image input requires a vision-capable model.
-- **Remixing.** Outside the bundled examples, use Codex to generate a new page or download a remix brief containing the original source. Region selection maps the first viewport to whole components. Check the detected labels, especially for dynamic content. The generated result may differ from the selection.
+- **Remixing.** Both editors in the full version let you select a Codex model or a local Ollama model. Only **Generate with model** sends the request. Custom pages need a model for a new design. You can also save the brief offline. Area selection maps the first viewport to whole components. Check the labels, especially for dynamic content. AI output may differ from the preview.
 - **Previews.** The sandbox restricts external resources. Imported scripts are disabled in preview. Finished generated pages can run inline scripts. Exported HTML runs outside this sandbox when opened separately. Inspect the source before opening or sharing it.
 - **Data.** Images must be PNG, JPEG or WebP, up to 16 MiB and 32 megapixels. They are converted to JPEG with a maximum long edge of 1,440 pixels. Reference images are excluded from history. Remove secrets and sensitive information from images, prompts and source files.
 - **Storage.** Up to 20 rounds are kept in this browser per origin, subject to storage space. Only voted live AI rounds in that history count toward the personal leaderboard. Keep the local server private. Publish the static demo only.
@@ -63,7 +63,7 @@ If a model appears but fails to generate, check its login or local model files. 
 
 Time to first HTML measures when the service received the first fragment. Total time includes waiting. Output speed uses the full request duration. Token counts come from the model provider.
 
-Enter rates in USD per million uncached input, cached input and output tokens to estimate costs. Actual payments can be recorded separately from a provider bill. Subscription usage alone cannot establish a dollar price. Totals cover displayed generations and exclude local inference, failed attempts and superseded remixes. An output target does not cap charges.
+Known models start with [standard short-context reference rates](https://developers.openai.com/api/docs/pricing/) in USD per million uncached input, cached input and output tokens. Edit them in your browser, enter zero for free usage or reset each model to its defaults. Unknown rates stay blank. Record actual payments separately from a provider bill. Subscription usage alone cannot establish a dollar price. Totals cover displayed generations and exclude local inference, failed attempts and superseded remixes. An output target does not cap charges.
 
 AgentArena works with self-contained HTML prototypes. It does not edit project directories or create Git branches.
 

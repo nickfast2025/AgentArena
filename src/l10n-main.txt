@@ -75,7 +75,7 @@ API 回放|API replay|API 回放|API再生|Prueba API|Teste API|تجربة API
 版预览|preview|版預覽|プレビュー|vista previa|prévia|معاينة
 按项融合|Mix parts|按項融合|部分合成|Por partes|Por partes|دمج العناصر
 框选融合|Mix regions|框選融合|範囲合成|Por zonas|Por áreas|دمج المناطق
-选 A、B、C 的组件，实时预览。示例不消耗额度。|Pick parts from A, B and C. Live preview, no credits required.|從 A、B、C 選取元件，即時預覽，不耗額度。|A、B、Cから選択して無料でプレビュー。|Elige partes de A, B y C. Vista previa gratuita.|Escolha partes de A, B e C. Prévia grátis.|اختر عناصر من A وB وC وعاينها مجانًا.
-选 A、B 的组件，实时预览。示例不消耗额度。|Pick parts from A and B. Live preview, no credits required.|從 A、B 選取元件，即時預覽，不耗額度。|AとBから選択して無料でプレビュー。|Elige partes de A y B. Vista previa gratuita.|Escolha partes de A e B. Prévia grátis.|اختر عناصر من A وB وعاينها مجانًا.
+选 A、B、C 的组件，实时预览。本地预览不消耗额度。|Pick parts from A, B and C. Live preview, no credits required.|從 A、B、C 選取元件，即時預覽，不耗額度。|A、B、Cから選択して無料でプレビュー。|Elige partes de A, B y C. Vista previa gratuita.|Escolha partes de A, B e C. Prévia grátis.|اختر عناصر من A وB وC وعاينها مجانًا.
+选 A、B 的组件，实时预览。本地预览不消耗额度。|Pick parts from A and B. Live preview, no credits required.|從 A、B 選取元件，即時預覽，不耗額度。|AとBから選択して無料でプレビュー。|Elige partes de A y B. Vista previa gratuita.|Escolha partes de A e B. Prévia grátis.|اختر عناصر من A وB وعاينها مجانًا.
 生成融合版|Create fusion|產生融合版|合成版を作成|Crear fusión|Criar fusão|إنشاء النسخة
 示例融合|Demo fusion|範例融合|デモ合成|Fusión de demo|Fusão de exemplo|دمج تجريبي

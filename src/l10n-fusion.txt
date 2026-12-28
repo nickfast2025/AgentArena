@@ -1,0 +1,19 @@
+融合模型|Remix model|融合模型|合成モデル|Modelo de fusión|Modelo de fusão|نموذج الدمج
+本地预览 · 无需模型|Local preview · No model|本機預覽 · 無需模型|ローカルプレビュー · モデル不要|Vista local · Sin modelo|Prévia local · Sem modelo|معاينة محلية · دون نموذج
+本地实时预览|Live local preview|本機即時預覽|ローカルプレビュー|Vista previa local|Prévia local ao vivo|معاينة محلية فورية
+默认模型|Default model|預設模型|既定のモデル|Modelo predeterminado|Modelo padrão|النموذج الافتراضي
+用模型生成|Generate with model|使用模型產生|モデルで生成|Generar con modelo|Gerar com modelo|إنشاء بالنموذج
+下载完整版|Download full version|下載完整版|完全版をダウンロード|Descargar versión completa|Baixar versão completa|تنزيل النسخة الكاملة
+下载说明 (.md)|Download brief (.md)|下載說明 (.md)|指示書を保存 (.md)|Descargar instrucciones (.md)|Baixar instruções (.md)|تنزيل التعليمات (.md)
+请登录 Codex 或启动 Ollama 后刷新。|Sign in to Codex or start Ollama, then refresh.|請登入 Codex 或啟動 Ollama 後重新整理。|Codex にログインするか Ollama を起動して再読み込みしてください。|Inicia sesión en Codex o abre Ollama y actualiza la página.|Entre no Codex ou inicie o Ollama e atualize a página.|سجّل الدخول إلى Codex أو شغّل Ollama ثم حدّث الصفحة.
+AI 融合请在本机启动完整版。|Run the full version locally to use an AI model.|AI 融合請在本機啟動完整版。|AI 合成にはローカルで完全版を起動してください。|Para usar IA, ejecuta la versión completa en tu equipo.|Para usar IA, execute a versão completa no computador.|شغّل النسخة الكاملة على جهازك للدمج بالذكاء الاصطناعي.
+预览在浏览器完成，不消耗额度。|Preview in your browser without using credits.|預覽在瀏覽器完成，不消耗額度。|ブラウザー内でのプレビューは無料です。|La vista previa en tu navegador no usa créditos.|A prévia no navegador não consome créditos.|تتم المعاينة في المتصفح دون استخدام رصيدك.
+将把需求和全部网页源码交给本机 Ollama。|The brief and all page sources go to your local Ollama server.|將把需求及所有網頁原始碼交給本機 Ollama。|要望と全ページのソースをローカルの Ollama に渡します。|Se enviarán las instrucciones y el código de todas las páginas a Ollama en tu equipo.|O pedido e o código de todas as páginas irão para o Ollama local.|ستُرسَل التعليمات وشيفرة جميع الصفحات إلى Ollama المحلي.
+头梁|Headband|頭帶|ヘッドバンド|Diadema|Arco|طوق الرأس
+左耳罩|Left earcup|左耳罩|左イヤーカップ|Auricular izquierdo|Concha esquerda|سماعة الأذن اليسرى
+右耳罩|Right earcup|右耳罩|右イヤーカップ|Auricular derecho|Concha direita|سماعة الأذن اليمنى
+请从可用列表中选择融合模型。|Choose a remix model from the list.|請從可用清單中選取融合模型。|一覧から合成モデルを選んでください。|Elige un modelo de la lista.|Escolha um modelo da lista.|اختر نموذج دمج من القائمة.
+网页源码过长，请精简后再用本地模型。|Shorten the source pages before using a local model.|網頁原始碼過長，請精簡後再用本機模型。|ソースを短くしてからローカルモデルをお試しください。|Reduce el código antes de usar un modelo local.|Reduza o código antes de usar um modelo local.|اختصر شيفرة الصفحات قبل استخدام نموذج محلي.
+融合需要两份或三份有效的网页源码。|Provide two or three valid source pages.|融合需要兩份或三份有效的網頁原始碼。|有効なページのソースを 2〜3 件指定してください。|Indica dos o tres páginas válidas.|Forneça duas ou três páginas válidas.|أضف شيفرة صفحتين أو ثلاث صفحات صالحة.
+选择组件或框选区域，先看本地预览。完整版可选 Codex 或 Ollama 生成。导出 HTML 可打开网页，下载说明仅保存要求和源码。|Select components or draw areas to preview the built-in examples. In the full version, pick Codex or Ollama to generate a page. Export HTML for the working page or download the brief for instructions and sources.|選取元件或框選區域，即時預覽範例。完整版可選 Codex 或 Ollama 產生網頁。匯出 HTML 可開啟網頁，下載說明只儲存需求與原始碼。|部品や範囲を選ぶとサンプルをプレビューできます。完全版では Codex または Ollama で生成できます。完成ページは HTML、指示とソースは指示書で保存します。|Elige componentes o marca zonas para ver los ejemplos. En la versión completa puedes elegir Codex u Ollama. Exporta HTML para abrir la página o descarga las instrucciones con el código.|Escolha componentes ou marque áreas para ver os exemplos. Na versão completa, selecione Codex ou Ollama. Exporte o HTML para abrir a página ou baixe as instruções e o código.|اختر مكوّنات أو حدّد مناطق لمعاينة الأمثلة. في النسخة الكاملة يمكنك اختيار Codex أو Ollama. صدّر HTML لفتح الصفحة أو نزّل التعليمات والشيفرة.
+本地预览不消耗额度。|Local previews use no credits.|本機預覽不消耗額度。|ローカルプレビューは無料です。|La vista previa local no usa créditos.|A prévia local não usa créditos.|المعاينة المحلية لا تستهلك الرصيد.

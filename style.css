@@ -207,6 +207,43 @@ input[type=file]{font-size:12px;padding:8px}
  .ze-rows{grid-template-columns:minmax(0,1fr)}
 }
 .ze-rows{grid-template-columns:minmax(0,1fr)}
+.ze-live{min-width:0;border:2px solid var(--violet);border-radius:14px;background:#f6f5ff;overflow:hidden;align-self:start;color:var(--violet)}
+.ze-live .letter,#result .letter{background:var(--violet);color:white}
+.ze-live .frame[inert]{opacity:.32}
+dialog.wide .ze-live .frame:not(.mobile){height:auto;aspect-ratio:1080/640}
+dialog.wide .ze-live .frame.mobile{height:min(46vh,560px)}
+.fusion-choice{display:flex;gap:15px;align-items:center;padding:12px 15px;background:#f6f5ff;border-radius:12px;border:1px solid #e3dffa}
+.fusion-choice label{min-width:0;font-size:14px;color:var(--violet);gap:6px}
+.fusion-choice select{background:white;font-size:14px;min-width:0;max-width:100%;padding:10px}
+.fusion-choice select:disabled{opacity:1;color:#4e5070}
+.fusion-choice p{flex:1;font-size:13px;line-height:1.55}
+.fusion-choice a{color:#503cda;text-underline-offset:2px}
+.fusion-choice button[hidden],#ze-go[hidden],#mixform button[hidden]{display:none}
+.ze .fusion-choice{margin-bottom:14px}
+.ze .fusion-choice label{width:min(100%,320px)}
+#samplemix .fusion-choice,#mixform .fusion-choice{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#samplemix .fusion-choice{padding:9px 12px}
+#result{margin:0 auto 32px;max-width:1080px;border:1px solid #cfc8ff;border-radius:18px;background:white;overflow:hidden;box-shadow:0 6px 24px #4438a30c}
+#result .panelhead{flex-wrap:wrap}
+#result .meta{flex-wrap:wrap}
+#result .sub{max-width:35vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#result .tools{flex-wrap:wrap}
+#result .tools button:not(.icon){font-size:14px;padding:9px 12px}
+@media(min-width:940px){
+ .ze-both:has(.ze-live){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .ze-three:has(.ze-live){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ze-three .ze-entry span{display:none}
+}
+@media(min-width:761px) and (max-width:939px){
+ .ze-both:has(.ze-live){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ze-both:not(.ze-three) .ze-live{grid-column:1/-1;width:66%;justify-self:center}
+}
+@media(max-width:760px){
+ .ze .fusion-choice{display:block}
+ .ze .fusion-choice label{width:100%;margin-bottom:6px}
+ #result .tools{width:100%;gap:4px;justify-content:space-between}
+ #result .tools button:not(.icon){font-size:12px;padding:8px}
+}
 
 
 body{background:radial-gradient(ellipse 82% 440px at 24% 0%,#f0eeff 2%,transparent 88%),#f7f8fc}

@@ -12,6 +12,8 @@
 
 En la [prueba de fidelidad](https://nickfast2025.github.io/AgentArena/?lang=es#match) puedes comparar las páginas con la captura original. En la [prueba de coste y calidad](https://nickfast2025.github.io/AgentArena/?lang=es#cost), vota para ver el tiempo, el uso y el coste estimado. Ambas reproducen una ejecución anterior sin volver a consultar los modelos.
 
+[Prueba la selección de zonas en los auriculares](https://nickfast2025.github.io/AgentArena/?lang=es#selection). La vista previa de los ejemplos funciona en el navegador. En la versión completa puedes elegir un modelo de Codex u Ollama en ambos editores. El envío se inicia al pulsar «Generar con modelo». El HTML contiene la página y el .md incluye las instrucciones y el código fuente. Puedes editar los precios de referencia de los modelos conocidos.
+
 ## Uso local
 
 Descomprime el ZIP y abre [Offline.html](../Offline.html) para usar los ejemplos. Para generar páginas nuevas necesitas Node.js 22 o posterior y una sesión iniciada en Codex CLI con soporte para app-server, o un modelo de chat de Ollama en el puerto local 11434.
