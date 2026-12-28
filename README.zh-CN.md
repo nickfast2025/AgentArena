@@ -1,50 +1,55 @@
-# AgentArena 3+1 · AI 网页盲测与融合
+# AgentArena 3+1 · AI 网页设计工具
 
-**同一份需求，并排试用 2–3 版 AI 生成的网页。先盲选，再把喜欢的部分合成一份可交互的 HTML。**
+**写一句需求或上传一张参考图，用 AI 快速生成高质量的网页效果图。** 一次看 2–3 版，既能并排比较，也能切换到手机预览，直接点击试用。
 
-- **3 种比赛**　创意赛比设计，还原赛对照原图，性价比赛投票后揭晓模型、耗时和估算费用。
-- **1 个融合工坊**　选 A 的布局、B 的插画、C 的按钮，或直接框选想保留的区域。预览满意后，导出单文件 HTML。
+## 3 种比赛，1 个融合工坊
 
-[免登录体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) · [直接进入融合工坊](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix) · [版本下载和发布说明](https://github.com/nickfast2025/AgentArena/releases)
+| 选一个模式体验 | 怎么用 |
+| --- | --- |
+| [还原赛](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#match) | **对照原图，比谁还原得更像。** 把参考截图和各版网页并排看，检查布局、配色和细节。 |
+| [创意赛](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) | **同一份需求，比谁设计得更好。** 先隐藏模型名称，试用不同风格的方案，再选出最喜欢的一版。 |
+| [性价比赛](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#cost) | **先看效果，再比花费。** 投票后揭晓模型、耗时和估算费用，看看哪一版最值。 |
+| [＋ 融合工坊](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix) | **每版都有亮点？把它们合成一版。** 选 A 的布局、B 的插画、C 的按钮，或直接框选想保留的部分，合成可交互的 D 版网页。 |
+
+**第一次用**　[免登录试做咖啡店首页](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix) → 把「主视觉」从 B 切到 C 看变化 → 点「生成融合版 D」→「导出 HTML」。下载后双击，就能在浏览器里试着点一杯咖啡。
+
+**用自己的需求生成**　[下载完整版](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena.zip)，[连接 Codex 或 Ollama](#用自己的需求生成网页)，点「新建对局」。在线示例和实测回放无需模型额度。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](guides/README.zh-Hant.md) · [日本語](guides/README.ja.md) · [Español](guides/README.es.md) · [Português](guides/README.pt-BR.md) · [العربية](guides/README.ar.md)
 
-[![AgentArena 咖啡点单示例，三种设计并排展示](docs/preview-zh.png)](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee)
+[![并排试用三版咖啡店首页](docs/preview-zh.png)](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee)
 
-## 先试一次 3+1
+## 从三版网页里选出喜欢的部分
 
-1. 打开[咖啡点单](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee)，在三版网页里各点一杯饮品，看看购物袋金额是否正确，再切换成手机预览。
-2. 可以先投票揭晓作者，也可以直接打开[融合工坊](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix)。试试 A 的布局、B 的主图和 C 的按钮。
-3. 预览 **D 版**，满意后导出单文件 HTML。两份方案融合时，结果是 **C 版**。
+在[咖啡店示例](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee)里点「按项融合」，可以分别指定布局、主视觉、标题、配色和主按钮来自哪一版。下图用了 A 的布局、B 的插画和 C 的按钮。改动选择，左侧预览就会更新。
 
-[![融合工坊将 A 的布局、B 的插画和 C 的按钮合成 D 版咖啡店首页](docs/fusion-zh.png)](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix)
+[![从 A、B、C 中选取组件，实时预览 D 版](docs/fusion-zh.png)](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix)
 
-打开[已框选四处的耳机示例](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#selection)，挪动选区或切换到按项融合，即可看见本地预览，不消耗额度。确认后，成品会保留在参赛方案下方。**导出 HTML** 保存可打开的网页，**下载说明 (.md)** 保存要求和源码。点单、购物和付款均为演示。
+想保留更小的细节？打开[已框选四处的耳机示例](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#selection)，删除 A 的「右耳罩」选区，观察 C 版有什么变化。每版最多框选四处。两版融合得到 C，三版融合得到 D。
 
-## 三种比赛，一个融合工坊
+- **导出 HTML** 保存完整网页。示例的点单和付款均为模拟操作。
+- **下载说明 (.md)** 保存框选要求和原始源码，方便交给开发者继续修改。
 
-| 入口 | 怎么玩 |
-| --- | --- |
-| 创意赛 | 用同一份需求探索不同设计。试试[会议助手](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#notes)、[大理三日游](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#trip)和[耳机商城](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#headphones)。 |
-| 还原赛 | [对照原图与两份网页](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#match)。自己开赛时，每份方案收到相同的截图和还原要求。 |
-| 性价比赛 | [先盲选，再看耗时、用量与费用](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#cost)。自己开赛时，选择不同模型，设定相同的输出目标。 |
-| 融合工坊 | 按项挑选组件，或在每张预览里框选最多四处。方案生成完就可以开始，无需先投票。 |
+还可以试试[会议助手](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#notes)、[大理三日游](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#trip)和[耳机商城](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#headphones)。还原赛和性价比赛展示同一轮耳机页面实测，另有[创意对比](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#creative)和[选中 B 的对局](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#forma)可以回放。
 
-还原赛和性价比赛从两个角度展示同一轮 Forma H1 实测。页面使用已记录的结果和折算费用，打开回放不会重新调用模型。另有两份早期记录，分别是[创意方向对比](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#creative)和[选中 B 的对局](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#forma)。
+## 用自己的需求生成网页
 
-## 选择运行方式
+1. **准备模型。** 安装 Node.js 22 或更新版本。登录支持 app-server 的新版 Codex CLI，或在本机 `127.0.0.1:11434` 启动 Ollama 并准备好对话模型。无需安装 npm 依赖。
+2. **启动完整版。** 解压 [AgentArena.zip](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena.zip)。Windows 用户双击 [Start.cmd](Start.cmd)，其他系统可在项目目录运行 `node server.mjs`。保留终端窗口，打开 [本机对战台](http://127.0.0.1:4766/?lang=zh-CN)。
+3. **生成和对比。** 点「新建对局」→「AI 生成」，选择比赛，填写需求，选 2–3 份方案及模型，点「开始盲选」。还原赛要上传参考图，创意赛可以用同一模型搭配不同设计方向，性价比赛需要不同模型。
+4. **融合并导出。** 喜欢某一版就直接导出。想组合多版，点「按项融合」或「框选融合」，选好要保留的部分和融合模型，点「用模型生成」。试用满意后再导出 HTML。
 
-| 想做什么 | 如何开始 |
-| --- | --- |
-| 试用示例、查看对局回放 | 打开[在线体验站](https://nickfast2025.github.io/AgentArena/?lang=zh-CN)，无需登录。 |
-| 断网时对比网页 | 保存 [AgentArena-Offline.html](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena-Offline.html)，双击用浏览器打开。 |
-| 选择模型生成或融合网页 | 下载并解压 [AgentArena.zip](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena.zip)，按下方说明启动本机服务。 |
+试试把这条需求粘贴到「创意赛」。
 
-三个版本均支持导出作品、导入可信的单文件 HTML，每份上限 240 KiB。自行部署静态体验站时，使用 [docs/index.html](docs/index.html)。
+> 为一家街角咖啡店设计手机和电脑都能用的首页。突出招牌冷萃、价格和营业时间。点击「选一杯」能选择饮品、加入购物袋并看到合计。
 
-**在本机生成新网页。** 需要 Node.js 22 或更新版本。模型可选择已登录、支持 app-server 的新版 Codex CLI，或运行在 `127.0.0.1:11434` 且能正常推理的 Ollama 对话模型。无需安装 npm 依赖。
+每份方案单独请求一次，使用模型融合会再请求一次。要停止服务，在终端按 Ctrl+C。
 
-Windows 用户解压后双击 [Start.cmd](Start.cmd)，运行期间保留启动窗口。已安装 Git 和 Node.js 的用户也可以在终端运行以下命令。
+### 其他运行方式
+
+- [在线体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN)或下载 [AgentArena-Offline.html](https://github.com/nickfast2025/AgentArena/releases/latest/download/AgentArena-Offline.html) 离线体验。两者和完整版都能导入可信的单文件 HTML，每份上限 240 KiB。
+- 自行部署静态站点可使用 [docs/index.html](docs/index.html)。[所有版本和发布说明](https://github.com/nickfast2025/AgentArena/releases)。
+- 已安装 Git 和 Node.js 的用户也可以从源码启动。
 
 ```sh
 git clone https://github.com/nickfast2025/AgentArena.git
@@ -52,7 +57,7 @@ cd AgentArena
 node server.mjs
 ```
 
-打开 [127.0.0.1:4766](http://127.0.0.1:4766/?lang=zh-CN)，点击「新建对局」，选两份或三份方案。创意赛允许同一模型使用不同设计方向，每份方案分别请求一次。要停止服务，在运行服务的终端按 Ctrl+C。
+### 可选设置
 
 | 可选环境变量 | 用途 |
 | --- | --- |

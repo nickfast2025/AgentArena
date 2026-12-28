@@ -1,4 +1,6 @@
-# AgentArena · Guía rápida
+# AgentArena 3+1 · Guía rápida
+
+**Crea con IA dos o tres prototipos web interactivos a partir de una descripción breve o una captura de pantalla.** Compara la fidelidad al original, el diseño para un mismo encargo o la calidad en relación con el coste. En el Estudio de fusión puedes combinar lo mejor de cada propuesta y exportar un único archivo HTML.
 
 [English](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [العربية](README.ar.md)
 

@@ -1,4 +1,6 @@
-# AgentArena · Guia rápido
+# AgentArena 3+1 · Guia rápido
+
+**Com uma descrição curta ou uma captura de tela, use IA para criar dois ou três protótipos interativos de uma página.** Compare a fidelidade ao original, o design para o mesmo pedido ou o custo-benefício de cada versão. No Estúdio de fusão, escolha as melhores partes e exporte tudo em um único arquivo HTML.
 
 [English](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [العربية](README.ar.md)
 

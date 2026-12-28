@@ -1,4 +1,6 @@
-# AgentArena クイックスタート
+# AgentArena 3+1 クイックスタート
+
+**短い説明や参考画像から、AI で操作できるウェブページを一度に 2〜3 案作れます。** 元画像との再現度、同じ依頼に対するデザイン、仕上がりに対する費用の 3 つの観点で比べます。合成スタジオで各案の好きな部分を選び、1 つの HTML ファイルにまとめられます。
 
 [English](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [العربية](README.ar.md)
 

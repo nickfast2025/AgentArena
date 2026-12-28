@@ -1,4 +1,6 @@
-# AgentArena · 快速入門
+# AgentArena 3+1 · 快速入門
+
+**輸入一句需求或上傳一張參考圖，用 AI 快速產生 2–3 版可互動的網頁設計稿。** 還原賽對照原圖，創意賽比較同一需求的不同設計，性價比賽先看效果再比費用。最後用融合工坊挑出各版亮點，合成一份可直接開啟的 HTML。
 
 [English](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [العربية](README.ar.md)
 
