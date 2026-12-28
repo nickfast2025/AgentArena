@@ -1,12 +1,15 @@
 # AgentArena 3+1
 
+**Blind-test AI-generated web pages and combine your favorite parts into one interactive HTML file.**
+
+- **3 ways to compare** — Try two or three pages side by side. Judge the design, check it against a screenshot, or vote before revealing model names, time and estimated cost.
+- **1 Fusion Studio** — Pick A’s layout, B’s illustration and C’s button, or draw boxes around the parts you want. Preview the result and export it as HTML.
+
+**AI 网页盲测与融合。** 比设计、还原度和成本，框选各版亮点，合成可交互的网页。[中文体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) · [中文说明](README.zh-CN.md)
+
+[Try without signing in](https://nickfast2025.github.io/AgentArena/?lang=en#coffee) · [Open Fusion Studio](https://nickfast2025.github.io/AgentArena/?lang=en#mix) · [Downloads and release notes](https://github.com/nickfast2025/AgentArena/releases)
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](guides/README.zh-Hant.md) · [日本語](guides/README.ja.md) · [Español](guides/README.es.md) · [Português](guides/README.pt-BR.md) · [العربية](guides/README.ar.md)
-
-**Try three web designs side by side. Combine the best parts into a fourth.**
-
-**一份需求，三版网页。** 先盲选，再把喜欢的部分合成第四版。[中文体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) · [中文使用说明](README.zh-CN.md)
-
-[Try the demo](https://nickfast2025.github.io/AgentArena/?lang=en#coffee) · [Open Fusion Studio](https://nickfast2025.github.io/AgentArena/?lang=en#mix) · [Downloads and release notes](https://github.com/nickfast2025/AgentArena/releases)
 
 [![AgentArena with three interactive coffee shop designs](docs/preview.png)](https://nickfast2025.github.io/AgentArena/?lang=en#coffee)
 
@@ -82,3 +85,7 @@ The interface follows your browser language on first use. The top menu remembers
 ## Build from source
 
 Edit the front end in [src/](src/) and run `node build.cjs` from the repository root. The build refreshes `app.js`, `style.css`, `Offline.html` and the GitHub Pages demo in `docs/index.html`. Node.js is the only build dependency.
+
+---
+
+[MIT License](LICENSE) · Copyright © 2026 nickfast2025

@@ -37,7 +37,7 @@ bundle('style.css',[get('core-v3.css'),get('zone.css'),get('regions.css'),get('g
 const fs=require('node:fs')
 const get=p=>fs.readFileSync(p,'utf8')
 
-const html=get('index.html').replace(/<link rel="stylesheet" href="([\w.]+)">/g,(_,path)=>'<style>'+get(path)+'</style>').replace(/<script src="([\w.]+)"><\/script>/g,(_,path)=>(path==='app.js'?'<script>window.ARENA_OFFLINE=true;</script>':'')+'<script>'+get(path).replace(/<\/script/ig,'<\\/script')+'</script>')
+const html=get('index.html').replace('<!doctype html>', '<!doctype html>\n<!--\n'+get('LICENSE')+'-->').replace(/<link rel="stylesheet" href="([\w.]+)">/g,(_,path)=>'<style>'+get(path)+'</style>').replace(/<script src="([\w.]+)"><\/script>/g,(_,path)=>(path==='app.js'?'<script>window.ARENA_OFFLINE=true;</script>':'')+'<script>'+get(path).replace(/<\/script/ig,'<\\/script')+'</script>')
 fs.mkdirSync('docs',{recursive:true})
 fs.writeFileSync('docs/index.html',html)
 fs.writeFileSync('Offline.html',html)

@@ -21,3 +21,7 @@
 Windows 可雙擊 [Start.cmd](../Start.cmd)。也可以在專案根目錄執行 `node server.mjs`，再開啟[本機服務](http://127.0.0.1:4766/?lang=zh-Hant)。按 Ctrl+C 可停止服務。
 
 Codex 會收到需求與選用的截圖。透過 Codex 融合會額外傳送所有參賽網頁的原始碼並使用帳號額度。請先移除敏感資訊。也可下載融合說明，留待稍後處理。匯出的 HTML 不受預覽沙盒限制，開啟前請檢查原始碼。
+
+---
+
+[MIT 授權條款](../LICENSE) · Copyright © 2026 nickfast2025

@@ -21,3 +21,7 @@ Descomprime el ZIP y abre [Offline.html](../Offline.html) para usar los ejemplos
 En Windows, haz doble clic en [Start.cmd](../Start.cmd). También puedes ejecutar `node server.mjs` en la raíz del proyecto y abrir la [página local](http://127.0.0.1:4766/?lang=es). Pulsa Ctrl+C para detener el servidor.
 
 Codex recibe las instrucciones y la captura opcional. Combinar con Codex envía además el código de todas las propuestas y consume una solicitud adicional. Elimina antes los datos sensibles. También puedes descargar las instrucciones de combinación. El HTML exportado se ejecuta fuera del entorno aislado de la vista previa. Revisa su código antes de abrirlo.
+
+---
+
+[Licencia MIT](../LICENSE) · Copyright © 2026 nickfast2025

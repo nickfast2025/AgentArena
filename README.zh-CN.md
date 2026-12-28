@@ -1,10 +1,13 @@
-# AgentArena 3+1 · 网页对战台
+# AgentArena 3+1 · AI 网页盲测与融合
+
+**同一份需求，并排试用 2–3 版 AI 生成的网页。先盲选，再把喜欢的部分合成一份可交互的 HTML。**
+
+- **3 种比赛**　创意赛比设计，还原赛对照原图，性价比赛投票后揭晓模型、耗时和估算费用。
+- **1 个融合工坊**　选 A 的布局、B 的插画、C 的按钮，或直接框选想保留的区域。预览满意后，导出单文件 HTML。
+
+[免登录体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) · [直接进入融合工坊](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix) · [版本下载和发布说明](https://github.com/nickfast2025/AgentArena/releases)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](guides/README.zh-Hant.md) · [日本語](guides/README.ja.md) · [Español](guides/README.es.md) · [Português](guides/README.pt-BR.md) · [العربية](guides/README.ar.md)
-
-**同一个需求，并排试用三版网页，再把喜欢的部分组合成第四版。**
-
-[在线体验](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee) · [直接进入融合工坊](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix) · [版本下载和发布说明](https://github.com/nickfast2025/AgentArena/releases)
 
 [![AgentArena 咖啡点单示例，三种设计并排展示](docs/preview-zh.png)](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee)
 
@@ -13,6 +16,8 @@
 1. 打开[咖啡点单](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#coffee)，在三版网页里各点一杯饮品，看看购物袋金额是否正确，再切换成手机预览。
 2. 可以先投票揭晓作者，也可以直接打开[融合工坊](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix)。试试 A 的布局、B 的主图和 C 的按钮。
 3. 预览 **D 版**，满意后导出单文件 HTML。两份方案融合时，结果是 **C 版**。
+
+[![融合工坊将 A 的布局、B 的插画和 C 的按钮合成 D 版咖啡店首页](docs/fusion-zh.png)](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#mix)
 
 打开[已框选四处的耳机示例](https://nickfast2025.github.io/AgentArena/?lang=zh-CN#selection)，挪动选区或切换到按项融合，即可看见本地预览，不消耗额度。确认后，成品会保留在参赛方案下方。**导出 HTML** 保存可打开的网页，**下载说明 (.md)** 保存要求和源码。点单、购物和付款均为演示。
 
@@ -80,3 +85,7 @@ AgentArena 面向单文件 HTML 原型，不会改写项目目录、创建 Git �
 ## 从源码构建
 
 修改 [src/](src/) 里的前端源码后，在仓库根目录运行 `node build.cjs`。构建脚本会更新 `app.js`、`style.css`、`Offline.html` 和 GitHub Pages 的 `docs/index.html`，只需安装 Node.js。
+
+---
+
+[MIT 许可证](LICENSE) · Copyright © 2026 nickfast2025
