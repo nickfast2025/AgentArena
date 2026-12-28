@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORMA — H1 Wireless</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#c6acff}
+body{margin:0;color:#faf8ff;background:#09080d;font-family:Arial,Helvetica,sans-serif}
+main{height:100svh;min-height:405px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 45% 54% at 52% 57%,#68409a 0%,#392855 39%,#1d142d 65%,transparent 100%),linear-gradient(120deg,#0a090f,#100c19 57%,#09080d)}
+header,nav,footer,button,.brand{display:flex;align-items:center}
+button{background:transparent;color:inherit;border:none;cursor:pointer;justify-content:center;gap:10px;font:inherit;transition:color .18s,background .18s,transform .18s}
+button:hover{color:var(--accent)}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+header,footer{position:absolute;left:4.8%;right:4.8%;justify-content:space-between;z-index:2}
+header{top:4.2%}
+.brand{gap:9px;letter-spacing:-1.5px;font-size:clamp(19px,2.4vw,32px);font-weight:bold}
+nav{gap:clamp(12px,3.2vw,50px);font-size:clamp(13px,1.45vw,20px);color:#d4cce0}
+nav button{padding:10px 0}
+.bag,.round{height:43px;min-width:43px;border:1px solid #ffffff4a;border-radius:30px;position:relative}
+.bag:hover,.round:hover{background:#ffffff17}
+.bag b{background:var(--accent);position:absolute;right:-5px;top:-3px;border-radius:50%;font-size:12px;line-height:18px;width:18px;color:black}
+.bag b:empty{display:none}
+.word{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%) skewX(-11deg);width:89%;filter:drop-shadow(0 0 55px #b882ff29)}
+.product{max-width:72vw;height:83%;width:auto;position:absolute;left:50%;top:52.7%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+footer{bottom:6.7%;align-items:end}
+h1{font-size:clamp(26px,3.65vw,65px);margin:0;letter-spacing:-.06em;line-height:1.05}
+h1 span{color:var(--accent);font-weight:normal;margin:0 .07em}
+p{margin:10px 0 0;font-size:clamp(13px,1.5vw,21px);color:#c9c3d5;line-height:1.4}
+.cta{padding:17px 25px;background:var(--accent);border-radius:60px;color:#130d1e;font-weight:bold;font-size:clamp(15px,1.7vw,24px);letter-spacing:-.03em;gap:22px}
+.cta:hover{background:white;transform:translateY(-2px);color:#110d17}
+.cta svg{width:1.15em}
+dialog{width:min(420px,94vw);padding:28px;background:#1b1625;color:white;border:1px solid #ffffff26;border-radius:26px}
+dialog::backdrop{background:#060410bf;backdrop-filter:blur(12px)}
+dialog h2{margin:8px 0 25px;font-size:29px;letter-spacing:-1.2px}
+dialog .round{float:right;font-size:26px}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff24;padding:15px 0}
+dd{margin:0;text-align:right}
+dt{color:#c6bcd6}
+dialog .cta{margin-top:24px;width:100%;font-size:17px}
+dialog p{font-size:16px}
+dialog small{color:#bea4ff;letter-spacing:2px}
+@media(max-aspect-ratio:1/1){.product{height:auto;width:min(89vw,64svh);max-width:unset;top:46%}.word{top:44%}footer{flex-wrap:wrap;gap:23px;margin:auto;text-align:center;justify-content:center}footer div{width:100%}h1{font-size:36px}p{font-size:15px}nav{margin-left:auto;margin-right:15px}.cta{padding:14px 24px}.brand svg{width:27px}.brand{gap:4px}.bag{height:36px;min-width:36px}}
+@media(max-width:440px){nav{gap:10px;font-size:12px}footer{bottom:4%}.brand{font-size:17px}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){.cta{padding:12px 18px}.product{height:77%;top:53.8%}footer{bottom:5%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 42 34" width="39" height="34" fill="currentColor" aria-hidden="true"><path id="logo" d="M0 33 17 2H28L11 33ZM16 33 33 2H42L36.5 12H31L28.5 16H34L29 25H23.5L19 33Z"/></svg>Forma</div>
+<nav><button data-tab="sound">Sound</button><button data-tab="design">Design</button><button data-tab="specs">Tech specs</button></nav>
+<button class="bag" aria-label="Shopping bag" data-tab="bag"><svg width="21" height="23" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7H19L20.5 21H1.5L3 7Z"/><path d="M7 9V6a4 4 0 0 1 8 0v3"/></svg><b></b></button>
+</header>
+<svg class="word" aria-hidden="true" viewBox="0 0 978 170">
+<defs><linearGradient id="title" x2="0" y2="1"><stop stop-color="#e0d2ff"/><stop offset=".64" stop-color="#bea2fc"/><stop offset="1" stop-color="#9777d5"/></linearGradient></defs>
+<g fill="url(#title)" fill-rule="evenodd">
+<path d="M0 5H158V45H53V71H140V108H53V165H0Z"/>
+<path d="M256 1C323 1 355 28 355 85S323 169 256 169 157 142 157 85 189 1 256 1ZM256 42Q211 42 211 85T256 128 301 85 256 42Z"/>
+<path d="M367 5H476C527 5 547 23 547 60Q547 94 514 106L553 165H493L462 115H420V165H367ZM420 44V77H472Q493 77 493 60T472 44Z"/>
+<path d="M563 165V5H636L674 94 710 5H782V165H730V70L690 165H655L614 70V165Z"/>
+<path d="M789 165 854 5H916L978 165H923L913 136H851L840 165ZM863 100H901L883 47Z"/>
+</g></svg>
+<svg class="product" role="img" aria-label="H1 over-ear headphones in lunar silver and lilac" viewBox="0 0 600 600">
+<defs>
+<linearGradient id="band" x1=".05" y1=".55" x2=".86" y2=".1"><stop stop-color="#30293c"/><stop offset=".15" stop-color="#998eb0"/><stop offset=".29" stop-color="#c4b4d8"/><stop offset=".43" stop-color="#695e7c"/><stop offset=".62" stop-color="#e0daef"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#b3acbc"/></linearGradient>
+<linearGradient id="shell" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#b9aec9"/><stop offset=".15" stop-color="#494152"/><stop offset=".22" stop-color="#a89eba"/><stop offset=".39" stop-color="#fdfbff"/><stop offset=".49" stop-color="#91859f"/><stop offset=".8" stop-color="#514662"/><stop offset=".94" stop-color="#ada0c2"/><stop offset="1" stop-color="#fefcff"/></linearGradient>
+<linearGradient id="stem"><stop stop-color="#150e20"/><stop offset=".12" stop-color="#fdf7ff"/><stop offset=".25" stop-color="#9b94a9"/><stop offset=".44" stop-color="#322c3a"/><stop offset=".64" stop-color="#494159"/><stop offset=".77" stop-color="#eee5ff"/><stop offset=".9" stop-color="#bdadcb"/><stop offset="1" stop-color="#352a45"/></linearGradient>
+<linearGradient id="rear" x1=".35" y1="0" x2=".68" y2="1"><stop stop-color="#e7e0f3"/><stop offset=".08" stop-color="#b2a7c9"/><stop offset=".31" stop-color="#726580"/><stop offset=".53" stop-color="#33283f"/><stop offset=".8" stop-color="#1c1529"/><stop offset=".94" stop-color="#654e86"/><stop offset="1" stop-color="#c59fff"/></linearGradient>
+<radialGradient id="pad" cx=".59" cy=".54" r=".59"><stop stop-color="#100d18"/><stop offset=".48" stop-color="#201828"/><stop offset=".65" stop-color="#382e45"/><stop offset=".8" stop-color="#695e76"/><stop offset=".94" stop-color="#a095af"/><stop offset="1" stop-color="#746488"/></radialGradient>
+<linearGradient id="rim" x1=".25" x2=".67" y2="1"><stop stop-color="white"/><stop offset=".03" stop-color="#ccc5d8"/><stop offset=".12" stop-color="#716777"/><stop offset=".27" stop-color="#fdfcff"/><stop offset=".45" stop-color="#b1a5bd"/><stop offset=".61" stop-color="#4d435b"/><stop offset=".69" stop-color="#241c30"/><stop offset=".8" stop-color="#3a3047"/><stop offset=".93" stop-color="#8d71b4"/><stop offset="1" stop-color="#e2c5ff"/></linearGradient>
+<radialGradient id="face" cx=".28" cy=".18" r=".87"><stop stop-color="#fcfaff"/><stop offset=".37" stop-color="#d8d3e3"/><stop offset=".68" stop-color="#aaa2b9"/><stop offset=".87" stop-color="#91859f"/><stop offset="1" stop-color="#766988"/></radialGradient>
+<linearGradient id="glow" x1=".07" y1=".08" x2=".83" y2="1"><stop stop-color="#fff"/><stop offset=".24" stop-color="white" stop-opacity=".04"/><stop offset=".76" stop-color="#372656" stop-opacity="0"/><stop offset="1" stop-color="#e6c7ff"/></linearGradient>
+<linearGradient id="inside" x1="1" x2="0" y2=".39"><stop stop-color="#171220"/><stop offset=".9" stop-color="#42374e"/><stop offset="1" stop-color="#5d506c"/></linearGradient>
+<linearGradient id="innerBand" x1="0" x2=".97" y2=".2"><stop stop-color="#b6a6d0"/><stop offset=".2" stop-color="#594c66"/><stop offset=".46" stop-color="#271e32"/><stop offset=".65" stop-color="#20192b"/><stop offset=".89" stop-color="#41344f"/><stop offset="1" stop-color="#9584aa"/></linearGradient>
+<pattern id="mesh" width="3.4" height="3" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".78" fill="#07050d"/><circle cx="2.5" cy="2.2" r=".78" fill="#110f15"/></pattern>
+<pattern id="ridges" width="2.2" height="8" patternUnits="userSpaceOnUse"><rect width=".75" height="8" fill="#241e31" opacity=".85"/></pattern>
+<filter id="noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="shadow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+<path id="arch" d="M52 293C47 242 48 179 73 125C105 54 174 15 269 10C369 5 463 42 499 119C523 168 519 223 512 264L489 261C494 218 485 171 457 132C421 82 353 61 277 63C191 65 132 92 101 146C78 186 73 233 77 291Z"/>
+<path id="cup" d="M-102 -78Q-95 -135 -44 -142C-10 -147 31 -143 52 -136C93 -123 109 -90 109 -35L107 54C104 113 79 142 31 146C10 148 -32 145 -54 138C-97 126 -110 89 -110 39Z"/>
+<path id="cush" d="M-82 -90C-73 -134 -40 -154 0 -150C58 -145 87 -109 87 -44L84 52C80 115 58 147 9 148C-41 149 -87 116 -88 55Z"/>
+</defs>
+<g transform="rotate(-19 300 295) translate(11 0)">
+<!-- Crown and perforated suspension -->
+<path d="M66 268C66 103 138 21 281 24C423 27 502 98 500 239L480 216C465 140 377 83 271 86C152 89 91 143 80 254Z" fill="url(#innerBand)" stroke="#9f90ae"/>
+<path d="M77 206C97 83 190 50 284 51C389 52 469 118 482 199Q425 77 267 87Q123 88 77 206" fill="url(#mesh)" opacity=".65"/>
+<use href="#arch" fill="url(#band)" stroke="#eee5ff" stroke-width="1.6"/>
+<use href="#arch" fill="url(#mesh)" opacity=".2"/>
+<path d="M63 254C50 100 128 25 279 19C390 14 479 61 502 155" fill="none" stroke="#ffffff" opacity=".58" stroke-width="1.5"/>
+<path d="M478 110C511 159 514 225 507 261L494 260Q506 166 478 110" fill="#514765" opacity=".35"/>
+<path d="M52 268Q63 274 76 268L76 302H53Z" fill="url(#stem)"/><path d="M489 232Q503 236 516 232L512 292H487Z" fill="url(#stem)"/>
+<path d="M51 259Q63 265 76 259L77 272Q65 278 51 272Z" fill="url(#shell)"/>
+<path d="M491 223Q504 229 517 225L516 237Q501 241 490 236Z" fill="url(#shell)"/>
+<!-- Far cup -->
+<g transform="translate(151 393) rotate(-18)">
+<use href="#cush" transform="translate(-26 -3)" fill="url(#rim)" stroke="#ddd0f5" stroke-width="1.5"/>
+<use href="#cush" fill="url(#rear)" stroke="#181421" stroke-width="2"/>
+<use href="#cush" transform="translate(26 2)" fill="url(#rear)"/>
+<use href="#cush" transform="translate(49 0) scale(.91 .98)" fill="url(#pad)"/>
+<use href="#cush" transform="translate(48 2) scale(.80 .93)" stroke="#d8c6f4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".53" fill="none"/>
+<use href="#cush" transform="translate(55 4) scale(.59 .73)" fill="#1a1520" stroke="#58496c" stroke-width="3"/>
+<use href="#cush" transform="translate(67 3) scale(.42 .65)" fill="url(#inside)"/>
+<use href="#cush" transform="translate(67 3) scale(.42 .65)" fill="url(#mesh)"/>
+<path d="M-70 -85Q-78 -23 -74 18" fill="none" stroke="#0f0c18" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 6"/>
+<path d="M-32 -146Q-104 -159 -108 -47" fill="none" stroke="#fbfaff" opacity=".84" stroke-width="1.9"/>
+<path d="M-103 48Q-101 132 -26 142" stroke="#d4a9ff" stroke-width="2" fill="none" opacity=".74"/>
+</g>
+<!-- Near cup -->
+<g transform="translate(433 413) rotate(28)">
+<ellipse rx="122" ry="140" cx="-98" cy="25" opacity=".52" filter="url(#shadow)" fill="#100c19"/>
+<use href="#cush" transform="translate(-73 3) scale(1.1 1.055)" fill="url(#rear)" stroke="#dfcbff" stroke-width="1.3"/>
+<use href="#cush" transform="translate(-58 3) scale(1.1 1.055)" fill="url(#rear)" stroke="#1e162c" stroke-width="1.5"/>
+<use href="#cush" transform="translate(-56 3) scale(1.1 1.055)" fill="url(#rear)" stroke="#b5a4cd" stroke-width="1" stroke-dasharray="2 2.5"/>
+<use href="#cush" transform="translate(-32 2) scale(1.1 1.055)" fill="url(#rear)"/>
+<use href="#cup" transform="translate(-9 0) scale(1.02 1.04)" fill="#110f18" stroke="#1f1925" stroke-width="2.7"/>
+<use href="#cup" transform="translate(-4 0) scale(1.02 1.04)" fill="url(#rim)" stroke="#dfd5ef"/>
+<use href="#cup" transform="translate(14 1) scale(1.05 1.04)" fill="url(#rim)" stroke="#47384f" stroke-width="1.4"/>
+<g transform="translate(47 -143) rotate(7)"><rect x="-16" y="-8" width="32" height="15" rx="5" fill="url(#stem)"/><rect x="-16" y="-8" width="32" height="15" rx="5" fill="url(#ridges)"/><path d="M-15 -7H14" stroke="white"/></g>
+<use href="#cup" transform="translate(19 0)" fill="url(#rim)" stroke="url(#glow)" stroke-width="2"/>
+<use href="#cup" transform="translate(30 -2) scale(.936 .945)" fill="url(#face)" stroke="url(#glow)" stroke-width="2"/>
+<use href="#cup" transform="translate(30 -2) scale(.936 .945)" fill="url(#glow)" opacity=".47"/>
+<clipPath id="clip"><use href="#cup" transform="translate(30 -2) scale(.935 .944)"/></clipPath>
+<g clip-path="url(#clip)"><rect x="-125" y="-171" width="271" height="335" filter="url(#noise)" opacity=".13"/></g>
+<path d="M-85 -69L-90 -5M-90 56L-88 74" fill="none" stroke="#221931" stroke-linecap="round" stroke-width="3.4" stroke-dasharray=".1 5.4"/>
+<path d="M100 -102Q122 -86 123 -48" fill="none" stroke="#453953" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 4"/>
+<path d="M-68 80Q-55 143 35 138" fill="none" stroke="#f5dfff" opacity=".7" stroke-width="1.3"/>
+<use href="#logo" transform="translate(5 -18) scale(1.16 1.21)" fill="#ede6fd" opacity=".85"/>
+<use href="#logo" transform="translate(5 -19.5) scale(1.16 1.21)" fill="#4a4158"/>
+<rect width="23" height="5" x="-27" y="141" rx="2.5" fill="#181424" transform="rotate(9)"/>
+</g>
+</g>
+</svg>
+<footer>
+<div><h1>H1 <span>/</span> Wireless</h1><p>Adaptive noise cancellation.</p></div>
+<button class="cta" data-tab="buy">Buy now · $349 <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4H20V20"/></svg></button>
+</footer>
+</main>
+<dialog><button class="round" aria-label="Close" onclick="this.closest('dialog').close()">×</button><small>FORMA / H1</small><h2></h2><section></section><button class="cta" id="action"></button></dialog>
+<script>
+const modal=document.querySelector('dialog'),action=document.getElementById('action');
+let bag=0;
+function show(id){
+ const details='<dl><div><dt>Finish</dt><dd>Lunar silver</dd></div><div><dt>Fit</dt><dd>Over-ear</dd></div><div><dt>Connection</dt><dd>Wireless</dd></div><div><dt>Noise control</dt><dd>Adaptive ANC</dd></div></dl>';
+ const pages={
+ sound:['Sound','<p>Adaptive noise cancellation softens the world outside, so you can hear every detail of the music inside.</p>','View tech specs','specs'],
+ design:['Design','<p>Lunar silver ear cups meet a soft lilac suspension band. Cushioned edges create a gentle, immersive over-ear seal.</p>','Explore H1 · $349','buy'],
+ specs:['Tech specs',details,'Explore H1 · $349','buy'],
+ buy:['H1 Wireless',details,bag?'View shopping bag':'Add to bag · $349','add'],
+ bag:bag?['Shopping bag','<dl><div><dt>H1 Wireless × 1</dt><dd>$349</dd></div><div><dt>Finish</dt><dd>Lunar silver</dd></div></dl><p>Demo store. Checkout is disabled.</p>','Remove item','remove']:['Shopping bag','<p>Your bag is empty.</p>','Explore H1 · $349','buy']
+ };
+ const [name,copy,label,next]=pages[id];
+ modal.querySelector('h2').textContent=name;
+ modal.querySelector('section').innerHTML=copy;
+ action.textContent=label;
+ action.onclick=()=>{if(next==='add'||next==='remove'){bag=next==='add'?1:0;document.querySelector('.bag b').textContent=bag||'';show('bag')}else show(next)};
+ if(!modal.open)modal.showModal();
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+</script>
+</body>
+</html>
+

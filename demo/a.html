@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma H1 — Pure Silence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#181817;background:#f6f5ef;font-family:Arial,Helvetica,sans-serif}
+main{position:relative;overflow:hidden;min-height:100svh;background:radial-gradient(ellipse at 74% 52%,#dedcd3 0,transparent 51%),linear-gradient(115deg,#f9f8f3,#efeee7);display:flex;align-items:center;padding:88px 6vw 53px}
+header{display:flex;align-items:center;justify-content:space-between;position:absolute;top:0;width:100%;left:0;padding:2.5vw 5.8vw;z-index:2}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:none;padding:0}
+button:hover{opacity:.7}
+button:focus-visible{outline:2px solid #ef531e;outline-offset:4px}
+.mark{display:flex;align-items:center;font-size:clamp(22px,2.5vw,44px);font-weight:700;letter-spacing:-.064em;gap:8px}
+.mark svg{width:1.07em;height:1.07em}
+nav{display:flex;gap:3.2vw;align-items:center;font-size:clamp(13px,1.35vw,22px);font-weight:500;letter-spacing:-.035em}
+#bag{display:flex;align-items:center;gap:7px}
+#bag svg{width:1.45em;height:1.45em}
+.copy{z-index:1}
+.kicker{display:flex;align-items:center;gap:.85em;font-weight:600;font-size:clamp(11px,1.12vw,20px);letter-spacing:.2em}
+.kicker:before{content:"";width:2.4em;height:2px;background:#ef581d}
+h1{font-size:clamp(80px,10.75vw,250px);line-height:.87;letter-spacing:-.074em;font-weight:600;margin:.21em 0 .235em -.045em}
+h1 span{color:#f4551b}
+p{font-size:clamp(15px,1.75vw,38px);line-height:1.45;letter-spacing:-.026em;color:#555450;margin:0}
+.buy{background:#171715;color:white;padding:1em 1.52em;font-size:clamp(15px,1.57vw,27px);font-weight:500;display:inline-flex;gap:1.5em;align-items:center;letter-spacing:-.022em;border-radius:55px;margin-top:2vw}
+.buy svg{width:1.33em;height:1.33em}
+.hero{position:absolute;right:1.4vw;width:56vw;top:53%;transform:translateY(-48.5%);overflow:visible;max-height:min(84vh,100svh - 109px)}
+#set{transition:filter .43s}
+.choices{position:absolute;bottom:3.6%;right:6vw;display:flex;align-items:center;gap:1.23vw}
+.choices button{background:var(--swatch);height:clamp(18px,1.9vw,40px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+button[aria-pressed=true]{outline:1.3px solid #222;outline-offset:3px}
+#color{margin-right:6px;letter-spacing:-.025em;font-size:clamp(13px,1.33vw,24px)}
+dialog{padding:36px;border:none;border-radius:24px;width:min(425px,88vw);background:#faf9f5;box-shadow:0 25px 95px #0002;color:inherit}
+dialog::backdrop{background:#13120f55;backdrop-filter:blur(4px)}
+dialog p{font-size:17px;white-space:pre-line}dialog h2{font-size:30px;letter-spacing:-.05em;margin:0 0 18px}
+dialog button{margin-top:22px!important}
+#close{position:absolute;right:21px;top:0;font-size:24px}
+@media(max-aspect-ratio:6/5),(max-width:700px){
+main{flex-direction:column;align-items:stretch;padding:84px 7vw 26px}
+header{padding:22px 7vw}nav{gap:4vw}#bag span{display:none}
+h1{font-size:17vw;margin-top:.15em}
+.buy{margin-top:16px}
+.hero{position:relative;inset:auto;margin:-7vw -4vw -5vw auto;transform:none;width:min(86vw,56vh)}
+.choices{position:static;justify-content:center;gap:15px}
+}
+</style>
+<main>
+<header>
+<div class="mark"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M0 30 12 2H31L28 9H16L7 30ZM11 30l7-17h9l-3 7h-3l-4 10Z"/></svg>Forma</div>
+<nav><button id="details">Tech specs</button><button id="about">Our story</button><button id="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 7.5h15l1 13h-17zM8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>Bag (<b id="count">0</b>)</span></button></nav>
+</header>
+<section class="copy">
+<div class="kicker">FORMA H1</div>
+<h1>Pure<br>Silence<span>.</span></h1>
+<p>Adaptive noise cancellation.<br>Nothing between you and the music.</p>
+<button id="buy" class="buy">Buy now &nbsp; $349 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
+</section>
+<svg class="hero" viewBox="0 0 600 640" role="img" aria-label="Forma H1 over-ear headphones">
+<defs>
+<linearGradient id="rim" x2=".91" y2=".34"><stop stop-color="#121313"/><stop offset=".16" stop-color="#545553"/><stop offset=".25" stop-color="#1e1f20"/><stop offset=".65" stop-color="#08090a"/><stop offset=".88" stop-color="#343636"/><stop offset="1" stop-color="#090a0a"/></linearGradient>
+<linearGradient id="band" x2=".58" y2=".75"><stop stop-color="#565754"/><stop offset=".12" stop-color="#303130"/><stop offset=".21" stop-color="#131415"/><stop offset=".41" stop-color="#050506"/><stop offset=".75" stop-color="#383a39"/><stop offset=".97" stop-color="#161717"/><stop offset="1" stop-color="#060708"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1b1b1c"/><stop offset=".09" stop-color="#b1b0aa"/><stop offset=".16" stop-color="#686968"/><stop offset=".21" stop-color="#414343"/><stop offset=".53" stop-color="#2c2d2d"/><stop offset=".81" stop-color="#0b0b0b"/><stop offset=".95" stop-color="#404141"/><stop offset="1" stop-color="#131415"/></linearGradient>
+<radialGradient id="cushion" fx=".29" fy=".18" r=".78"><stop stop-color="#8b8c88"/><stop offset=".16" stop-color="#4a4b49"/><stop offset=".47" stop-color="#232425"/><stop offset=".78" stop-color="#0a0b0b"/><stop offset=".97" stop-color="#171819"/><stop offset="1" stop-color="#363736"/></radialGradient>
+<radialGradient id="shell" cx=".23" cy=".12" r=".95"><stop stop-color="#626360"/><stop offset=".35" stop-color="#3b3c3a"/><stop offset=".89" stop-color="#1c1d1e"/><stop offset="1" stop-color="#101111"/></radialGradient>
+<radialGradient id="hole" cx=".8" cy=".72" r=".73"><stop stop-color="#363736"/><stop offset=".56" stop-color="#141516"/><stop offset="1" stop-color="#010102"/></radialGradient>
+<linearGradient id="shine" x1=".1" y1=".05" x2=".6" y2="1"><stop stop-color="#f5f5ee" stop-opacity=".53"/><stop offset=".49" stop-color="#999" stop-opacity=".1"/><stop offset=".79" stop-color="#010101"/><stop offset="1" stop-color="#686868"/></linearGradient>
+<radialGradient id="shade"><stop stop-color="#29251f" stop-opacity=".42"/><stop offset="1" stop-color="#29251f" stop-opacity="0"/></radialGradient>
+<pattern id="mesh" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#000" opacity=".65"/></pattern>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+<path id="pillow" d="M-94-9C-94-94-62-131 0-131S94-98 94-9V10C94 95 62 131 0 131S-94 96-94 10Z"/>
+</defs>
+<ellipse cx="303" cy="584" rx="227" ry="25" fill="url(#shade)" opacity=".55"/>
+<ellipse cx="364" cy="580" rx="108" ry="12" fill="url(#shade)" opacity=".45"/>
+<g id="set">
+<g transform="translate(0 -4) rotate(21 307 298)">
+<!-- Spring band and its underside -->
+<path fill="url(#rim)" d="M61 322 66 239C80 85 158 17 282 17 417 17 491 98 503 241l-4 106-42-6c-1-67 11-136-20-188C392 71 263 48 198 107c-48 44-66 96-61 220Z"/>
+<path fill="url(#band)" d="M76 331c1-84-4-180 63-249 50-50 105-64 156-64 136 0 205 96 208 213l-1 66-36-7C468 138 408 70 313 70c-104 0-165 67-170 170l-4 89z"/>
+<path fill="#080909" d="M86 273 91 209C109 67 207 35 292 37c106 2 185 79 186 215l-13-4C453 108 394 77 309 77c-84 0-153 63-161 164l-4 37Z"/>
+<path fill="url(#rim)" d="M68 239C87 70 187 9 304 19 190 23 99 83 94 247l-4 62-30-2Z"/>
+<path d="M66 253C75 85 167 16 285 18c129 2 210 81 218 215" fill="none" stroke="url(#shine)" stroke-width="3"/>
+<path d="M97 191C123 75 207 38 287 41" fill="none" stroke="#646563" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M72 236 142 247l-1 8-71-9z" fill="#090a0a"/>
+<path d="M74 244 136 253l-3 100-67-15z" fill="url(#metal)"/>
+<!-- Far ear pad -->
+<g transform="translate(142 376) rotate(-12)">
+<use href="#pillow" x="-20" fill="#0b0c0d"/>
+<use href="#pillow" x="-12" fill="url(#rim)" stroke="#363837"/>
+<use href="#pillow" x="2" fill="#070707"/>
+<use href="#pillow" x="18" fill="url(#band)" stroke="#333"/>
+<use href="#pillow" x="37" fill="url(#cushion)"/>
+<use href="#pillow" x="60" fill="url(#cushion)" stroke="url(#shine)" stroke-width="1.4"/>
+<use href="#pillow" x="63" fill="url(#mesh)" opacity=".21"/>
+<use href="#pillow" transform="translate(75 1) scale(.56 .666)" fill="url(#hole)" stroke="url(#shine)" stroke-width="4"/>
+<use href="#pillow" transform="translate(75 1) scale(.55 .655)" fill="url(#mesh)"/>
+<use href="#pillow" transform="translate(67 1) scale(.835 .85)" fill="none" stroke="#000" stroke-dasharray="1 4" opacity=".5"/>
+</g>
+<!-- Near pad, hinges, ear cup -->
+<g transform="translate(406 382) rotate(9)">
+<use href="#pillow" transform="translate(-42 9) scale(.98 1.048)" fill="url(#cushion)" stroke="url(#shine)" stroke-width="1.3"/>
+<use href="#pillow" transform="translate(-39 9) scale(.98 1.048)" fill="url(#mesh)" opacity=".22"/>
+<use href="#pillow" transform="translate(-30 7) scale(.98 1.048)" fill="none" stroke="#020202" stroke-width="2" opacity=".68"/>
+<use href="#pillow" transform="translate(-27 7) scale(.98 1.048)" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="2 4" opacity=".45"/>
+<use href="#pillow" transform="translate(-7 5) scale(1.02 1.045)" fill="url(#cushion)"/>
+<use href="#pillow" transform="translate(16 2) scale(1.045 1.045)" fill="#090a0b" stroke="#383938" stroke-width="3.3"/>
+<use href="#pillow" transform="translate(23 1) scale(1.05 1.046)" fill="url(#shell)" stroke="url(#shine)" stroke-width="2"/>
+<use href="#pillow" transform="translate(37 -1) scale(1.05 1.038)" fill="#040505"/>
+<use href="#pillow" transform="translate(43 -1) scale(1.06 1.032)" fill="url(#shell)" stroke="url(#shine)" stroke-width="1.8"/>
+<use href="#pillow" transform="translate(60 -3) scale(.968 .98)" fill="url(#shell)" stroke="url(#shine)" stroke-width="1.8"/>
+<use href="#pillow" transform="translate(62 -4) scale(.937 .955)" fill="url(#shell)" stroke="#090a0b" stroke-width="1.2"/>
+<use href="#pillow" transform="translate(62 -4) scale(.92 .943)" fill="url(#shell)" filter="url(#grain)" opacity=".29"/>
+<path fill="#a4a5a0" transform="translate(46 -17) scale(1.15)" d="M0 30 12 2H31L28 9H16L7 30ZM11 30l7-17h9l-3 7h-3l-4 10Z"/>
+<rect x="-66" y="18" width="9" height="40" rx="4" fill="#030303" transform="rotate(-7 -66 18)"/>
+<rect x="-66" y="17" width="6" height="37" rx="3" fill="url(#metal)" transform="rotate(-7 -66 18)"/>
+<circle cx="-49" cy="74" r="2.5" fill="#ed642e"/>
+<path d="M-20 105l16 10" stroke="#090909" stroke-width="6" stroke-linecap="round"/>
+</g>
+<path d="M458 207Q463 229 458 301L468 328Q486 336 502 312L506 203Z" fill="url(#metal)" stroke="#141415" stroke-width="2"/>
+<path d="M445 155Q459 206 456 265Q471 286 502 268C507 222 503 186 493 152Z" fill="url(#rim)" stroke="url(#shine)" stroke-width="1.2"/>
+<path d="M455 263Q477 277 503 264" stroke="#171818" stroke-width="5" fill="none"/>
+<path d="M455 263Q477 277 503 264" stroke="#8d8d88" stroke-width="1" fill="none"/>
+<path d="M468 179 495 178" stroke="#ccc" opacity=".3" stroke-width="2"/>
+</g></g>
+</svg>
+<div class="choices"><span id="color">Graphite</span>
+<button aria-label="Graphite" style="--swatch:#292929" aria-pressed="true"></button>
+<button aria-label="Sage" style="--swatch:#838e74" aria-pressed="false"></button>
+<button aria-label="Clay" style="--swatch:#bf7654" aria-pressed="false"></button>
+</div>
+</main>
+<dialog id="modal"><button aria-label="Close" id="close">×</button><h2></h2><p></p><button class="buy" id="action">Done</button></dialog>
+<script>
+const el = id => document.getElementById(id);
+const colors = [...document.querySelectorAll('.choices button')];
+const basket = [];
+colors.forEach((button,index) => button.onclick = () => {
+  colors.forEach(b => b.setAttribute('aria-pressed',String(b===button)));
+  el('color').textContent = button.getAttribute('aria-label');
+  el('set').style.filter = ['none','brightness(1.8) sepia(.6) hue-rotate(43deg) saturate(.9)','brightness(2.2) sepia(1) hue-rotate(-24deg) saturate(1.7)'][index];
+});
+function show(title,details,remove=false){
+  const dialog = el('modal');
+  dialog.querySelector('h2').textContent = title;
+  dialog.querySelector('p').textContent = details;
+  el('action').textContent = remove ? 'Empty bag' : 'Got it';
+  el('action').onclick = () => {
+    if(remove) { basket.length=0; el('count').textContent='0'; }
+    dialog.close();
+  };
+  dialog.showModal();
+}
+el('close').onclick = () => el('modal').close();
+el('about').onclick = () => show('Our story','Forma began with a question. How much can we take away and still hear every detail? The H1 is our first answer.');
+el('details').onclick = () => show('Forma H1','Adaptive noise cancellation\n40 mm dynamic drivers\n40 hours of playback\nUSB-C fast charging\nBluetooth 5.4');
+el('bag').onclick = () => show('Your bag',basket.length ? basket.map(c=>'Forma H1 · '+c+'   $349').join('\n')+'\n\nTotal   $'+basket.length*349+'\nDemo store · No orders processed.' : 'Your bag is empty.', basket.length>0);
+el('buy').onclick = () => {basket.push(el('color').textContent); el('count').textContent=basket.length; el('bag').click()};
+</script>
+</html>

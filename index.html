@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentArena 3+1 · 网页对战台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect fill='%235e50ed' width='36' height='36' rx='10'/%3E%3Cpath fill='white' d='M4 27 16 7h6L10 27zm10 0 9-16 9 16h-7l-2-5-3 5Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reference.css">
+<link rel="stylesheet" href="stats.css">
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#arena" aria-label="AgentArena 首页"><svg viewBox="0 0 38 38" width="36" height="36"><rect width="38" height="38" rx="11" fill="#6252ec"/><path fill="white" d="M4 28 16.5 7h6.4L10.4 28zm10 0 9.5-16.4L33 28h-7l-2.5-5-3 5Z"/></svg>AgentArena</a>
+<nav aria-label="页面"><button data-act="home" class="active"><i data-i="battle"></i>对战台</button><button data-act="history"><i data-i="history"></i>历史</button><button data-act="rank"><i data-i="trophy"></i>排行榜</button></nav>
+<div class="right"><button id="status" data-act="info"><span></span><b>离线模式</b></button><button class="icon" data-act="help" title="使用帮助"><i data-i="help"></i></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><div class="title"><span class="signature">3<span>+</span>1</span><h1>三种比赛，自由融合</h1></div></div>
+<div class="create"><button class="outline" data-act="picture" id="picture" hidden><i data-i="photo"></i>用截图出题</button><button class="primary" data-act="new"><i data-i="plus"></i>新建对局</button></div></div>
+<section id="launch" aria-label="三种比赛和融合"></section>
+<div id="quick"><div id="sampleTray" role="group" aria-label="快速体验"></div><span id="hint" aria-live="polite"></span></div>
+<section class="brief">
+<div class="prompt"><span id="tag">示例对局</span><span id="prompt"></span><button class="icon" title="用这个需求新建对局" aria-label="用这个需求新建对局" data-act="edit"><i data-i="edit"></i></button></div>
+<button data-act="viewref" class="outline" hidden id="viewref"><img alt="">参考图</button>
+<div class="seg" id="views"><button data-act="desktop" class="active" title="桌面预览"><i data-i="desktop"></i>桌面</button><button data-act="phone" title="手机预览"><i data-i="phone"></i>手机</button></div>
+</section>
+<div id="stage"></div>
+<div id="action"></div>
+<section id="stats"></section>
+</main>
+<dialog id="modal"><div class="dialogTop"><h2></h2><button class="icon" title="关闭" data-act="close"><i data-i="x"></i></button></div><div id="inside"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="reference.js"></script>
+<script src="stats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
