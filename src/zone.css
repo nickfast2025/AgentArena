@@ -1,0 +1,14 @@
+.az-surface{--az:var(--zone,#5d4ae9);position:absolute;z-index:2;isolation:isolate;overflow:hidden;cursor:crosshair;touch-action:none;pointer-events:auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.az-surface:focus-visible{outline:2px solid var(--az);outline-offset:-2px}
+.az-box{position:absolute;box-sizing:border-box;border:2px solid var(--az);border-radius:6px;box-shadow:0 0 0 1px #ffffffd9,inset 0 0 0 1px #ffffffa8,0 2px 7px #10112726;cursor:move;background:color-mix(in srgb,var(--az) 11%,transparent)}
+.az-box.az-active{z-index:1;background:color-mix(in srgb,var(--az) 19%,transparent)}
+.az-grip{position:absolute;bottom:-8px;right:-8px;width:20px;height:20px;cursor:nwse-resize;display:grid;place-items:center}
+.az-grip:before{content:"";width:8px;height:8px;border-radius:3px;background:white;box-shadow:0 0 0 2px var(--az),0 0 0 3px #fff}
+.az-tag{position:absolute;z-index:2;width:48px;height:26px;display:flex;align-items:center;border-radius:7px;background:var(--az);box-shadow:0 0 0 1px #fffc,0 2px 6px #17183836}
+.az-tag button{display:grid;place-items:center;margin:0;border:0;background:none;border-radius:6px;padding:0;width:24px;height:26px;min-width:0;font:700 13px/1 Inter,"Segoe UI",sans-serif;color:#fff;box-shadow:none}
+.az-tag .az-number{cursor:move}
+.az-tag .az-delete{box-shadow:-1px 0 0 #fff5;border-radius:0 7px 7px 0}
+.az-tag button:enabled:hover,.az-tag button:focus-visible{background:#10112742;color:white}
+.az-tag button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.az-message{position:absolute;z-index:3;bottom:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:5px 10px;background:#191a2bec;border-radius:8px;color:white;font:12px/1.5 "Microsoft YaHei",sans-serif;pointer-events:none}
+.az-message:empty{display:none}

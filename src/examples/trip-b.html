@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>岛屿日记 · 大理三天两晚</title>
+<style>
+:root{--bg:#fff0d6;--ink:#163e41;--accent:#b43e1c;--buttonText:#fff5e2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Microsoft YaHei",sans-serif}main{margin:auto;background:var(--bg);color:var(--ink);max-width:1500px;position:relative;isolation:isolate;min-height:100svh;overflow:hidden;padding:0 6%}
+header,.brand,.buy,.tabs,.top{display:flex;align-items:center}header,.top{justify-content:space-between}header{height:clamp(68px,12vh,104px);position:relative;z-index:2}
+.brand{font-weight:900;gap:10px;letter-spacing:.06em;font-size:24px}.mark{position:relative;display:block;width:40px;height:36px;border-bottom:3px solid currentColor;overflow:hidden}.mark:before,.mark:after{content:"";position:absolute}.mark:before{background:var(--accent);width:14px;height:14px;border-radius:50%;left:13px;top:2px}.mark:after{background:currentColor;clip-path:polygon(0 100%,31% 26%,48% 66%,72% 8%,100% 100%);height:20px;inset:auto 0 3px}
+.issue,.kicker,small{font:700 13px/1.4 Arial,sans-serif;letter-spacing:.16em}.issue{display:flex;gap:16px;align-items:center}.issue:before{content:"";width:48px;background:currentColor;height:1px}
+.hero-art{display:block;position:absolute;z-index:-1}
+.copy{min-height:84svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:48%;padding:10px 0 32px}
+.kicker{color:var(--accent);display:flex;gap:12px;align-items:center}.kicker b{font:700 16px/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.11em}
+h1{font-size:min(8.3vw,14vh,118px);line-height:1.1;letter-spacing:-.045em;margin:20px 0 22px;white-space:nowrap}
+p{margin:0}.spots{font-size:clamp(15px,1.75vw,24px);font-weight:600;letter-spacing:.03em}.price{font-size:14px;white-space:nowrap}.price b{font:700 clamp(28px,3.5vw,52px)/1 Arial;letter-spacing:-.05em}.price em{font:700 22px Arial}
+.buy{gap:clamp(16px,3vw,40px);margin-top:clamp(24px,6vh,52px)}
+button{color:inherit;cursor:pointer;border:0;font:inherit;background:none}button:focus-visible{outline:3px solid currentColor;outline-offset:3px}.cta{font-weight:700;font-size:clamp(16px,1.8vw,22px);background:var(--accent);color:var(--buttonText);padding:16px 26px;white-space:nowrap;transition:.2s}.cta:after{content:"↗";font:600 1.1em Arial;margin-left:15px}.cta:hover{transform:translateY(-3px);filter:brightness(1.1)}
+header{border-bottom:2px solid}main{padding:0 5%}.hero-art{width:46%;left:5%;top:55%;transform:translateY(-50%);border-radius:4px;box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--ink)}.copy{margin-left:57%;width:43%;padding-bottom:16px}.kicker{border-top:1px solid;border-bottom:1px solid;padding:5px 0}h1,.brand{font-family:STSong,"Songti SC",SimSun,serif}h1{font-weight:900;font-size:min(7.9vw,14vh,113px);line-height:1.18;letter-spacing:.015em}.cta{box-shadow:4px 4px var(--ink);border-radius:2px}.buy{justify-content:space-between;width:100%;border-top:1px solid;padding-top:24px}.price{color:var(--accent)}
+dialog{width:min(92vw,560px);padding:28px;background:var(--bg);color:var(--ink);border:0;border-radius:18px;box-shadow:0 18px 80px #102d3244}dialog::backdrop{background:#0d272a91;backdrop-filter:blur(5px)}h2{margin:0;font-size:24px}.close{font:28px/1 Arial;width:40px;height:40px;border:1px solid;border-radius:100%}.tabs{margin:22px 0;gap:8px}.tabs button{flex:1;border:1px solid var(--accent);border-radius:30px;padding:8px 2px;color:var(--accent)}.tabs [aria-pressed=true]{color:var(--buttonText);background:var(--accent)}h3{font-size:22px;margin:16px 0}article p{display:flex;gap:16px;padding:11px 0;border-top:1px solid #24515429;line-height:1.8}article b{flex:none;color:var(--accent)}
+@media(max-width:720px){main{padding:0 6%;display:flex;align-items:center;flex-direction:column}header{width:100%;height:8svh;min-height:58px}.brand{font-size:19px;gap:5px}.mark{transform:scale(.8);transform-origin:left}.issue{font-size:10px;gap:6px}.issue:before{display:none}
+.hero-art{position:relative;top:auto;left:auto;right:auto;width:min(88vw,44svh);transform:none;margin:2.5svh auto 0}
+.copy{width:100%;margin:0;min-height:auto;align-items:center;padding:3svh 0}.kicker{font-size:11px}.kicker b{font-size:14px}h1{font-size:min(9.8vw,5.6svh);margin:2svh 0;letter-spacing:-.04em}h1 br{display:none}.spots{font-size:clamp(13px,4vw,19px)}.buy{width:100%;margin-top:3.5svh;justify-content:space-evenly;padding-top:2svh}.cta{padding:13px 21px}.price b{font-size:30px}dialog{padding:20px}h2{font-size:20px}h3{font-size:18px}}
+@media(min-width:721px){.hero-art{width:min(46%,78vh)}}@media(max-width:720px) and (min-height:730px){.hero-art{margin-top:4svh}.copy{padding-top:5svh}h1{margin:3svh 0}.buy{padding-top:3svh}}
+</style></head><body><main>
+<header><div class="brand"><i class="mark"></i>岛屿日记</div><div class="issue">YUNNAN ／ № 03</div></header>
+<svg class="hero-art" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="苍山落日下的洱海，群鸟掠过一艘白帆小船">
+<defs>
+<linearGradient id="dbDusk" x2="0" y2="1"><stop stop-color="#ef815d"/><stop offset="1" stop-color="#ffdb9c"/></linearGradient>
+<linearGradient id="dbSun" x2="0" y2="1"><stop stop-color="#fff2b8"/><stop offset="1" stop-color="#ffab39"/></linearGradient>
+<linearGradient id="dbSea" x2="0" y2="1"><stop stop-color="#f89957"/><stop offset=".62" stop-color="#488986"/><stop offset="1" stop-color="#16515b"/></linearGradient>
+<radialGradient id="dbAura"><stop stop-color="#ffc762"/><stop offset="1" stop-color="#ffe783" stop-opacity="0"/></radialGradient>
+<g id="dbPine" fill="#123f43"><path d="M-2 0L0-97L3 0M0-88L-10-63L-3-66L-16-48L-6-52L-21-31L-9-36L-25-16L0-22L23-16L11-33L19-29L6-52L15-49L4-68L10-64Z"/></g>
+<path id="dbWing" d="M0 0Q14 1 23 13Q30 0 48-5Q30 6 24 21Q15 7 0 0" fill="#123e42"/>
+</defs>
+<rect width="500" height="300" fill="url(#dbDusk)"/><circle cx="283" cy="192" r="201" fill="url(#dbAura)"/>
+<g stroke="#ffd999" stroke-width="1" fill="none" opacity=".72"><circle cx="283" cy="192" r="137"/><circle cx="283" cy="192" r="145"/><circle cx="283" cy="192" r="154"/></g>
+<circle cx="283" cy="192" r="111" fill="url(#dbSun)"/>
+<path fill="#f8ac69" d="M0 123L193 130L122 136L207 146L0 140ZM500 99L329 108L428 112L355 117H500Z"/>
+<path fill="#f47838" d="M0 202L98 172L168 203L202 188L244 210L287 186L303 194L333 157L362 173L405 143L500 165V291H0Z"/>
+<path fill="#c35b3a" d="M0 153L70 174L127 221L172 210L220 240L258 222L289 239L325 200L389 194L445 144L500 160V293H0Z"/>
+<path fill="#865349" d="M0 192L81 205L136 234L163 225L228 254L348 240L406 210L458 219L500 197V292H0Z"/>
+<path fill="#396769" d="M0 216L104 244L164 242L198 261L290 277L341 253L365 257L454 207L500 215V290H0Z"/>
+<rect y="274" width="500" height="226" fill="url(#dbSea)"/>
+<path fill="#ffe19b" d="M177 274H380L295 284L334 287L252 291L314 296L266 301L350 308L265 312L304 318L205 329L305 333L236 343L307 350L270 355L350 360L251 363L304 373L221 380L274 369L195 363L260 354L203 346L256 338L170 330L262 316L210 311L269 306L201 297L266 286Z"/>
+<path fill="#1c5659" d="M0 205L68 233L129 247L142 260L210 280L73 291L138 301L0 318ZM500 238L457 246L403 269L350 280L464 286L421 301L500 315Z"/>
+<g stroke="#ffc481" stroke-width="2" stroke-linecap="round" fill="none"><path d="M30 321h98m15 0h30m-140 14h36m32 0h44m191-43h59m-28 14h31m6 0h9m-84 35h61m25 0h67M96 383h107m9 0h28m12 12h94m16 0h18m-217 18h134m-73 14h79m-47-44h145"/><path d="M256 450h62m-103 9h33m-111-87h62m-24-16h47m-25 40h30m126-75h61"/></g>
+<use href="#dbWing" transform="translate(96 79) scale(.95)"/><use href="#dbWing" transform="translate(149 54) scale(.58)"/><use href="#dbWing" transform="translate(200 118) scale(.68)"/><use href="#dbWing" transform="translate(244 102) scale(.42)"/><use href="#dbWing" transform="translate(338 64) scale(.6)"/>
+<path d="M307 214V369" stroke="#403d37" stroke-width="3"/><path d="M304 224Q291 297 217 356L303 345Z" fill="#fff5c6"/><path fill="#ffe298" d="M305 242L276 347L304 345Z"/>
+<path d="M312 244Q350 300 353 352L313 346Z" fill="#fff9d8"/><path d="M308 212l-29 9 29 4Z" fill="#e14a24"/>
+<path fill="#113c45" d="M203 361L375 359L354 375L233 376Z"/><path fill="#e96839" d="M211 364L368 362L361 367L220 370Z"/>
+<path fill="#ffcc84" d="M228 380L367 378L305 385L337 390L247 399L315 390Z"/>
+<path fill="#174851" d="M0 342Q83 354 120 409L215 444L308 463L500 413V500H0Z"/>
+<path fill="#112f35" d="M0 394L99 421L227 476L379 444L500 351V500H0Z"/>
+<use href="#dbPine" transform="translate(22 421) scale(1.72)"/><use href="#dbPine" transform="translate(72 424) scale(1.2)"/><use href="#dbPine" transform="translate(101 442) scale(.85)"/><use href="#dbPine" transform="translate(458 399) scale(1.15)"/><use href="#dbPine" transform="translate(491 389) scale(1.8)"/><use href="#dbPine" transform="translate(411 437) scale(.87)"/>
+<path fill="#0c3338" d="M0 423L41 404L146 464L251 481L370 446L500 363V500H0Z"/>
+<g fill="none" stroke="#ffc478" stroke-width="2"><path d="M25 460q53-13 94 17m-67-48q65 7 104 55M464 408q-56 26-93 63m104-19q-24 0-49 22"/><rect x="14" y="14" width="472" height="472" stroke-width="1.3"/></g>
+</svg>
+<section class="copy"><div class="kicker"><b>三天两晚</b>DALI &nbsp; 25°N</div>
+<h1>大理慢游<br>向晚而行</h1>
+<p class="spots">喜洲扎染 · 洱海帆影 · 古城夜市</p>
+<div class="buy"><div class="price"><em>¥</em><b>1,680</b> / 人</div><button class="cta" type="button">查看三日行程</button></div></section></main>
+<dialog aria-labelledby="trip"><div class="top"><h2 id="trip">大理 · 三天两晚</h2><button type="button" class="close" aria-label="关闭行程">×</button></div>
+<div class="tabs"><button>第一天</button><button>第二天</button><button>第三天</button></div><article aria-live="polite"></article></dialog>
+<script>
+const plan=[["初见大理 · 古城漫步","抵达大理站，乘车前往古城客栈寄存行李。","从南门沿复兴路散步，到人民路尝烤乳扇。","逛古城夜市，在小院品尝白族风味晚餐。"],["环洱海 · 喜洲与湖畔","从龙龛码头出发，沿生态廊道骑行至才村。","前往喜洲古镇，参观白族民居，体验蓝白扎染。","抵达双廊，在湖畔等帆船归港，看苍山落日。"],["登苍山 · 云间告别","乘感通索道上山，沿玉带路短途徒步。","下山吃一碗凉鸡米线，取行李前往大理站。","结束行程，建议预订 18 点以后的返程车次。"]]
+const dlg=document.querySelector('dialog'),tabs=document.querySelectorAll('.tabs button')
+function day(i){const [title,...events]=plan[i];tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)));dlg.querySelector('article').innerHTML='<h3>'+title+'</h3>'+events.map((s,j)=>'<p><b>'+['上午','下午','傍晚'][j]+'</b>'+s+'</p>').join('')}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>day(i)))
+document.querySelector('.cta').addEventListener('click',()=>{day(0);dlg.showModal()})
+dlg.querySelector('.close').addEventListener('click',()=>dlg.close())
+</script></body></html>

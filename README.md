@@ -1,54 +1,76 @@
-# AgentArena 3+1 · 网页对战台
+# AgentArena
 
-首页并排提供创意赛、还原赛、性价比赛和融合工坊。先试用网页，再选出喜欢的方案。也可以直接把几份作品的亮点组合在一起。
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](guides/README.zh-Hant.md) · [日本語](guides/README.ja.md) · [Español](guides/README.es.md) · [Português](guides/README.pt-BR.md) · [العربية](guides/README.ar.md)
 
-## 快速开始
+**Try three web designs side by side. Combine the best parts into a fourth.**
 
-- **离线体验**　双击 Offline.html。四组示例和实测回放都不消耗模型额度，不计入排行榜。首页默认打开咖啡点单，试试选 A 的布局、B 的主图和 C 的按钮，然后导出 D 版。
-- **AI 对局**　Windows 解压后双击 Start.cmd，保留启动窗口。也可在这个目录运行 `node server.mjs`，用浏览器打开 http://127.0.0.1:4766/ 。关闭服务窗口或按 Ctrl+C 停止。启动器发现已有服务时会复用。若从旧版升级，先关闭旧版启动窗口，避免旧服务只能处理两份融合素材。新端口与旧版 4765 的浏览器记录相互独立。
-- **环境**　需要 Node.js 22 或更高版本，不需要 npm install。AI 对局需要已登录的新版 Codex CLI，或正在本机 11434 端口运行且能正常推理的 Ollama 对话模型。找不到 Codex 时可将 ARENA_CODEX_PATH 设为可执行文件的完整路径后重启。可选环境变量 ARENA_CODEX_MODEL 指定模型，PORT 指定服务端口。
+[Try the demo](https://nickfast2025.github.io/AgentArena/?lang=en#coffee) · [Open Fusion Studio](https://nickfast2025.github.io/AgentArena/?lang=en#mix) · [Download ZIP](https://github.com/nickfast2025/AgentArena/archive/refs/heads/main.zip)
 
-## 三种比赛，一个融合入口
+[![AgentArena with three interactive coffee shop designs](docs/preview.png)](https://nickfast2025.github.io/AgentArena/?lang=en#coffee)
 
-- **创意赛**　点咖啡点单、会议助手、大理旅行可直接比较三份预制页面。耳机商城提供两份。自行开赛支持选两到三个设计方向，同一个模型也能参赛。参考图仅提供内容线索。
-- **还原赛**　点入口直接对照参考原图和两份作品。自行开赛需要截图，各方使用同一张图与还原要求。同一模型参赛多次会分别消耗用量。
-- **性价比赛**　投票前隐藏模型和费用，投票后揭晓用时、用量与折算费用。自行开赛时，每份方案选择不同模型，使用相同输出目标。输出目标不限制实际计费。
-- **融合工坊**　方案完成即可进入，不要求投票。按项选择或在各张预览上框选。两方生成 C，三方生成 D。示例在本机即时组合。真实对局可另用 Codex 生成，或只下载含源码的融合说明。
+## Make your first remix
 
-还原赛与性价比赛的体验页使用同一轮 Forma H1 实测和原图。费用为折算值，打开页面不会再次请求模型。另有两份旧版回放，#creative 是不同创意方向的对比，#forma 是当时选择 B 的结果。
+1. Open the [coffee shop](https://nickfast2025.github.io/AgentArena/?lang=en#coffee). Try ordering a drink in each design. Check the total, then switch to the phone preview.
+2. Pick a favorite to reveal the styles, or go straight to the [remix studio](https://nickfast2025.github.io/AgentArena/?lang=en#mix). Try A’s layout, B’s illustration and C’s button.
+3. Check the result in **D** and export the standalone HTML file. With two entries, the remix is **C**.
 
-## 直接试用
+The bundled examples combine components in your browser. No model account or credits are required. All shopping interactions are simulated.
 
-| 入口 | 可以尝试的操作 |
+## Three ways to compare, one way to combine
+
+| Mode | What to try |
 | --- | --- |
-| [咖啡点单](http://127.0.0.1:4766/#coffee) | 查看菜单、加一杯、核对购物袋金额 |
-| [会议助手](http://127.0.0.1:4766/#notes) | 在同一场会议中切换转写、摘要、行动项并勾选 |
-| [大理旅行](http://127.0.0.1:4766/#trip) | 打开行程，切换三天的安排 |
-| [耳机商城](http://127.0.0.1:4766/#headphones) | 打开商品详情、模拟购买 |
-| [还原赛](http://127.0.0.1:4766/#match) | 对照原图与两份实现 |
-| [性价比赛](http://127.0.0.1:4766/#cost) | 先盲选，再看时间、用量与费用 |
-| [融合工坊](http://127.0.0.1:4766/#mix) | 直接调整咖啡示例的组件，预览并导出 D |
+| Creative | Compare different directions for the same brief. Try a [meeting assistant](https://nickfast2025.github.io/AgentArena/?lang=en#notes), a [three-day trip to Dali](https://nickfast2025.github.io/AgentArena/?lang=en#trip) or a [headphone store](https://nickfast2025.github.io/AgentArena/?lang=en#headphones). |
+| Reproduction | [Compare two pages with the reference](https://nickfast2025.github.io/AgentArena/?lang=en#match). For a new round, give each entry the same screenshot and instructions. |
+| Value | [Vote before seeing cost and timing](https://nickfast2025.github.io/AgentArena/?lang=en#cost). For a new round, use different models with the same output target. |
+| Fusion Studio | Choose components or mark up to four regions on each preview. You can start as soon as the entries finish, even before voting. |
 
-上面的链接适用于本机默认端口。离线版可点首页入口，或在文件地址末尾追加同样的 # 标记。单文件 Offline.html 也可改名为 index.html 部署在静态站点上。静态版无需服务器端模型，只提供示例、回放、导入与本地操作。
+The screenshot and value demos replay one recorded Forma H1 run from two perspectives. They show recorded outputs and estimated costs. Opening a replay never reruns the models. Older recordings include a [creative comparison](https://nickfast2025.github.io/AgentArena/?lang=en#creative) and a [round where B was chosen](https://nickfast2025.github.io/AgentArena/?lang=en#forma).
 
-## 用自己的需求开赛
+## Choose your setup
 
-1. 选赛制后点「新建对局」，套用示例需求并修改，或点击当前需求旁的铅笔。选择两份或三份方案，每份各生成一次。也可导入可信的单文件 HTML，每份限 240 KB。
-2. 在新建对局表单里粘贴、拖放或选择一张参考图。支持 PNG、JPEG、WebP，限 16 MiB 和 3200 万像素，转换为最长边 1440 像素以内的 JPEG。图片不写入对局历史。请先遮盖敏感信息，使用 Codex 时截图会发送给模型服务。Ollama 模型需要支持视觉输入。
-3. 生成时可看实时草稿，完成后可交互。可放大或切换桌面与手机预览。双方案按 1、2 选 A、B，按 3 平局。三方案按 1、2、3 选 A、B、C，按 4 平局。
-4. 「按项融合」可指定组件来源。「框选融合」每份最多选 4 处，可移动、缩放和删除。框选定位首屏完整组件，动态内容可能无法识别，请核对类别。实战使用 Codex 会发送参赛源码、选区与需求，模型重新实现所选元素，视觉效果可能不同。
-5. 投票或融合后保留本机历史，按访问地址分开，最多保存 20 局，空间不足优先保留新记录。排行榜仅统计已投票的 AI 对局，按模型、赛制和风格分开统计。
+**Browser or offline.** Use the [hosted demo](https://nickfast2025.github.io/AgentArena/?lang=en) or extract the ZIP and open [Offline.html](Offline.html) in a modern browser. You can explore examples and replays, import trusted single-file HTML pages up to 240 KiB each, and export your work. The static demo lives in [docs/index.html](docs/index.html).
 
-## 如何读用量面板
+**Generate new pages locally.** Install Node.js 22 or later. Use a recent, signed-in Codex CLI with app-server support, or run Ollama with a working chat model at `127.0.0.1:11434`. No npm installation is needed.
 
-首段 HTML 记录生成服务首次收到网页片段的时间，可见内容和完整样式可能更晚。总用时含等待时间。代码量按生成文件的 UTF-8 字节与行数计。Token 来自模型服务，输出速度等于输出 token 除以请求总秒数。
+On Windows, extract the full archive, double-click [Start.cmd](Start.cmd) and keep the console open. Alternatively, run these commands from a terminal with Git and Node.js installed.
 
-订阅只提供用量时不会自动换算成实付金额。可以在「设置模型单价」填写每百万 token 的普通输入、缓存输入和输出美元单价，按用量折算。若服务商有独立账单，可在「核对账单」手动录入实付。二者分开显示。仅统计当前展示的成品，未涵盖失败重试或被替换的融合版。新版本使用 Codex app-server 的独立临时会话和流式事件，已验证 Codex CLI 0.180.0-alpha.5.1。旧版 CLI 不支持此模式时请升级。
+```sh
+git clone https://github.com/nickfast2025/AgentArena.git
+cd AgentArena
+node server.mjs
+```
 
-## 运行边界
+Open [127.0.0.1:4766](http://127.0.0.1:4766/?lang=en) and start a new round. Choose two or three entries. Creative mode lets you run one model with different design directions. Each entry makes a separate request. Use Ctrl+C in the server terminal to stop it.
 
-- 本工具是独立实现的单页原型比较器。没有接管项目目录、执行生成代码的本地命令、创建 Git 分支或自动提交的功能。
-- 使用 Codex 会把输入的需求提交给模型服务，融合时还会提交全部参赛源码。每个 Codex 参赛者生成一次，融合另计一次，使用当前登录账号的额度。仅选择本机 Ollama 时向本机服务发起请求。检测到安装不代表模型推理一定可用。
-- 生成请求最长等待 5 分钟。失败可单独重试。若 Ollama 报本地文件不可读，先使用两路 Codex。若 Codex 不可用，检查登录状态和 CLI 版本再重启。
-- 仅供个人本机使用，勿将端口转发到公网。仅导入可信的自包含网页。预览在沙盒中进行，限制外部资源并禁用导入文件的脚本，生成页可运行内联脚本。导出的是原始 HTML，单独打开时不再有预览沙盒限制。请检查代码，勿提交含密钥、客户资料或其他敏感内容的源码。
-- 示例品牌、价格及购买操作仅作设计演示，不会发起真实交易。
+| Optional environment variable | Purpose |
+| --- | --- |
+| `ARENA_CODEX_PATH` | Full path to the Codex executable if auto-detection fails |
+| `ARENA_CODEX_MODEL` | Override the Codex model |
+| `PORT` | Change the local port from 4766 |
+
+If a model appears but fails to generate, check its login or local model files. Each request has a five-minute timeout. You can retry individual entries.
+
+## What runs where
+
+- **Generation.** Codex receives your brief and any reference image. A Codex remix receives the brief, selected components or regions and all source pages. Each request uses your account allowance. Ollama requests go to the local endpoint. Image input requires a vision-capable model.
+- **Remixing.** Outside the bundled examples, use Codex to generate a new page or download a remix brief containing the original source. Region selection maps the first viewport to whole components. Check the detected labels, especially for dynamic content. The generated result may differ from the selection.
+- **Previews.** The sandbox restricts external resources. Imported scripts are disabled in preview. Finished generated pages can run inline scripts. Exported HTML runs outside this sandbox when opened separately. Inspect the source before opening or sharing it.
+- **Data.** Images must be PNG, JPEG or WebP, up to 16 MiB and 32 megapixels. They are converted to JPEG with a maximum long edge of 1,440 pixels. Reference images are excluded from history. Remove secrets and sensitive information from images, prompts and source files.
+- **Storage.** Up to 20 rounds are kept in this browser per origin, subject to storage space. Only voted live AI rounds in that history count toward the personal leaderboard. Keep the local server private. Publish the static demo only.
+
+## Read the results
+
+Time to first HTML measures when the service received the first fragment. Total time includes waiting. Output speed uses the full request duration. Token counts come from the model provider.
+
+Enter rates in USD per million uncached input, cached input and output tokens to estimate costs. Actual payments can be recorded separately from a provider bill. Subscription usage alone cannot establish a dollar price. Totals cover displayed generations and exclude local inference, failed attempts and superseded remixes. An output target does not cap charges.
+
+AgentArena works with self-contained HTML prototypes. It does not edit project directories or create Git branches.
+
+## Languages
+
+Use the language menu or attach a language code before the section, for example [`?lang=ja#trip`](https://nickfast2025.github.io/AgentArena/?lang=ja#trip). Supported codes are `en`, `zh-CN`, `zh-Hant`, `ja`, `es`, `pt-BR` and `ar`.
+
+## Build from source
+
+Edit the front end in [src/](src/) and run `node build.cjs` from the repository root. The build refreshes `app.js`, `style.css`, `Offline.html` and the GitHub Pages demo in `docs/index.html`. Node.js is the only build dependency.

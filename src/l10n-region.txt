@@ -1,0 +1,82 @@
+框选用静态预览|Static preview for selecting areas|框選用靜態預覽|範囲選択用の静止プレビュー|Vista estática para seleccionar zonas|Prévia estática para selecionar áreas|معاينة ثابتة لتحديد المناطق
+主视觉|Hero image|主視覺|メインビジュアル|Imagen principal|Imagem principal|الصورة الرئيسية
+标题与文案|Heading and copy|標題與文案|見出しと本文|Título y texto|Título e texto|العنوان والنص
+按钮与交互|Buttons and interactions|按鈕與互動|ボタンと動作|Botones e interacciones|Botões e interações|الأزرار والتفاعلات
+顶部导航|Top navigation|頂部導覽列|上部ナビゲーション|Menú superior|Menu superior|قائمة التنقل العلوية
+配色|Colors|配色|配色|Colores|Cores|الألوان
+标题|Heading|標題|見出し|Título|Título|العنوان
+主按钮|Main button|主要按鈕|メインボタン|Botón principal|Botão principal|الزر الرئيسي
+内容区块|Content block|內容區塊|コンテンツ|Bloque de contenido|Bloco de conteúdo|قسم المحتوى
+自定义区域|Custom area|自訂區域|任意の範囲|Zona personalizada|Área personalizada|منطقة مخصصة
+方案|Design|方案|案|Diseño|Opção|التصميم
+清空|Clear|清空|すべて解除|Borrar|Limpar|مسح الكل
+沿用方案|Use design|沿用方案|ベース案|Usar diseño|Usar opção|استخدام التصميم
+框选融合|Remix by area|框選融合|範囲を選んで合成|Combinar por zonas|Combinar por áreas|دمج حسب المنطقة
+在预览上拖框或点选，每版最多 4 处。|Drag or click to select up to 4 areas per design.|在預覽上拖曳框選或點選，每版最多 4 處。|プレビューをドラッグまたはクリックして、各案で最大4か所を選択します。|Arrastra o haz clic para seleccionar hasta 4 zonas por diseño.|Arraste ou clique para selecionar até 4 áreas por opção.|اسحب أو انقر في المعاينة لتحديد 4 مناطق كحد أقصى لكل تصميم.
+手机 · 390 × 844|Mobile · 390 × 844|手機 · 390 × 844|スマホ · 390 × 844|Móvil · 390 × 844|Celular · 390 × 844|هاتف · 390 × 844
+桌面 · 1080 × 640|Desktop · 1080 × 640|桌面 · 1080 × 640|デスクトップ · 1080 × 640|Escritorio · 1080 × 640|Computador · 1080 × 640|كمبيوتر · 1080 × 640
+切换到按项融合|Remix by component|切換至按項融合|項目別の合成に切り替え|Combinar por componentes|Combinar por componentes|الدمج حسب المكوّن
+基础布局|Base layout|基礎版面|ベースのレイアウト|Diseño base|Layout base|التخطيط الأساسي
+可替换主视觉、标题、主按钮和配色，导航沿用基础布局。|Swap the hero image, heading, main button or colors. Navigation stays with the base layout.|可替換主視覺、標題、主要按鈕和配色，導覽列沿用基礎版面。|メインビジュアル、見出し、メインボタン、配色を変更できます。ナビゲーションはベースのままです。|Cambia la imagen principal, el título, el botón principal o los colores. Se conserva el menú del diseño base.|Troque a imagem principal, o título, o botão principal ou as cores. O menu segue o layout base.|يمكنك تبديل الصورة الرئيسية والعنوان والزر الرئيسي والألوان. تبقى قائمة التنقل من التخطيط الأساسي.
+示例会替换选中的完整组件，可离线生成。|The demo swaps whole components and works offline.|範例會替換所選的完整元件，可離線產生。|サンプルでは選択した部品を丸ごと入れ替えます。オフラインでも生成できます。|La demo sustituye componentes completos y funciona sin conexión.|A demonstração troca componentes inteiros e funciona offline.|يستبدل المثال المكوّنات المحددة بالكامل ويعمل دون اتصال.
+补充要求（可选）|Additional instructions (optional)|補充需求（選填）|追加の要望（任意）|Instrucciones adicionales (opcional)|Instruções adicionais (opcional)|تعليمات إضافية (اختياري)
+例如：保留按钮的点击效果，统一标题字重|Keep button click effects and use the same font weight for all headings.|例如，保留按鈕的點擊效果，統一標題字重|例：ボタンのクリック効果を残し、見出しの太さを統一する|Conserva el efecto al pulsar los botones y unifica el grosor de los títulos.|Mantenha o efeito de clique dos botões e padronize a espessura dos títulos.|احتفظ بتأثير النقر على الأزرار ووحّد سمك خط العناوين.
+导出说明|Export brief|匯出說明|指示書を書き出す|Exportar instrucciones|Exportar instruções|تصدير التعليمات
+用 Codex 生成 C 版|Create C with Codex|用 Codex 產生 C 版|Codex で C 案を生成|Crear C con Codex|Criar C com o Codex|إنشاء C باستخدام Codex
+用 Codex 生成 D 版|Create D with Codex|用 Codex 產生 D 版|Codex で D 案を生成|Crear D con Codex|Criar D com o Codex|إنشاء D باستخدام Codex
+生成 C 版|Create C|產生 C 版|C 案を生成|Crear C|Criar C|إنشاء C
+生成 D 版|Create D|產生 D 版|D 案を生成|Crear D|Criar D|إنشاء D
+已选|Selected|已選|選択済み|Selección|Seleção|عدد المناطق المحددة
+已选 1 处 ·|Selected 1 area ·|已選 1 處 ·|選択済み 1 か所 ·|Selección de 1 zona ·|Seleção de 1 área ·|منطقة واحدة محددة ·
+处 ·|areas ·|處 ·|か所 ·|zonas ·|áreas ·|·
+本地组合，无需模型|Local remix, no model needed|本機組合，不需模型|端末内で合成、モデル不要|Combinación local sin modelo|Combinação local sem modelo|دمج محلي دون نموذج
+离线可导出含源码、坐标和要求的说明|Export an offline brief with source code, coordinates and instructions.|離線可匯出含原始碼、座標和需求的說明|ソースコード、座標、要望をまとめた指示書をオフラインで書き出せます。|Exporta sin conexión las instrucciones con el código fuente y las coordenadas.|Exporte offline as instruções com o código-fonte e as coordenadas.|يمكنك تصدير التعليمات مع الشيفرة المصدرية والإحداثيات دون اتصال.
+将发送|Codex will receive|將傳送|送信対象|Se enviarán|Serão enviados|سيُرسل إلى Codex عدد
+版完整源码与选区要求，消耗 Codex 额度|full source files and your selection instructions. This uses your Codex quota.|版完整原始碼與選區需求，會使用 Codex 額度|案の全ソースコードと選択範囲の指示。Codex の利用枠を消費します。|archivos de código fuente completos y las instrucciones de selección. Se usará tu cuota de Codex.|arquivos de código-fonte completos e as instruções das áreas. Isso consome sua cota do Codex.|من ملفات المصدر الكاملة مع تعليمات المناطق المحددة، ويُخصم الاستخدام من حصتك.
+方案 A 和 B 都选中了「|Designs A and B both use “|方案 A 和 B 都選取了「|A 案と B 案の両方で「|Los diseños A y B incluyen «|As opções A e B incluem “|يتضمن التصميمان A وB «
+方案 A 和 C 都选中了「|Designs A and C both use “|方案 A 和 C 都選取了「|A 案と C 案の両方で「|Los diseños A y C incluyen «|As opções A e C incluem “|يتضمن التصميمان A وC «
+方案 B 和 C 都选中了「|Designs B and C both use “|方案 B 和 C 都選取了「|B 案と C 案の両方で「|Los diseños B y C incluyen «|As opções B e C incluem “|يتضمن التصميمان B وC «
+」，请调整类别或删除一处。|”. Change a category or remove one selection.|」，請調整類別或刪除一處。|」が選択されています。分類を変更するか、一方を削除してください。|». Cambia la categoría o elimina una selección.|”. Altere a categoria ou remova uma seleção.|». غيّر الفئة أو احذف أحد التحديدين.
+在上方框选要保留的部分|Select what to keep above|在上方框選要保留的部分|上で残したい部分を選択|Selecciona arriba qué conservar|Selecione acima o que manter|حدّد في الأعلى ما تريد الاحتفاظ به
+选中区域|Selected area|選取區域|選択範囲|Zona seleccionada|Área selecionada|المنطقة المحددة
+保留内容|Keep|保留內容|残す内容|Contenido que conservar|Conteúdo a manter|المحتوى المراد الاحتفاظ به
+删除选区|Remove selection|刪除選區|選択範囲を削除|Eliminar selección|Remover seleção|حذف التحديد
+示例框选融合|Demo area remix|範例框選融合|範囲合成の例|Ejemplo por zonas|Exemplo por áreas|مثال الدمج حسب المنطقة
+需求与选区说明合计超过 4000 字，请减少选区或导出说明。|The request and area instructions exceed 4,000 characters. Select fewer areas or export the brief.|需求與選區說明合計超過 4,000 字，請減少選區或匯出說明。|要望と範囲の説明が合計4,000文字を超えています。選択範囲を減らすか、指示書を書き出してください。|La solicitud y las instrucciones superan los 4000 caracteres. Selecciona menos zonas o exporta las instrucciones.|O pedido e as instruções ultrapassam 4.000 caracteres. Selecione menos áreas ou exporte as instruções.|تجاوز الطلب وتعليمات المناطق 4000 حرف. حدّد مناطق أقل أو صدّر التعليمات.
+正在融合 · 关闭可取消|Remixing · Close to cancel|正在融合 · 關閉可取消|合成中 · 閉じるとキャンセル|Combinando · Cierra para cancelar|Combinando · Feche para cancelar|جارٍ الدمج · أغلق للإلغاء
+正在融合 ·|Remixing ·|正在融合 ·|合成中 ·|Combinando ·|Combinando ·|جارٍ الدمج ·
+字符|characters|字元|文字|caracteres|caracteres|حرفًا
+重试|Retry|重試|再試行|Reintentar|Tentar de novo|إعادة المحاولة
+点击或拖动框选，回车添加居中选区。可移动选区，按住 Shift 可重叠框选。|Click or drag to select. Press Enter for a centered area. Drag to move a selection or hold Shift to overlap areas.|點選或拖曳框選，按 Enter 新增置中選區。可移動選區，按住 Shift 可重疊框選。|クリックかドラッグで選択、Enter で中央に追加。ドラッグで移動し、Shift を押しながら選ぶと範囲を重ねられます。|Haz clic o arrastra para seleccionar. Pulsa Intro para centrar una zona. Arrastra para moverla o mantén Mayús para superponer zonas.|Clique ou arraste para selecionar. Pressione Enter para criar uma área centralizada. Arraste para mover ou segure Shift para sobrepor áreas.|انقر أو اسحب للتحديد. اضغط Enter لإضافة منطقة في الوسط. اسحب لنقلها أو اضغط مطولًا على Shift لتحديد مناطق متداخلة.
+移动选区|Move selection|移動選區|選択範囲を移動|Mover selección|Mover seleção|نقل التحديد
+，也可用方向键微调|. Use the arrow keys for fine adjustments.|，也可用方向鍵微調|。矢印キーで微調整できます。|. Usa las flechas para ajustar la posición.|. Use as setas para ajustar a posição.|. استخدم مفاتيح الأسهم لضبط الموضع بدقة.
+最多 4 个选区，删除后可重新框选|Up to 4 areas. Remove one to select another.|最多 4 個選區，刪除後可重新框選|選択は4か所までです。追加するには1か所削除してください。|Máximo 4 zonas. Borra una para añadir otra.|Limite de 4 áreas. Remova uma para adicionar outra.|الحد الأقصى 4 مناطق. احذف واحدة لإضافة أخرى.
+实时生成 ·|Live preview ·|即時產生 ·|生成中 ·|Vista en directo ·|Prévia ao vivo ·|معاينة مباشرة ·
+已等待|Elapsed|已等待|経過時間|Tiempo transcurrido|Tempo decorrido|الوقت المنقضي
+秒 · 最多 5 分钟|s · 5 min limit|秒 · 最多 5 分鐘|秒 · 最長5分|s · Máximo 5 min|s · Limite de 5 min|ث · بحد أقصى 5 دقائق
+融合版 ·|Remix ·|融合版 ·|合成版 ·|Combinación ·|Combinação ·|النسخة المدمجة ·
+调整组合|Edit remix|調整組合|組み合わせを変更|Editar combinación|Editar combinação|تعديل الدمج
+放大|Enlarge|放大|拡大|Ampliar|Ampliar|تكبير
+导出 HTML|Export HTML|匯出 HTML|HTML を書き出す|Exportar HTML|Exportar HTML|تصدير HTML
+融合工坊 · 按项融合|Remix by component|融合工坊 · 按項融合|項目別に合成|Combinar por componentes|Combinar por componentes|دمج حسب المكوّن
+选出各版的亮点，合成|Pick the best parts of each design to create|選出各版的亮點，合成|各案のよいところを選んで|Elige lo mejor de cada diseño para crear|Escolha o melhor de cada opção para criar|اختر أفضل أجزاء كل تصميم لإنشاء النسخة
+C 版。|C.|C 版。|C 案を作成します。|C.|C.|C.
+D 版。|D.|D 版。|D 案を作成します。|D.|D.|D.
+页面布局|Page layout|頁面版面|ページレイアウト|Estructura de la página|Layout da página|تخطيط الصفحة
+配色与字体|Colors and fonts|配色與字型|配色とフォント|Colores y tipografías|Cores e fontes|الألوان والخطوط
+其他要求（可选）|Other instructions (optional)|其他需求（選填）|その他の要望（任意）|Otras instrucciones (opcional)|Outras instruções (opcional)|متطلبات أخرى (اختياري)
+例如：让购买按钮在手机端保持可见。|Keep the Buy button visible on mobile.|例如，讓購買按鈕在手機上保持可見。|例：スマホでは購入ボタンを常に表示する。|Mantén visible el botón de compra en el móvil.|Mantenha o botão de compra visível no celular.|أبقِ زر الشراء ظاهرًا على الهاتف.
+生成时会把需求和所有参赛网页的完整源码发送给 Codex，使用账号额度。请确认源码不含敏感信息。|Your request and the full source code of all entries go to Codex and use your quota. Check the code for sensitive data first.|產生時會將需求與所有參賽網頁的完整原始碼傳送給 Codex，並使用帳號額度。請確認原始碼不含敏感資訊。|要望と全候補のソースコードを Codex に送信し、利用枠を消費します。機密情報が含まれていないことを確認してください。|Se enviarán a Codex tu solicitud y el código completo de todas las páginas. Se usará tu cuota. Comprueba que el código no contenga datos sensibles.|Seu pedido e o código completo de todas as páginas serão enviados ao Codex e consumirão sua cota. Confira se o código contém dados confidenciais antes de enviar.|سيُرسل طلبك والشيفرة الكاملة لكل الصفحات إلى Codex، وسيُخصم الاستخدام من حصتك. تأكد من خلو الشيفرة من البيانات الحساسة.
+离线可下载含全部源码的任务说明。使用完整版并登录 Codex 后可直接生成。|Download the brief with all source code offline. To generate here, open the full app and sign in to Codex.|離線時可下載含全部原始碼的任務說明。使用完整版並登入 Codex 後即可直接產生。|オフラインでは全ソースコードを含む指示書をダウンロードできます。直接生成するには完全版で Codex にログインしてください。|Sin conexión puedes descargar las instrucciones con todo el código. Para generar aquí, abre la versión completa e inicia sesión en Codex.|Baixe offline as instruções com todo o código. Para gerar aqui, abra a versão completa e entre no Codex.|يمكنك تنزيل التعليمات مع الشيفرة الكاملة دون اتصال. للإنشاء مباشرةً، افتح النسخة الكاملة وسجّل الدخول إلى Codex.
+导出融合说明|Export remix brief|匯出融合說明|合成指示書を書き出す|Exportar instrucciones|Exportar instruções|تصدير تعليمات الدمج
+用 Codex 生成|Generate with Codex|用 Codex 產生|Codex で生成|Generar con Codex|Gerar com o Codex|إنشاء باستخدام Codex
+合计超过 4000 字，请精简需求或导出融合说明。|The total exceeds 4,000 characters. Shorten the request or export the remix brief.|合計超過 4,000 字，請精簡需求或匯出融合說明。|合計4,000文字を超えています。要望を短くするか合成指示書を書き出してください。|El total supera los 4000 caracteres. Acorta la solicitud o exporta las instrucciones.|O total ultrapassa 4.000 caracteres. Encurte o pedido ou exporte as instruções.|تجاوز المجموع 4000 حرف. اختصر الطلب أو صدّر تعليمات الدمج.
+正在融合… 关闭将取消|Remixing… Closing will cancel.|正在融合… 關閉將取消|合成中… 閉じるとキャンセルされます|Combinando… Si cierras, se cancelará.|Combinando… Fechar cancela a operação.|جارٍ الدمج… سيُلغي الإغلاق العملية.
+当前对局未完成。结束后将丢弃所有生成进度，继续吗？|This match is unfinished. End it and discard all generation progress?|目前對局尚未完成。要結束並捨棄所有產生進度嗎？|対戦はまだ終わっていません。生成の進捗をすべて破棄して終了しますか？|La ronda sigue en curso. ¿Quieres terminarla y descartar todo el progreso?|A rodada ainda não terminou. Quer encerrá-la e descartar todo o progresso?|لم تنتهِ الجولة بعد. هل تريد إنهاءها والتخلي عن كل ما تم إنشاؤه؟
+本局参考图|Match reference image|本局參考圖|今回の参考画像|Imagen de referencia de esta ronda|Imagem de referência desta rodada|صورة هذه الجولة المرجعية
+同一张参考图|Shared reference image|同一張參考圖|共通の参考画像|Imagen de referencia común|Imagem de referência compartilhada|الصورة المرجعية المشتركة
+以截图中的主题和内容为基础，设计一个可交互的响应式网页。|Design an interactive, responsive web page based on the theme and content of this screenshot.|以截圖中的主題和內容為基礎，設計一個可互動的響應式網頁。|スクリーンショットのテーマと内容をもとに、操作できるレスポンシブなウェブページをデザインしてください。|Diseña una página web interactiva y adaptable a partir del tema y el contenido de la captura.|Crie uma página interativa e responsiva com base no tema e no conteúdo da captura de tela.|صمّم صفحة ويب تفاعلية تتكيف مع أحجام الشاشات استنادًا إلى موضوع لقطة الشاشة ومحتواها.
+已复制|Copied|已複製|コピーしました|Copiado|Copiado|تم النسخ
+请按 Ctrl+C|Press Ctrl+C|請按 Ctrl+C|Ctrl+C を押してください|Pulsa Ctrl+C|Pressione Ctrl+C|اضغط على Ctrl+C
+此端口仍是旧版服务，请从新版 Start.cmd 打开。|This port is running an older service. Open the new Start.cmd to launch the latest version.|此連接埠仍在執行舊版服務，請從新版 Start.cmd 開啟。|このポートでは旧版が動作しています。新しい Start.cmd で起動してください。|Este puerto usa un servicio anterior. Abre el nuevo Start.cmd.|Esta porta usa uma versão antiga do serviço. Abra o novo Start.cmd.|لا يزال هذا المنفذ يشغّل خدمة قديمة. افتح ملف Start.cmd الجديد.
+打开新版 AgentArena|Open the new AgentArena|開啟新版 AgentArena|新版 AgentArena を開く|Abrir el nuevo AgentArena|Abrir o novo AgentArena|فتح الإصدار الجديد من AgentArena

@@ -1,0 +1,104 @@
+
+.right{gap:10px}
+.languages{display:flex;flex-direction:row;gap:0;align-items:center;position:relative;color:#43455a;margin:0}
+.languages svg{position:absolute;left:9px;pointer-events:none}
+#locale{padding:7px 18px 7px 31px;background:transparent;border-color:#dcdeea;font-size:13px;line-height:20px;width:128px;cursor:pointer}
+#locale:has(option:checked[value="pt-BR"]){width:157px}
+#locale:has(option:checked[value="zh-CN"]),#locale:has(option:checked[value="zh-Hant"]),#locale:has(option:checked[value="ja"]){width:117px}
+.lane{padding-inline:5%;gap:11px;text-align:start}
+.lane .go{display:none}
+html:not(:lang(zh)) .lane b{font-size:clamp(15px,1.27vw,18px)}
+html:not(:lang(zh)) .lane small{line-height:1.35}
+html:not(:lang(zh)) #samplemix legend{width:36%;font-size:13px;line-height:1.3;padding-top:9px}
+html:not(:lang(zh)) #quick{gap:6px}
+#samplemix fieldset>div{min-width:0}
+#samplemix fieldset{display:flow-root}
+[dir=rtl] .brand,[dir=rtl] .signature,[dir=rtl] pre,[dir=rtl] kbd,[dir=rtl] .letter,[dir=rtl] .price-line b,[dir=rtl] .as-heading strong,[dir=rtl] .ze-preview,[dir=rtl] .frame,[dir=rtl] #locale{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .brand{letter-spacing:-1px}
+[dir=rtl] .title h1{letter-spacing:0}
+[dir=rtl] .ze-heading button,[dir=rtl] .ze-entry button,[dir=rtl] .countPick .muted,[dir=rtl] .prompt button{margin-left:0;margin-right:auto}
+[dir=rtl] .ze-heading b,[dir=rtl] .meta strong,[dir=rtl] .ze-entry b{unicode-bidi:plaintext}
+[dir=rtl] #samplemix legend{float:right}
+[dir=rtl] .frame iframe{direction:ltr}
+#modal .seg{flex-wrap:wrap}
+#modal .seg>button{white-space:normal}
+#modal .row button{white-space:normal}
+#modal .brief-picks{flex-wrap:wrap}
+html:not(:lang(zh)) #battle .brief-picks button{padding-inline:7px}
+.ze-info{gap:8px}
+#inside .labTitle{flex-wrap:wrap}
+#inside .ze-config label:first-child{min-width:180px}
+#inside .ze-entry span{min-width:0}
+#inside .ze-entry select{width:min(45%,155px)}
+#inside .ze-entry button{flex:none}
+@media(max-width:1200px){
+ #status b{display:none}
+ html:not(:lang(zh)) .lane{gap:7px;padding-inline:4%}
+ html:not(:lang(zh)) .lane small{font-size:12px}
+ html:not(:lang(zh)) .three .foot{font-size:12px;gap:4px}
+}
+@media(min-width:761px) and (max-width:1030px){
+ .right{gap:5px}.brand{font-size:18px;gap:6px}.brand svg{width:28px}
+ nav{gap:3px}nav button{padding-inline:7px;font-size:13px}
+ nav button svg,.three .foot svg{display:none}
+ html:not(:lang(zh)) .laneIcon{width:30px;height:30px}
+ html:not(:lang(zh)) .lane small{font-size:11px}
+ html:not(:lang(zh)) .three .foot{flex-wrap:wrap;justify-content:center}
+ html:not(:lang(zh)) .heading .create{gap:5px}
+ html:not(:lang(zh)) .heading .create>button{font-size:12px;padding:9px}
+ html:not(:lang(zh)) h1{font-size:20px}
+}
+@media(max-width:760px){
+ .top{gap:6px}
+ .right{gap:4px}
+ #locale,#locale:has(option:checked){width:102px;font-size:12px;padding:6px 4px 6px 21px}
+ #locale:has(option:checked[value="pt-BR"]){width:132px}
+ .languages svg{left:5px;width:14px}
+ .heading .create .primary{white-space:normal}
+ .heading .title{align-items:center}
+ html:not(:lang(zh)) .signature{font-size:24px}
+ html:not(:lang(zh)) h1{font-size:18px;line-height:1.18;letter-spacing:-.35px}
+ html:not(:lang(zh)) .heading .primary{font-size:12px;padding:8px;white-space:nowrap}
+ html:not(:lang(zh)) .heading .primary svg{display:none}
+ html:not(:lang(zh)) #sampleTray{flex-wrap:wrap}
+ html:not(:lang(zh)) #sampleTray button{flex:1;white-space:normal;padding:4px 6px;font-size:12px;line-height:1.2;min-height:36px}
+ html:not(:lang(zh)) #sampleTray b{display:none}
+ html:not(:lang(zh)) #action button{white-space:normal;gap:4px;padding:8px;min-width:auto;flex:1}
+ html:not(:lang(zh)) .countPick{flex-wrap:wrap}
+ .ze-actions button{white-space:normal}
+ #inside .ze-entry select{width:47%}
+ #inside .ze-actions{gap:4px}
+ #inside .ze-actions button{padding-inline:4px}
+ .center button{white-space:normal}
+ [dir=rtl] nav{left:auto}
+}
+@media(max-width:560px){
+ #status{display:none}
+ .brand{font-size:18px;gap:6px}.brand svg{width:29px;height:29px}
+ .top{padding-block:9px}
+ nav button{gap:5px;padding:6px 4px;font-size:12px}
+ html:not(:lang(zh)) .lane{gap:6px;align-items:flex-start;padding:11px 8px;min-height:78px}
+ html:not(:lang(zh)) .lane small{font-size:11px}
+ html:not(:lang(zh)) .lane b{line-height:1.25;margin-bottom:4px;font-size:14px}
+ html:not(:lang(zh)) .laneIcon{width:25px;height:25px;border-radius:9px}
+ html:not(:lang(zh)) .laneIcon svg{width:16px;height:16px}
+ .three .meta .sub{display:none}
+ html:not(:lang(zh)) .seg button{padding:6px;gap:4px;font-size:12px}
+ #viewref{font-size:12px;padding:4px 6px;gap:4px}
+ #viewref img{width:26px;height:20px}
+ .brief:has(#viewref:not([hidden])) .seg button svg{display:none}
+ html:not(:lang(zh)) #action button svg{display:none}
+}
+@media(max-width:380px){
+ nav button svg{display:none}
+ html:not(:lang(zh)) #sampleTray button{font-size:11px;padding:4px 2px}
+ .heading .create .primary{padding-inline:5px;font-size:11px}
+ #locale:has(option:checked[value="pt-BR"]){width:112px}
+ #locale:has(option:checked[value="pt-BR"]){padding-left:4px}
+ .languages:has(option:checked[value="pt-BR"]) svg{display:none}
+ .right .icon{min-width:25px}
+ html:not(:lang(zh)) .lane{padding:9px 6px;gap:5px}
+ html:not(:lang(zh)) .lane b{font-size:13px}
+ html:not(:lang(zh)) .laneIcon{width:22px;height:22px}
+}
+

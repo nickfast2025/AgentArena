@@ -1,0 +1,61 @@
+.ze{padding:0 24px 20px}
+.ze-both{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ze-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ze-info,.ze-heading,.ze-foot,.ze-actions,.ze-config,.ze-entry{display:flex;align-items:center;gap:10px}
+.ze-foot,.ze-info{justify-content:space-between;flex-wrap:wrap}
+.ze-info{color:#666980;margin:0 0 14px}
+.ze-info span{font-size:12px}
+#ze-parts{font-size:12px;padding:6px 10px;white-space:nowrap}
+.ze-panel{--tone:var(--violet);--wash:var(--tint);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.ze-panel.second{--zone:#0c7b78;--tone:#0c7b78;--wash:#e3f8f5}
+.ze-panel.third{--zone:#bd5422;--tone:#bd5422;--wash:#fff0e4}
+.ze-panel .letter{color:var(--tone);background:var(--wash)}
+.ze-heading{padding:8px 14px}
+.ze-heading button,.ze-entry button{color:var(--muted);margin-left:auto;font-size:12px;padding:6px}
+.ze-preview{position:relative;aspect-ratio:1080/640;overflow:hidden;background:#edeef6}
+.ze-preview.narrow{aspect-ratio:auto;height:min(46vh,560px)}
+.ze-rows{padding:10px 14px;min-height:55px;display:grid;gap:5px}
+.ze-entry{min-width:0;font-size:13px}
+.ze-entry b{color:var(--tone);background:var(--wash);padding:4px 7px;border-radius:6px}
+.ze-entry select{padding:5px 7px;width:124px;flex:none}
+.ze-entry span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.ze-three .ze-rows{padding:9px}
+.ze-three .ze-entry{gap:6px}
+.ze-three .ze-entry select{width:110px;max-width:53%}
+.ze-entry button{flex:none}
+.ze-config{padding:14px 0;align-items:flex-end;gap:16px}
+.ze-config label{font-size:13px;gap:5px}
+.ze-config label:first-child{min-width:165px}
+.ze-config label:last-child{flex:1}
+.ze-config p{padding-bottom:9px}
+.ze-foot{border-top:1px solid var(--line);padding-top:14px}
+.ze-foot .muted{flex:1;min-width:220px}
+#ze-warn:not(:empty){padding:0 0 12px}
+#ze-go{padding:10px 14px}
+#modes p{margin-top:6px;font-size:12px}
+#modes .seg{background:#f7f7fb;border:1px solid var(--line)}
+#modes .seg .active{background:var(--tint);color:var(--violet);box-shadow:none}
+#battle textarea{min-height:65px}
+#battle .field label{font-size:13px;gap:4px}
+#battle .field{padding:10px}
+#battle #upload:empty{display:none}
+@media(max-width:935px){
+ .ze-three{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .ze{padding:0 11px 14px}
+ .ze-both{grid-template-columns:1fr;gap:10px}
+ .ze-info{font-size:12px;gap:6px}
+ .ze-info p{flex-basis:100%}
+ .ze-config{flex-direction:column;align-items:stretch;gap:9px}
+ .ze-rows{min-height:40px;padding:7px}
+ .ze-heading{padding:6px 10px}
+ .ze-actions{width:100%;flex-wrap:wrap}
+ .ze-actions button{flex:1;font-size:13px;padding:9px}
+ .ze-foot .muted{font-size:12px}
+ .ze-entry{gap:4px}
+ .ze-entry select{width:108px}
+ #modes .seg button{padding:6px}
+ .ze-rows{grid-template-columns:minmax(0,1fr)}
+}
+.ze-rows{grid-template-columns:minmax(0,1fr)}

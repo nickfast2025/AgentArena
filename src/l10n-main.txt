@@ -1,0 +1,81 @@
+网页对战台|Web Design Arena|網頁對戰台|ウェブ対戦|Duelo web|Arena web|ساحة تصميم الويب
+在线体验|Live demo|線上體驗|体験版|Demo web|Demo online|تجربة مباشرة
+融合需求|Fusion brief|融合需求|合成の依頼|Pedido de fusión|Pedido de fusão|طلب الدمج
+首页|Home|首頁|ホーム|Inicio|Início|الرئيسية
+页面|Pages|頁面|ページ|Páginas|Páginas|الصفحات
+对战台|Arena|對戰台|対戦|Arena|Arena|الساحة
+历史|History|歷史|履歴|Historial|Histórico|السجل
+排行榜|Rankings|排行榜|ランキング|Clasificación|Ranking|الترتيب
+使用帮助|Help|使用說明|ヘルプ|Ayuda|Ajuda|مساعدة
+三种比赛，自由融合|Three ways to compare. One design.|三種比賽，自由融合|3つの対戦、1つのデザイン|Tres pruebas, un diseño|Três disputas, um design|ثلاث منافسات، تصميم واحد
+用截图出题|Use screenshot|用截圖出題|画像から作成|Usar captura|Usar captura|استخدم لقطة
+三种比赛和融合|Challenges and fusion|三種比賽與融合|対戦と合成|Pruebas y fusión|Disputas e fusão|المنافسات والدمج
+用这个需求新建对局|Edit this brief|編輯此需求|この依頼を編集|Editar el encargo|Editar pedido|تعديل هذا الطلب
+参考图|Reference|參考圖|参考画像|Referencia|Referência|المرجع
+新建对局|New round|新建對局|新規対戦|Nueva ronda|Nova rodada|جولة جديدة
+咖啡点单|Coffee shop|咖啡點單|カフェ|Cafetería|Cafeteria|مقهى
+会议助手|Meeting notes|會議助理|議事録|Reuniones|Reuniões|اجتماعات
+大理旅行|Dali trip|大理旅行|大理の旅|Viaje a Dali|Viagem a Dali|رحلة دالي
+耳机商城|Headphones|耳機商城|ヘッドホン|Auriculares|Fones|سماعات
+为松间咖啡设计中文首页，展示招牌饮品、价格和营业时间，支持选饮品并加入模拟购物袋。|Build a Pine Coffee homepage with signature drinks, prices, opening hours and a working demo cart.|為松間咖啡設計首頁，展示招牌飲品、價格和營業時間，可選擇飲品並加入模擬購物袋。|松間コーヒーの看板メニュー、価格、営業時間を表示し、ドリンクをカートに追加できるトップページを作成。|Crea la portada de Pine Coffee con bebidas, precios, horarios y un carrito de prueba.|Crie a página do Pine Coffee com bebidas, preços, horários e um carrinho de demonstração.|صمّم صفحة لمقهى باين تعرض المشروبات المميزة والأسعار وساعات العمل وتتيح إضافة المشروبات إلى سلة تجريبية.
+为 EchoNote 设计智能会议助手首页，可在同一场示例会议中查看转写、摘要，勾选待办。|Design an EchoNote homepage. Let visitors read a meeting transcript and summary, then check off action items.|為 EchoNote 設計會議助理首頁，可在同一場範例會議中查看逐字稿、摘要，勾選待辦事項。|EchoNote のホームページで会議の文字起こし、要約を確認し、タスクにチェックを入れられるようにする。|Crea la portada de EchoNote con transcripción, resumen y tareas que se puedan marcar.|Crie a página do EchoNote com transcrição, resumo e tarefas que podem ser marcadas.|صمّم صفحة EchoNote لعرض نص الاجتماع وملخصه وتحديد المهام المنجزة.
+为「岛屿日记」设计大理三天两晚旅行页，展示人均价格和亮点，可切换查看每天的行程。|Design a three-day, two-night Dali trip page for Island Diary. Show highlights, price per person and daily itineraries.|為「島嶼日記」設計大理三天兩夜旅行頁，展示每人價格和亮點，可切換查看每天的行程。|大理の2泊3日の旅を紹介。1人分の料金と見どころを載せ、日ごとに行程を切り替えられるようにする。|Diseña una escapada de tres días y dos noches a Dali con precio por persona, atractivos e itinerario diario.|Crie uma viagem de três dias e duas noites a Dali com preço por pessoa, destaques e roteiro diário.|صمّم صفحة لرحلة إلى دالي لثلاثة أيام وليلتين تعرض السعر للفرد وأبرز المعالم وبرنامج كل يوم.
+为 Forma H1 降噪耳机设计英文产品首页，突出外观、降噪卖点和购买入口。|Create an English Forma H1 product page highlighting the design, noise cancellation and purchase flow.|為 Forma H1 降噪耳機設計英文產品首頁，突顯外觀、降噪賣點和購買入口。|Forma H1 の外観とノイズキャンセリングを紹介し、購入ボタンを設けた英語のページを作成。|Crea una página en inglés para Forma H1 que destaque el diseño, la cancelación de ruido y la compra.|Crie uma página em inglês para o Forma H1 com design, cancelamento de ruído e opção de compra.|صمّم صفحة إنجليزية لسماعات Forma H1 تبرز التصميم وإلغاء الضوضاء وزر الشراء.
+参考 Forma H1 的产品截图，设计英文耳机首页，突出耳机轮廓与主标题，点击购买按钮显示详情。|Recreate the Forma H1 page in English. Match the headphones and headline. Show details on Buy.|參考 Forma H1 截圖設計英文耳機首頁，突顯輪廓與主標題，點擊購買按鈕顯示詳情。|Forma H1 の画像を参考に、輪郭と見出しを再現した英語ページを作成。購入ボタンで詳細を表示。|Reproduce en inglés la referencia de Forma H1. Destaca los auriculares y el título. Muestra detalles al comprar.|Recrie em inglês a página do Forma H1. Destaque os fones e o título. Mostre detalhes no botão de compra.|أعد إنشاء صفحة Forma H1 بالإنجليزية مع إبراز شكل السماعات والعنوان وعرض التفاصيل عند الضغط على زر الشراء.
+点进菜单，加一杯饮品，再选出你喜欢的页面。|Add a drink to the cart, then pick a favorite.|打開選單加一杯飲品，再選出喜歡的頁面。|ドリンクをカートに入れて、好きな案に投票。|Añade una bebida y elige tu favorita.|Adicione uma bebida e escolha sua favorita.|أضف مشروبًا ثم اختر تصميمك المفضل.
+打开会议，切到待办，试着勾选一项。|Open the meeting and check off a task.|打開會議，試著勾選一項待辦。|会議を開いてタスクをチェック。|Abre la reunión y marca una tarea.|Abra a reunião e marque uma tarefa.|افتح الاجتماع وحدد مهمة منجزة.
+打开行程，看看第二天去哪儿。|Check the itinerary for day two.|查看第二天的行程。|2日目の予定をチェック。|Consulta el itinerario del segundo día.|Veja o roteiro do segundo dia.|استكشف برنامج اليوم الثاني.
+试试购买按钮，比较两版商品详情。|Try Buy and compare the product details.|點擊購買，比較兩版商品詳情。|購入ボタンで商品の詳細を比較。|Pulsa Comprar y compara los detalles.|Clique em Comprar e compare os detalhes.|اضغط على زر الشراء وقارن التفاصيل.
+暖调日式|Warm minimalism|暖調日式|和の温もり|Cálido y minimalista|Minimalismo acolhedor|بساطة دافئة
+橙绿撞色|Orange & pine|橙綠撞色|オレンジと深緑|Naranja y pino|Laranja e pinho|برتقالي وأخضر
+玫瑰画报|Rose editorial|玫瑰畫報|ローズ誌面|Revista rosa|Revista rosa|مجلة وردية
+蓝白工作台|Blue workspace|藍白工作台|ブルーの仕事場|Escritorio azul|Painel azul|مساحة زرقاء
+暗色声波|Midnight waves|暗色聲波|夜の波形|Ondas nocturnas|Ondas noturnas|موجات ليلية
+手绘小助手|Illustrated guide|手繪小幫手|手描きガイド|Guía ilustrada|Guia ilustrado|دليل مرسوم
+洱海晨光|Erhai morning|洱海晨光|洱海の朝|Mañana en Erhai|Manhã no Erhai|صباح البحيرة
+日落海报|Sunset poster|日落海報|夕景ポスター|Póster al atardecer|Pôster ao pôr do sol|ملصق الغروب
+旅行手帐|Travel journal|旅行手帳|旅の手帳|Diario de viaje|Diário de viagem|مذكرات السفر
+极简瑞士风|Swiss minimal|極簡瑞士風|スイス風|Minimalismo suizo|Minimalismo suíço|بساطة سويسرية
+霓虹未来派|Neon future|霓虹未來派|ネオン|Futuro neón|Futuro neon|نيون مستقبلي
+创意赛|Creative|創意賽|クリエイティブ|Creatividad|Criatividade|الإبداع
+同一需求，比设计|One brief, different styles|同一需求，比設計|同じ依頼でデザイン対決|Un encargo, varios estilos|Um pedido, vários estilos|طلب واحد وتصاميم مختلفة
+还原赛|Reproduction|還原賽|再現度|Fidelidad|Fidelidade|المطابقة
+对照原图，比还原度|Compare with the original|對照原圖，比還原度|原画と比べて投票|Compara con el original|Compare com o original|قارن بالأصل
+性价比赛|Value|性價比賽|コスト比較|Coste y calidad|Custo-benefício|القيمة
+看效果，比花费|Compare quality and cost|看效果，比費用|品質と費用を比較|Compara calidad y coste|Compare qualidade e custo|قارن الجودة والتكلفة
+融合工坊|Fusion Studio|融合工坊|合成スタジオ|Estudio de fusión|Estúdio de fusão|استوديو الدمج
+框选亮点，合成新版|Combine the best parts|框選亮點，合成新版|好きな部分を組み合わせる|Combina lo mejor|Combine o melhor|اجمع أفضل العناصر
+快速体验|Try a demo|快速體驗|お試し|Probar|Exemplos|جرّب الآن
+示例对局|Demo|範例對局|デモ|Demo|Demonstração|تجربة
+实测回放|Test replay|實測回放|実測の再生|Prueba grabada|Teste gravado|إعادة الاختبار
+API 回放|API replay|API 回放|API再生|Prueba API|Teste API|تجربة API
+创意实测|Design replay|創意實測|実測|Prueba creativa|Teste de design|تجربة تصميم
+本地导入|Imported|本機匯入|インポート|Importado|Importado|مستورد
+方案完成后可融合|Available when ready|完成後可融合|完成後に合成可能|Disponible al terminar|Disponível ao concluir|متاح بعد الانتهاء
+查看融合版|View fusion|查看融合版|合成版を見る|Ver fusión|Ver fusão|عرض الدمج
+各方案独立生成，全部完成后可投票和融合。|Vote or combine once all designs are ready.|全部完成後即可投票與融合。|すべて完成したら投票や合成ができます。|Vota o fusiona al terminar.|Vote ou combine quando tudo estiver pronto.|صوّت أو ادمج بعد اكتمال التصاميم.
+本局平局|Tie|本局平局|引き分け|Empate|Empate|تعادل
+已选|Selected|已選|選択済み|Selección|Seleção|المحدد
+融合版|Fusion|融合版|合成版|Fusión|Fusão|الدمج
+已就绪，可查看或导出。|is ready to view or export.|已就緒，可查看或匯出。|が完成しました。|lista para ver o exportar.|pronta para exportar.|جاهز للعرض أو التصدير.
+下方可对比用量、时间和折算费用。|Compare usage, time and cost estimates below.|下方可比較用量、時間和估算費用。|使用量、時間、概算費用を下で比較。|Compara uso, tiempo y coste estimado.|Compare uso, tempo e custo estimado.|قارن الاستخدام والوقت والتكلفة التقديرية أدناه.
+打开融合工坊，把各版喜欢的部分组合起来。|Open Fusion Studio to combine your favorites.|打開融合工坊，組合喜歡的部分。|合成スタジオで好きな部分を組み合わせよう。|Combina tus favoritos en el estudio.|Combine seus favoritos no estúdio.|اجمع العناصر المفضلة في استوديو الدمج.
+免费试玩|Free demo|免費試玩|無料デモ|Demo gratuita|Demo grátis|تجربة مجانية
+对照原图，选出还原得更好的一版。|Choose the closest match to the original.|對照原圖選出最接近的一版。|原画に最も近い案を選んでください。|Elige el diseño más fiel al original.|Escolha o mais fiel ao original.|اختر التصميم الأقرب إلى الأصل.
+先盲选，投票后揭晓用时与折算费用。|Vote first to reveal time and estimated cost.|先盲選，投票後揭曉時間與估算費用。|投票後に時間と概算費用を表示。|Vota para ver tiempo y coste estimado.|Vote para ver o tempo e o custo estimado.|صوّت لكشف الوقت والتكلفة التقديرية.
+先体验页面，投票揭晓身份，或直接融合。|Try each page, then vote or combine.|先體驗頁面，再投票或融合。|試してから投票または合成。|Prueba, vota o combina.|Teste, vote ou combine.|جرّب ثم صوّت أو ادمج.
+原参考图未保留。|Reference not saved.|原參考圖未儲存。|参考画像は未保存です。|Referencia sin guardar.|Referência não salva.|لم يتم حفظ المرجع.
+示例需求|Sample brief|範例需求|依頼例|Ejemplo|Exemplo|نموذج
+基础布局|Layout|基礎版面|レイアウト|Diseño|Layout|التخطيط
+主视觉|Artwork|主視覺|ビジュアル|Imagen|Imagem|الصورة
+标题|Headline|標題|見出し|Título|Título|العنوان
+配色|Colors|配色|配色|Colores|Cores|الألوان
+主按钮|Button|主按鈕|ボタン|Botón|Botão|الزر
+顶部导航|Navigation|頂部導覽|ナビ|Menú|Menu|التنقل
+版预览|preview|版預覽|プレビュー|vista previa|prévia|معاينة
+按项融合|Mix parts|按項融合|部分合成|Por partes|Por partes|دمج العناصر
+框选融合|Mix regions|框選融合|範囲合成|Por zonas|Por áreas|دمج المناطق
+选 A、B、C 的组件，实时预览。示例不消耗额度。|Pick parts from A, B and C. Live preview, no credits required.|從 A、B、C 選取元件，即時預覽，不耗額度。|A、B、Cから選択して無料でプレビュー。|Elige partes de A, B y C. Vista previa gratuita.|Escolha partes de A, B e C. Prévia grátis.|اختر عناصر من A وB وC وعاينها مجانًا.
+选 A、B 的组件，实时预览。示例不消耗额度。|Pick parts from A and B. Live preview, no credits required.|從 A、B 選取元件，即時預覽，不耗額度。|AとBから選択して無料でプレビュー。|Elige partes de A y B. Vista previa gratuita.|Escolha partes de A e B. Prévia grátis.|اختر عناصر من A وB وعاينها مجانًا.
+生成融合版|Create fusion|產生融合版|合成版を作成|Crear fusión|Criar fusão|إنشاء النسخة
+示例融合|Demo fusion|範例融合|デモ合成|Fusión de demo|Fusão de exemplo|دمج تجريبي

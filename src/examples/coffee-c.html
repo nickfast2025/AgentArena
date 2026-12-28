@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松间咖啡 · PINE COFFEE</title>
+<style>
+:root{--bg:#f8dbe2;--ink:#681432;--accent:#831e45;--buttonText:#fff6de}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft YaHei','PingFang SC',sans-serif}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:10vh 6vw 9vh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:start}
+header,nav,footer,.brand,.cta,.line,.row,.counter,.controls{display:flex;align-items:center}
+header,footer{position:absolute;left:6vw;right:6vw;justify-content:space-between}
+header{top:0;height:13vh;min-height:64px}
+.brand{gap:10px;letter-spacing:.08em;font-weight:800;font-size:clamp(16px,1.95vw,32px);line-height:1.14}
+.brand small{font:700 .48em Arial;letter-spacing:.19em;display:block;margin-top:4px}
+.brand svg{width:2.25em;height:2.25em}
+nav{gap:3vw;font-size:clamp(14px,1.5vw,24px)}
+button{cursor:pointer;background:none;border:none;padding:0;color:inherit;font:inherit;transition:opacity .2s}
+button:hover{opacity:.74}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bag{display:flex;align-items:center;gap:.7em}
+.bag b{font:700 .9em/1.77 Arial;min-width:1.77em;background:var(--accent);color:var(--buttonText);border-radius:50%}
+.hero-art{position:absolute;z-index:-1;width:min(53vw,76vh);top:51%;right:4vw;transform:translateY(-50%)}
+.copy{margin-top:1.4vh}
+.label{font:bold clamp(11px,1.18vw,18px) Arial;letter-spacing:.16em;display:flex;gap:1em;align-items:center}
+h1{margin:.27em 0 .31em;font-size:min(6.5vw,11.25vh);line-height:1.21;letter-spacing:-.055em;font-weight:900}
+.line{gap:1em;font-size:clamp(15px,1.88vw,30px);letter-spacing:.04em}
+.line b{font-family:Arial,sans-serif}
+.cta{background:var(--accent);color:var(--buttonText);font-weight:700;font-size:clamp(15px,1.62vw,25px);padding:.94em 1.75em;letter-spacing:.06em;gap:2.15em;margin-top:4.35vh}
+.cta:after{content:"↗";font:1.35em/1 Arial}
+footer{bottom:0;height:10.5vh;min-height:50px;font-size:clamp(13px,1.4vw,22px);letter-spacing:.025em}
+footer b{font:bold 1em Arial;letter-spacing:.03em}
+dialog{background:var(--bg);color:var(--ink);width:min(425px,93vw);padding:28px;border:1px solid currentColor;border-radius:16px}
+dialog::backdrop{background:#251e1577;backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 16px;font-size:24px}
+#close{float:right;font-size:25px}
+.row{padding:17px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);justify-content:space-between;gap:6px}
+.row b{font-size:16px}.row small{display:block;margin-top:.28em;font:14px Arial}
+.controls{gap:10px}
+.controls button{border:1px solid currentColor;width:34px;height:34px;font:20px Arial;border-radius:100%}
+.controls button:disabled{opacity:.3;cursor:default}
+#total{margin:12px 0;font-weight:700}
+#action{width:100%;padding:14px;margin:12px 0 0;background:var(--accent);color:var(--buttonText)}
+main{align-items:flex-end}
+header{border-bottom:1px solid currentColor}
+.brand{font-family:STSong,SimSun,serif}
+.copy{width:39vw;margin-right:0}
+h1{font-family:'Songti SC',STSong,SimSun,serif;line-height:1.19;font-size:min(6.8vw,11vh);letter-spacing:-.04em}
+.cta{border-radius:80px;font-weight:500;gap:3em;padding-left:2em;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--accent)}
+.cta:after{content:"→"}
+.label{font-weight:500;font-size:clamp(12px,1.32vw,22px);letter-spacing:.18em}
+.line{font-size:clamp(14px,1.7vw,26px)}
+.line b{font-family:Georgia,serif;font-size:1.4em;font-style:italic}
+footer{border-top:1px solid currentColor}
+@media(min-aspect-ratio:6/5){.hero-art{left:3.3vw;right:auto;top:51%;width:min(49vw,78vh)}}
+@media(max-aspect-ratio:6/5){.copy{width:100%;text-align:center}.label,.line{justify-content:center}.cta{margin:2.5svh auto 0}h1{font-size:clamp(31px,10vw,56px)}.hero-art{width:min(86vw,43svh)}}
+@media(max-aspect-ratio:6/5){
+main{padding:12svh 7vw 9svh;display:block;min-height:max(660px,100svh)}
+header,footer{left:6vw;right:6vw}
+header{height:max(66px,9svh)}
+footer{height:max(50px,7.5svh);font-size:12px}nav{gap:5vw}
+.copy{margin-top:2svh}
+h1{font-size:min(12vw,6.7svh);margin:.26em 0 .29em}
+.line{font-size:16px}
+.cta{margin-top:2svh;padding:.8em 1.35em;gap:1.6em}
+.hero-art{width:min(90vw,45svh);right:50%;top:auto;bottom:9svh;transform:translateX(50%)}
+}
+@media(max-aspect-ratio:6/5) and (max-height:695px){.hero-art{width:min(80vw,41svh)}}
+@media(max-width:350px){footer span:nth-child(2){font-size:10px}nav{gap:12px}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M25 1 39 20H32L44 34H28V45H22V34H6L18 20H11Z"/><path d="M8 43H42" stroke="currentColor" stroke-width="3"/></svg><div>松间咖啡<small>PINE COFFEE</small></div></div>
+<nav><button id="menu">菜单</button><button id="bag" class="bag">购物袋 <b id="count">0</b></button></nav></header>
+<section class="copy">
+<div class="label">PINE SEASONAL  ✳  03</div>
+<h1>花香入杯，<br>春天回甘。</h1>
+<div class="line" data-drink="4"><span>招牌 · 玫瑰云朵冰咖</span><b>¥35</b></div>
+<button class="cta" id="order">选一杯喜欢的</button>
+</section>
+<svg class="hero-art" viewBox="0 0 500 500" role="img" aria-label="玫瑰花瓣装饰的奶泡冰咖啡">
+<defs>
+<radialGradient id="rosyDisk" cx=".28" cy=".1" r=".94"><stop stop-color="#fff8e5"/><stop offset=".58" stop-color="#ffb8b5"/><stop offset="1" stop-color="#e95d86"/></radialGradient>
+<linearGradient id="rosyCup" x2="0" y2="1"><stop stop-color="#fff7cf"/><stop offset=".19" stop-color="#fac6a8"/><stop offset=".35" stop-color="#e48561"/><stop offset=".43" stop-color="#933421"/><stop offset=".55" stop-color="#401520"/><stop offset=".83" stop-color="#661625"/><stop offset=".98" stop-color="#b92e3f"/></linearGradient>
+<linearGradient id="rosyGlass"><stop stop-color="#54152c"/><stop offset=".08" stop-color="#fff3de"/><stop offset=".18" stop-color="#db739a"/><stop offset=".34" stop-color="#fff7ed"/><stop offset=".63" stop-color="#e094a0"/><stop offset=".87" stop-color="#fbe5d7"/><stop offset=".95" stop-color="#fffcee"/><stop offset="1" stop-color="#7d1b40"/></linearGradient>
+<linearGradient id="rosyPetal" x2=".3" y2="1"><stop stop-color="#e94369"/><stop offset=".48" stop-color="#cc2352"/><stop offset="1" stop-color="#771637"/></linearGradient>
+<linearGradient id="rosyFoam" x2=".1" y2="1"><stop stop-color="#fffde9"/><stop offset=".77" stop-color="#ffeace"/><stop offset="1" stop-color="#de977f"/></linearGradient>
+<path id="rosyLeaf" d="M0 0Q-26-29-19-42T-1-45Q36-73 22-34Q17-14 0 0Z" fill="url(#rosyPetal)"/>
+<path id="rosyStar" d="M0-27Q3-2 19 0Q3 1 0 27Q-3 2-19 0Q-2-2 0-27" fill="#fffbe9"/>
+</defs>
+<ellipse cx="242" cy="246" rx="200" ry="238" fill="url(#rosyDisk)" transform="rotate(23 242 246)"/>
+<ellipse cx="242" cy="246" rx="212" ry="245" fill="none" stroke="#ac2952" stroke-width="1.3" transform="rotate(23 242 246)"/>
+<ellipse cx="266" cy="441" rx="153" ry="18" fill="#6c0c32" opacity=".34"/>
+<g transform="rotate(-7 250 245)">
+<path d="M138 134Q139 393 200 401Q235 410 229 426L165 437Q135 447 250 452Q365 447 335 437L271 426Q265 410 300 401Q361 393 362 134Z" fill="url(#rosyGlass)" stroke="#fffce7" stroke-width="2.5"/>
+<path d="M144 135Q153 384 211 392Q250 401 289 392Q347 384 356 135Z" fill="url(#rosyCup)"/>
+<path d="M150 176Q177 214 176 254Q186 237 188 195Q238 212 240 287C244 201 306 250 317 179Q328 208 322 237Q348 208 353 162L164 160Z" fill="#ffe7c4" opacity=".66"/>
+<path d="M160 259Q238 241 267 284T341 297Q303 325 256 296T160 259" fill="#fc955b" opacity=".45"/>
+<path d="M150 146 Q158 369 203 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M166.7 146 Q173.3 369 210.9 392" fill="none" stroke="url(#rosyGlass)" stroke-width="7" opacity="0.88"/><path d="M183.4 146 Q188.6 369 218.8 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M200.1 146 Q203.9 369 226.7 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M216.8 146 Q219.2 369 234.6 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M233.5 146 Q234.5 369 242.5 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M250.2 146 Q249.8 369 250.4 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M266.9 146 Q265.1 369 258.3 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M283.6 146 Q280.4 369 266.2 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M300.29999999999995 146 Q295.70000000000005 369 274.1 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M317 146 Q311 369 282 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M333.7 146 Q326.3 369 289.9 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/><path d="M350.4 146 Q341.6 369 297.8 392" fill="none" stroke="url(#rosyGlass)" stroke-width="3" opacity="0.33"/>
+<ellipse cx="250" cy="135" rx="115" ry="35" fill="url(#rosyFoam)" stroke="#fffae2" stroke-width="4"/>
+<ellipse cx="249" cy="117" rx="100" ry="34" fill="url(#rosyFoam)"/>
+<path d="M173 118C162 88 234 92 257 57C264 95 335 72 325 116Q252 140 173 118Z" fill="url(#rosyFoam)"/>
+<use href="#rosyLeaf" transform="translate(181 103) rotate(0) scale(0.14)"/><use href="#rosyLeaf" transform="translate(250 120) rotate(51) scale(0.20)"/><use href="#rosyLeaf" transform="translate(319 137) rotate(102) scale(0.27)"/><use href="#rosyLeaf" transform="translate(239 111) rotate(153) scale(0.33)"/><use href="#rosyLeaf" transform="translate(308 128) rotate(204) scale(0.14)"/><use href="#rosyLeaf" transform="translate(228 145) rotate(255) scale(0.20)"/><use href="#rosyLeaf" transform="translate(297 119) rotate(306) scale(0.27)"/><use href="#rosyLeaf" transform="translate(217 136) rotate(357) scale(0.33)"/><use href="#rosyLeaf" transform="translate(286 110) rotate(408) scale(0.14)"/><use href="#rosyLeaf" transform="translate(206 127) rotate(459) scale(0.20)"/><use href="#rosyLeaf" transform="translate(275 144) rotate(510) scale(0.27)"/><use href="#rosyLeaf" transform="translate(195 118) rotate(561) scale(0.33)"/><use href="#rosyLeaf" transform="translate(264 135) rotate(612) scale(0.14)"/><use href="#rosyLeaf" transform="translate(184 109) rotate(663) scale(0.20)"/><use href="#rosyLeaf" transform="translate(253 126) rotate(714) scale(0.27)"/><use href="#rosyLeaf" transform="translate(322 143) rotate(765) scale(0.33)"/>
+<text x="248" y="320" font-family="Georgia,serif" fill="#fff5d5" font-size="53" font-style="italic" text-anchor="middle">Pine</text>
+<text x="248" y="339" font-family="Arial,sans-serif" fill="#fff5d5" font-size="10" letter-spacing="3" text-anchor="middle">COFFEE</text>
+</g>
+<use href="#rosyLeaf" transform="translate(92 136) rotate(60) scale(.92)"/>
+<use href="#rosyLeaf" transform="translate(65 340) rotate(-41) scale(.68)"/>
+<use href="#rosyLeaf" transform="translate(417 196) rotate(35) scale(.82)"/>
+<use href="#rosyStar" transform="translate(347 92) scale(1.3)"/>
+<use href="#rosyStar" transform="translate(94 253)"/>
+<use href="#rosyStar" transform="translate(393 329) scale(.65)"/>
+<g transform="translate(137 414)">
+<use href="#rosyLeaf" transform="rotate(0) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(36) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(72) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(108) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(144) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(180) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(216) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(252) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(288) scale(1.16)"/><use href="#rosyLeaf" transform="rotate(324) scale(1.16)"/>
+<use href="#rosyLeaf" transform="rotate(0) scale(.71)"/><use href="#rosyLeaf" transform="rotate(51) scale(.71)"/><use href="#rosyLeaf" transform="rotate(102) scale(.71)"/><use href="#rosyLeaf" transform="rotate(153) scale(.71)"/><use href="#rosyLeaf" transform="rotate(204) scale(.71)"/><use href="#rosyLeaf" transform="rotate(255) scale(.71)"/><use href="#rosyLeaf" transform="rotate(306) scale(.71)"/>
+<circle r="11" fill="#ffd490"/></g>
+</svg>
+<footer><span>每日营业 &nbsp; <b>08:00 – 18:00</b></span><span>杭州 · 松林路 17 号</span></footer>
+</main>
+<dialog id="sheet">
+<button id="close" aria-label="关闭">×</button>
+<h2></h2>
+<div id="list"></div>
+<div id="total"></div>
+<small>体验菜单 · 不会下单或扣费</small>
+<button id="action"></button>
+</dialog>
+<script>
+const drinks=[['桂花燕麦拿铁',32],['松间冷萃',28],['手冲单品',36],['冰美式',22],['玫瑰云朵冰咖',35]];
+const find=id=>document.getElementById(id), sheet=find('sheet');
+let bag=drinks.map(()=>0),draft=[],basket=false;
+const sum=a=>a.reduce((n,x)=>n+x,0);
+function render(){
+  const items=basket?bag:draft, list=find('list'), n=sum(items);
+  sheet.querySelector('h2').textContent=basket?'购物袋':'松间菜单';
+  list.replaceChildren();
+  drinks.forEach(([name,price],i)=>{
+    if(basket&&!items[i])return;
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML='<div><b>'+name+'</b><small>¥'+price+'</small></div><div class="controls"><button aria-label="减少'+name+'">−</button><b>'+items[i]+'</b><button aria-label="增加'+name+'">+</button></div>';
+    const buttons=row.querySelectorAll('button');
+    buttons[0].disabled=!items[i];
+    buttons.forEach((b,j)=>b.addEventListener('click',()=>{items[i]+=j?1:-1;render()}));
+    list.append(row);
+  });
+  find('total').textContent=n?'共 '+n+' 杯 · ¥'+items.reduce((v,x,i)=>v+x*drinks[i][1],0):basket?'购物袋还是空的':'请先选择饮品';
+  find('action').textContent=basket?(n?'完成':'去看菜单'):(n?'加入购物袋':'返回');
+  find('count').textContent=sum(bag);
+  if(!sheet.open)sheet.showModal();
+}
+function menu(featured=false){basket=false;draft=drinks.map((_,i)=>featured&&i===Number(document.querySelector('.line').dataset.drink)?1:0);render()}
+find('order').addEventListener('click',()=>menu(true));
+find('menu').addEventListener('click',()=>menu());
+find('bag').addEventListener('click',()=>{basket=true;render()});
+find('close').addEventListener('click',()=>sheet.close());
+find('action').addEventListener('click',()=>{
+  if(basket){if(sum(bag))sheet.close();else menu();return}
+  if(!sum(draft)){sheet.close();return}
+  bag=bag.map((n,i)=>n+draft[i]);basket=true;render();
+});
+</script>
+</body></html>

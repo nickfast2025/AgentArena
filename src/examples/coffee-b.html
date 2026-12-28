@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松间咖啡 · PINE COFFEE</title>
+<style>
+:root{--bg:#f16b33;--ink:#102f21;--accent:#122f22;--buttonText:#fff0cc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft YaHei','PingFang SC',sans-serif}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:10vh 6vw 9vh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:start}
+header,nav,footer,.brand,.cta,.line,.row,.counter,.controls{display:flex;align-items:center}
+header,footer{position:absolute;left:6vw;right:6vw;justify-content:space-between}
+header{top:0;height:13vh;min-height:64px}
+.brand{gap:10px;letter-spacing:.08em;font-weight:800;font-size:clamp(16px,1.95vw,32px);line-height:1.14}
+.brand small{font:700 .48em Arial;letter-spacing:.19em;display:block;margin-top:4px}
+.brand svg{width:2.25em;height:2.25em}
+nav{gap:3vw;font-size:clamp(14px,1.5vw,24px)}
+button{cursor:pointer;background:none;border:none;padding:0;color:inherit;font:inherit;transition:opacity .2s}
+button:hover{opacity:.74}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bag{display:flex;align-items:center;gap:.7em}
+.bag b{font:700 .9em/1.77 Arial;min-width:1.77em;background:var(--accent);color:var(--buttonText);border-radius:50%}
+.hero-art{position:absolute;z-index:-1;width:min(53vw,76vh);top:51%;right:4vw;transform:translateY(-50%)}
+.copy{margin-top:1.4vh}
+.label{font:bold clamp(11px,1.18vw,18px) Arial;letter-spacing:.16em;display:flex;gap:1em;align-items:center}
+h1{margin:.27em 0 .31em;font-size:min(6.5vw,11.25vh);line-height:1.21;letter-spacing:-.055em;font-weight:900}
+.line{gap:1em;font-size:clamp(15px,1.88vw,30px);letter-spacing:.04em}
+.line b{font-family:Arial,sans-serif}
+.cta{background:var(--accent);color:var(--buttonText);font-weight:700;font-size:clamp(15px,1.62vw,25px);padding:.94em 1.75em;letter-spacing:.06em;gap:2.15em;margin-top:4.35vh}
+.cta:after{content:"↗";font:1.35em/1 Arial}
+footer{bottom:0;height:10.5vh;min-height:50px;font-size:clamp(13px,1.4vw,22px);letter-spacing:.025em}
+footer b{font:bold 1em Arial;letter-spacing:.03em}
+dialog{background:var(--bg);color:var(--ink);width:min(425px,93vw);padding:28px;border:1px solid currentColor;border-radius:16px}
+dialog::backdrop{background:#251e1577;backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 16px;font-size:24px}
+#close{float:right;font-size:25px}
+.row{padding:17px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);justify-content:space-between;gap:6px}
+.row b{font-size:16px}.row small{display:block;margin-top:.28em;font:14px Arial}
+.controls{gap:10px}
+.controls button{border:1px solid currentColor;width:34px;height:34px;font:20px Arial;border-radius:100%}
+.controls button:disabled{opacity:.3;cursor:default}
+#total{margin:12px 0;font-weight:700}
+#action{width:100%;padding:14px;margin:12px 0 0;background:var(--accent);color:var(--buttonText)}
+h1{transform:skew(-7deg);-webkit-text-stroke:.035em currentColor;letter-spacing:-.04em}
+header{border-bottom:3px solid currentColor}
+.cta{box-shadow:5px 5px 0 #ffdf9d;transform:skew(-5deg)}
+.label{font-weight:900;font-style:italic;font-size:clamp(14px,1.65vw,24px);letter-spacing:-.03em}
+.label:before{content:'✷';font-size:1.6em}
+footer{background:var(--ink);color:var(--bg);left:0;right:0;padding:0 6vw;height:8.6vh}
+main:after{content:'';position:absolute;inset:0;opacity:.09;pointer-events:none;background:radial-gradient(circle at center,var(--ink) .6px,transparent .9px);background-size:4px 4px}
+@media(max-aspect-ratio:6/5){main footer{left:0;right:0}}
+@media(max-aspect-ratio:6/5){
+main{padding:12svh 7vw 9svh;display:block;min-height:max(660px,100svh)}
+header,footer{left:6vw;right:6vw}
+header{height:max(66px,9svh)}
+footer{height:max(50px,7.5svh);font-size:12px}nav{gap:5vw}
+.copy{margin-top:2svh}
+h1{font-size:min(12vw,6.7svh);margin:.26em 0 .29em}
+.line{font-size:16px}
+.cta{margin-top:2svh;padding:.8em 1.35em;gap:1.6em}
+.hero-art{width:min(90vw,45svh);right:50%;top:auto;bottom:9svh;transform:translateX(50%)}
+}
+@media(max-aspect-ratio:6/5) and (max-height:695px){.hero-art{width:min(80vw,41svh)}}
+@media(max-width:350px){footer span:nth-child(2){font-size:10px}nav{gap:12px}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M25 1 39 20H32L44 34H28V45H22V34H6L18 20H11Z"/><path d="M8 43H42" stroke="currentColor" stroke-width="3"/></svg><div>松间咖啡<small>PINE COFFEE</small></div></div>
+<nav><button id="menu">菜单</button><button id="bag" class="bag">购物袋 <b id="count">0</b></button></nav></header>
+<section class="copy">
+<div class="label">COLD BREW CLUB</div>
+<h1>放肆冰爽，<br>尽兴开喝！</h1>
+<div class="line" data-drink="1"><span>招牌 · 松间冷萃</span><b>¥28</b></div>
+<button class="cta" id="order">试试今日推荐</button>
+</section>
+<svg class="hero-art" viewBox="0 0 500 500" role="img" aria-label="一大杯漂浮冰块的松间冷萃">
+<defs>
+<pattern id="pineHatch" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.5" fill="#102f21"/></pattern>
+<g id="pineIce" stroke="#152d1f" stroke-width="4.5" stroke-linejoin="round"><rect x="-32" y="-29" width="64" height="57" rx="12" fill="#feb752"/><path d="M-25 15-5-4 25-7 17 22-25 21Z" fill="#ff7633" stroke="none"/><path d="M-21 1V-9Q-21-18-12-18H8" fill="none" stroke="#fff5c9" stroke-width="7" stroke-linecap="round"/></g>
+<path id="pineSpark" d="M0-37Q3-4 26 0Q3 4 0 37Q-3 4-26 0Q-3-4 0-37Z"/>
+</defs>
+<path fill="#fff0c7" d="M485 254L431 280L475 317L416 330L447 375L388 374L403 423L348 409L346 457L300 431L282 475L248 438L214 475L196 431L150 457L148 409L93 423L108 374L49 375L80 330L21 317L65 280L11 254L65 228L21 191L80 178L49 133L108 134L93 85L148 99L150 51L196 77L214 33L248 70L282 33L300 77L346 51L348 99L403 85L388 134L447 133L416 178L475 191L431 228Z"/>
+<ellipse cx="231" cy="438" rx="166" ry="25" fill="#132f21"/>
+<ellipse cx="224" cy="450" rx="164" ry="23" fill="url(#pineHatch)"/>
+<g transform="rotate(12 245 250)" stroke="#102f21" stroke-linejoin="round" stroke-linecap="round">
+<path d="M136 124 164 410Q168 456 317 437Q350 432 352 407L376 124Z" stroke-width="8" fill="#fdf0be"/>
+<path d="M146 146 174 392Q178 428 316 411Q337 409 339 391L366 146Z" stroke-width="5" fill="#482713"/>
+<path d="M182 388 172 292Q223 323 332 300L325 399Q185 419 182 388" fill="#a03912" stroke="none"/>
+<path d="M178 360Q203 323 255 375T331 332L325 399Q183 425 181 388Z" fill="#e86520" stroke="none"/>
+<ellipse cx="256" cy="133" rx="120" ry="40" fill="#eb7728" stroke-width="7"/>
+<path d="M299 156 318 16 386-12" stroke-width="23" fill="none"/>
+<path d="M299 156 318 16 386-12" stroke="#ffca5b" stroke-width="11" fill="none"/>
+<use href="#pineIce" transform="translate(199 120) rotate(24)"/>
+<use href="#pineIce" transform="translate(259 99) rotate(-9)"/>
+<use href="#pineIce" transform="translate(330 110) rotate(-27)"/>
+<use href="#pineIce" transform="translate(244 148) rotate(-7)"/>
+<use href="#pineIce" transform="translate(300 158) rotate(28)"/>
+<path d="M134 126Q143 167 255 170T378 124" fill="none" stroke-width="10"/>
+<path d="M140 126Q148 163 255 165T371 124" fill="none" stroke="#fff0c7" stroke-width="6"/>
+<path d="M153 167 173 354" fill="none" stroke="#fff5d9" stroke-width="7"/>
+<path d="M145 193Q260 228 372 193L358 329Q258 366 158 329Z" fill="#faca5e" stroke-width="6"/>
+<path d="M149 207Q259 242 367 207M159 313Q259 347 356 313" fill="none" stroke-width="3"/>
+<circle cx="258" cy="277" r="78" fill="#102f21" stroke-width="6"/>
+<circle cx="258" cy="277" r="70" stroke="#ffcd67" stroke-width="2" fill="none"/>
+<path d="M258 218 285 255H271L293 284H264V297H252V284H223L245 255H231Z" fill="#fff0c7" stroke="none"/>
+<text x="258" y="324" font-family="Arial,sans-serif" text-anchor="middle" font-weight="900" letter-spacing="2" font-size="25" stroke="none" fill="#fff0c7">PINE</text>
+<path d="M344 175 341 195M339 353 334 391" fill="none" stroke="#fdf0be" stroke-width="6"/>
+</g>
+<g fill="#102f21"><use href="#pineSpark" transform="translate(92 112)"/><use href="#pineSpark" transform="translate(411 344) scale(1.25)"/><use href="#pineSpark" transform="translate(119 345) scale(.57)"/></g>
+<use href="#pineIce" transform="translate(64 395) rotate(-16) scale(.92)"/>
+<use href="#pineIce" transform="translate(378 415) rotate(24) scale(1.05)"/>
+<use href="#pineIce" transform="translate(441 125) rotate(20) scale(.59)"/>
+</svg>
+<footer><span>每日营业 &nbsp; <b>08:00 – 18:00</b></span><span>杭州 · 松林路 17 号</span></footer>
+</main>
+<dialog id="sheet">
+<button id="close" aria-label="关闭">×</button>
+<h2></h2>
+<div id="list"></div>
+<div id="total"></div>
+<small>体验菜单 · 不会下单或扣费</small>
+<button id="action"></button>
+</dialog>
+<script>
+const drinks=[['桂花燕麦拿铁',32],['松间冷萃',28],['手冲单品',36],['冰美式',22],['玫瑰云朵冰咖',35]];
+const find=id=>document.getElementById(id), sheet=find('sheet');
+let bag=drinks.map(()=>0),draft=[],basket=false;
+const sum=a=>a.reduce((n,x)=>n+x,0);
+function render(){
+  const items=basket?bag:draft, list=find('list'), n=sum(items);
+  sheet.querySelector('h2').textContent=basket?'购物袋':'松间菜单';
+  list.replaceChildren();
+  drinks.forEach(([name,price],i)=>{
+    if(basket&&!items[i])return;
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML='<div><b>'+name+'</b><small>¥'+price+'</small></div><div class="controls"><button aria-label="减少'+name+'">−</button><b>'+items[i]+'</b><button aria-label="增加'+name+'">+</button></div>';
+    const buttons=row.querySelectorAll('button');
+    buttons[0].disabled=!items[i];
+    buttons.forEach((b,j)=>b.addEventListener('click',()=>{items[i]+=j?1:-1;render()}));
+    list.append(row);
+  });
+  find('total').textContent=n?'共 '+n+' 杯 · ¥'+items.reduce((v,x,i)=>v+x*drinks[i][1],0):basket?'购物袋还是空的':'请先选择饮品';
+  find('action').textContent=basket?(n?'完成':'去看菜单'):(n?'加入购物袋':'返回');
+  find('count').textContent=sum(bag);
+  if(!sheet.open)sheet.showModal();
+}
+function menu(featured=false){basket=false;draft=drinks.map((_,i)=>featured&&i===Number(document.querySelector('.line').dataset.drink)?1:0);render()}
+find('order').addEventListener('click',()=>menu(true));
+find('menu').addEventListener('click',()=>menu());
+find('bag').addEventListener('click',()=>{basket=true;render()});
+find('close').addEventListener('click',()=>sheet.close());
+find('action').addEventListener('click',()=>{
+  if(basket){if(sum(bag))sheet.close();else menu();return}
+  if(!sum(draft)){sheet.close();return}
+  bag=bag.map((n,i)=>n+draft[i]);basket=true;render();
+});
+</script>
+</body></html>

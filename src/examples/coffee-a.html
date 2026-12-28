@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松间咖啡 · PINE COFFEE</title>
+<style>
+:root{--bg:#faf4e7;--ink:#322317;--accent:#4b603b;--buttonText:#fff9e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft YaHei','PingFang SC',sans-serif}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:10vh 6vw 9vh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:start}
+header,nav,footer,.brand,.cta,.line,.row,.counter,.controls{display:flex;align-items:center}
+header,footer{position:absolute;left:6vw;right:6vw;justify-content:space-between}
+header{top:0;height:13vh;min-height:64px}
+.brand{gap:10px;letter-spacing:.08em;font-weight:800;font-size:clamp(16px,1.95vw,32px);line-height:1.14}
+.brand small{font:700 .48em Arial;letter-spacing:.19em;display:block;margin-top:4px}
+.brand svg{width:2.25em;height:2.25em}
+nav{gap:3vw;font-size:clamp(14px,1.5vw,24px)}
+button{cursor:pointer;background:none;border:none;padding:0;color:inherit;font:inherit;transition:opacity .2s}
+button:hover{opacity:.74}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bag{display:flex;align-items:center;gap:.7em}
+.bag b{font:700 .9em/1.77 Arial;min-width:1.77em;background:var(--accent);color:var(--buttonText);border-radius:50%}
+.hero-art{position:absolute;z-index:-1;width:min(53vw,76vh);top:51%;right:4vw;transform:translateY(-50%)}
+.copy{margin-top:1.4vh}
+.label{font:bold clamp(11px,1.18vw,18px) Arial;letter-spacing:.16em;display:flex;gap:1em;align-items:center}
+h1{margin:.27em 0 .31em;font-size:min(6.5vw,11.25vh);line-height:1.21;letter-spacing:-.055em;font-weight:900}
+.line{gap:1em;font-size:clamp(15px,1.88vw,30px);letter-spacing:.04em}
+.line b{font-family:Arial,sans-serif}
+.cta{background:var(--accent);color:var(--buttonText);font-weight:700;font-size:clamp(15px,1.62vw,25px);padding:.94em 1.75em;letter-spacing:.06em;gap:2.15em;margin-top:4.35vh}
+.cta:after{content:"↗";font:1.35em/1 Arial}
+footer{bottom:0;height:10.5vh;min-height:50px;font-size:clamp(13px,1.4vw,22px);letter-spacing:.025em}
+footer b{font:bold 1em Arial;letter-spacing:.03em}
+dialog{background:var(--bg);color:var(--ink);width:min(425px,93vw);padding:28px;border:1px solid currentColor;border-radius:16px}
+dialog::backdrop{background:#251e1577;backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 16px;font-size:24px}
+#close{float:right;font-size:25px}
+.row{padding:17px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);justify-content:space-between;gap:6px}
+.row b{font-size:16px}.row small{display:block;margin-top:.28em;font:14px Arial}
+.controls{gap:10px}
+.controls button{border:1px solid currentColor;width:34px;height:34px;font:20px Arial;border-radius:100%}
+.controls button:disabled{opacity:.3;cursor:default}
+#total{margin:12px 0;font-weight:700}
+#action{width:100%;padding:14px;margin:12px 0 0;background:var(--accent);color:var(--buttonText)}
+h1{font-family:STSong,"Songti SC",SimSun,serif;font-weight:bold;letter-spacing:0;text-shadow:.015em .01em currentColor}
+.cta{border-radius:100px}
+.label{color:var(--accent)}.label:before{content:'';width:36px;height:2px;background:currentColor}
+header,footer{border-color:color-mix(in srgb,currentColor 22%,transparent);border-style:solid;border-width:0}
+header{border-bottom-width:1px}footer{border-top-width:1px}
+.brand svg,.line b{color:var(--accent)}
+@media(max-aspect-ratio:6/5){
+main{padding:12svh 7vw 9svh;display:block;min-height:max(660px,100svh)}
+header,footer{left:6vw;right:6vw}
+header{height:max(66px,9svh)}
+footer{height:max(50px,7.5svh);font-size:12px}nav{gap:5vw}
+.copy{margin-top:2svh}
+h1{font-size:min(12vw,6.7svh);margin:.26em 0 .29em}
+.line{font-size:16px}
+.cta{margin-top:2svh;padding:.8em 1.35em;gap:1.6em}
+.hero-art{width:min(90vw,45svh);right:50%;top:auto;bottom:9svh;transform:translateX(50%)}
+}
+@media(max-aspect-ratio:6/5) and (max-height:695px){.hero-art{width:min(80vw,41svh)}}
+@media(max-width:350px){footer span:nth-child(2){font-size:10px}nav{gap:12px}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M25 1 39 20H32L44 34H28V45H22V34H6L18 20H11Z"/><path d="M8 43H42" stroke="currentColor" stroke-width="3"/></svg><div>松间咖啡<small>PINE COFFEE</small></div></div>
+<nav><button id="menu">菜单</button><button id="bag" class="bag">购物袋 <b id="count">0</b></button></nav></header>
+<section class="copy">
+<div class="label">SLOW MORNINGS</div>
+<h1>慢一点，<br>喝杯咖啡。</h1>
+<div class="line" data-drink="0"><span>招牌 · 桂花燕麦拿铁</span><b>¥32</b></div>
+<button class="cta" id="order">来一杯招牌</button>
+</section>
+<svg class="hero-art" viewBox="0 0 500 500" role="img" aria-label="桂花拿铁与叶形拉花">
+<defs>
+<radialGradient id="oa"><stop stop-color="#523515" stop-opacity=".43"/><stop offset="1" stop-color="#452309" stop-opacity="0"/></radialGradient>
+<linearGradient id="ob" x1="0" y1=".3" x2="1" y2=".7"><stop stop-color="#bc9566"/><stop offset=".14" stop-color="#faf0d6"/><stop offset=".3" stop-color="#fffbef"/><stop offset=".65" stop-color="#ead8b6"/><stop offset=".92" stop-color="#95714c"/><stop offset="1" stop-color="#dec3a3"/></linearGradient>
+<radialGradient id="oc" cx=".36" cy=".27" r=".79"><stop stop-color="#fffcf0"/><stop offset=".72" stop-color="#fff6e3"/><stop offset=".81" stop-color="#c8a583"/><stop offset=".86" stop-color="#f7dfbe"/><stop offset="1" stop-color="#b6916c"/></radialGradient>
+<radialGradient id="od"><stop stop-color="#f3b872"/><stop offset=".58" stop-color="#cb7939"/><stop offset=".86" stop-color="#934215"/><stop offset=".92" stop-color="#eda34d"/><stop offset=".966" stop-color="#d78436"/><stop offset=".991" stop-color="#723006"/></radialGradient>
+<radialGradient id="oe" cx=".23" cy=".22" r=".79"><stop stop-color="#d0894f"/><stop offset=".46" stop-color="#6f321a"/><stop offset=".93" stop-color="#3a160e"/><stop offset="1" stop-color="#1d0d08"/></radialGradient>
+<g id="of"><ellipse cx="5" cy="9" rx="31" ry="14" fill="url(#oa)"/><ellipse rx="22" ry="13" fill="url(#oe)"/><path d="M-20-1Q-8 6 1 0T21 1Q10-4 1 3T-20-1" fill="#261109"/><path d="M-18-2Q-7 4 1-1T18-1" fill="none" stroke="#d79560" stroke-width="1.6"/></g>
+<filter id="og"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<ellipse cx="247" cy="267" rx="247" ry="209" fill="#e9c990" opacity=".34" transform="rotate(-32 247 267)"/>
+<ellipse cx="259" cy="346" rx="237" ry="121" fill="url(#oa)"/>
+<g transform="rotate(-13 243 262)">
+<ellipse cx="237" cy="286" rx="204" ry="150" fill="url(#ob)"/>
+<ellipse cx="237" cy="278" rx="204" ry="150" fill="url(#oc)" stroke="#fffff4" stroke-width="3"/>
+<ellipse cx="249" cy="289" rx="172" ry="123" fill="url(#oa)"/>
+<ellipse cx="260" cy="320" rx="104" ry="56" fill="url(#oa)"/>
+<path d="M372 209C478 156 490 296 347 308" stroke="#886446" stroke-width="35" fill="none" stroke-linecap="round"/>
+<path d="M372 204C476 145 488 287 347 301" stroke="#e8d4af" stroke-width="32" fill="none" stroke-linecap="round"/>
+<path d="M372 194C476 139 476 285 349 294" stroke="#fff9e8" stroke-width="12" fill="none"/>
+<ellipse cx="227" cy="318" rx="80" ry="37" fill="#80603e"/>
+<path id="oh" d="M65 183Q72 352 227 352T389 183Z" fill="url(#ob)"/>
+<use href="#oh" filter="url(#og)" opacity=".36"/>
+<ellipse cx="227" cy="183" rx="162" ry="115" fill="url(#oc)" stroke="#fffdf3" stroke-width="4"/>
+<ellipse cx="227" cy="184" rx="149" ry="104" fill="url(#od)"/>
+<ellipse cx="227" cy="184" rx="135" ry="95" fill="none" stroke="#ffdb8c" stroke-width="2" opacity=".5"/>
+<g transform="translate(224 185) scale(1 .68) rotate(28)">
+<circle r="123" fill="none" stroke="#fff1c8" stroke-width="3" stroke-dasharray="2 6 3 14 1 2 11 8" opacity=".48"/>
+<g fill="#fff8e1">
+<path transform="translate(0 68) scale(1)" d="M-2 15Q-114 8-99-85Q-91-35-44-22Q-15-15-2 15M2 15Q114 8 99-85Q91-35 44-22Q15-15 2 15"/><path transform="translate(0 51) scale(0.915)" d="M-2 15Q-114 8-99-85Q-91-35-44-22Q-15-15-2 15M2 15Q114 8 99-85Q91-35 44-22Q15-15 2 15"/><path transform="translate(0 34) scale(0.83)" d="M-2 15Q-114 8-99-85Q-91-35-44-22Q-15-15-2 15M2 15Q114 8 99-85Q91-35 44-22Q15-15 2 15"/><path transform="translate(0 17) scale(0.745)" d="M-2 15Q-114 8-99-85Q-91-35-44-22Q-15-15-2 15M2 15Q114 8 99-85Q91-35 44-22Q15-15 2 15"/><path transform="translate(0 0) scale(0.6599999999999999)" d="M-2 15Q-114 8-99-85Q-91-35-44-22Q-15-15-2 15M2 15Q114 8 99-85Q91-35 44-22Q15-15 2 15"/><path transform="translate(0 -17) scale(0.575)" d="M-2 15Q-114 8-99-85Q-91-35-44-22Q-15-15-2 15M2 15Q114 8 99-85Q91-35 44-22Q15-15 2 15"/><path transform="translate(0 -34) scale(0.49)" d="M-2 15Q-114 8-99-85Q-91-35-44-22Q-15-15-2 15M2 15Q114 8 99-85Q91-35 44-22Q15-15 2 15"/>
+<path d="M0-94C-36-122-67-71 0-43 67-71 36-122 0-94M-4-61Q6 33-4 102Q-6 120 3 118Q11 41 3-61Z"/>
+</g></g>
+</g>
+<use href="#of" transform="translate(86 383) rotate(36)"/><use href="#of" transform="translate(122 423) rotate(-43) scale(.82)"/><use href="#of" transform="translate(65 432) rotate(3) scale(.87)"/>
+<use href="#of" transform="translate(418 78) rotate(-28)"/><use href="#of" transform="translate(388 45) rotate(43) scale(.78)"/>
+</svg>
+<footer><span>每日营业 &nbsp; <b>08:00 – 18:00</b></span><span>杭州 · 松林路 17 号</span></footer>
+</main>
+<dialog id="sheet">
+<button id="close" aria-label="关闭">×</button>
+<h2></h2>
+<div id="list"></div>
+<div id="total"></div>
+<small>体验菜单 · 不会下单或扣费</small>
+<button id="action"></button>
+</dialog>
+<script>
+const drinks=[['桂花燕麦拿铁',32],['松间冷萃',28],['手冲单品',36],['冰美式',22],['玫瑰云朵冰咖',35]];
+const find=id=>document.getElementById(id), sheet=find('sheet');
+let bag=drinks.map(()=>0),draft=[],basket=false;
+const sum=a=>a.reduce((n,x)=>n+x,0);
+function render(){
+  const items=basket?bag:draft, list=find('list'), n=sum(items);
+  sheet.querySelector('h2').textContent=basket?'购物袋':'松间菜单';
+  list.replaceChildren();
+  drinks.forEach(([name,price],i)=>{
+    if(basket&&!items[i])return;
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML='<div><b>'+name+'</b><small>¥'+price+'</small></div><div class="controls"><button aria-label="减少'+name+'">−</button><b>'+items[i]+'</b><button aria-label="增加'+name+'">+</button></div>';
+    const buttons=row.querySelectorAll('button');
+    buttons[0].disabled=!items[i];
+    buttons.forEach((b,j)=>b.addEventListener('click',()=>{items[i]+=j?1:-1;render()}));
+    list.append(row);
+  });
+  find('total').textContent=n?'共 '+n+' 杯 · ¥'+items.reduce((v,x,i)=>v+x*drinks[i][1],0):basket?'购物袋还是空的':'请先选择饮品';
+  find('action').textContent=basket?(n?'完成':'去看菜单'):(n?'加入购物袋':'返回');
+  find('count').textContent=sum(bag);
+  if(!sheet.open)sheet.showModal();
+}
+function menu(featured=false){basket=false;draft=drinks.map((_,i)=>featured&&i===Number(document.querySelector('.line').dataset.drink)?1:0);render()}
+find('order').addEventListener('click',()=>menu(true));
+find('menu').addEventListener('click',()=>menu());
+find('bag').addEventListener('click',()=>{basket=true;render()});
+find('close').addEventListener('click',()=>sheet.close());
+find('action').addEventListener('click',()=>{
+  if(basket){if(sum(bag))sheet.close();else menu();return}
+  if(!sum(draft)){sheet.close();return}
+  bag=bag.map((n,i)=>n+draft[i]);basket=true;render();
+});
+</script>
+</body></html>
